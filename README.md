@@ -74,3 +74,13 @@ A little game about guessing how much things weigh — animals, food, objects an
 It's a single `index.html` with no dependencies. Open it in a browser or publish it with GitHub Pages. Live at https://guessthemass.com/. Add `?lang=en` to the URL to force English.
 
 Weights can be shown in imperial (oz, lb, US short tons) or metric (mg, g, kg, t) with the kg/lb toggle. English defaults to imperial.
+
+## Versión para CrazyGames
+
+```
+node tools/build-crazygames.mjs        # crea dist/guess-the-mass-crazygames.zip
+node tools/make-crazygames-images.cjs  # crea las portadas en dist/crazygames-covers/
+```
+
+La versión del portal no tiene ranking online, enlaces externos ni botones de compartir, y usa el SDK de CrazyGames
+(aviso de inicio y fin de partida y anuncio entre partidas). `dist/` no se publica en guessthemass.com.

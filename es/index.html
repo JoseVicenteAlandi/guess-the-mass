@@ -1744,6 +1744,7 @@
                 Object.entries(screens).forEach(([k, el]) => el.classList.toggle('hidden', k !== nameS));
                 document.body.dataset.screen = nameS;
                 window.scrollTo(0, 0);
+                if (window.gtmHook && nameS !== 'game' && nameS !== 'duel') window.gtmHook('stop');
                 if (nameS === 'home') renderHome();
             }
 
@@ -1831,7 +1832,7 @@
             function applyStatic() {
                 document.documentElement.lang = lang;
                 document.title = t.docTitle;
-                document.querySelector('meta[name=description]').content = t.docDesc;
+                { const md = document.querySelector('meta[name=description]'); if (md) md.content = t.docDesc; }
                 $$('[data-i18n]').forEach(el => el.textContent = t[el.dataset.i18n]);
                 $$('[data-seo]').forEach(el => el.hidden = el.dataset.seo !== lang);
                 $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nAria]));
@@ -1953,6 +1954,9 @@
 
             // ---------- Empezar partida ----------
             function startGame(m, opts = {}) {
+                // Versión para portales de juegos: pueden poner un anuncio entre partidas (en la web no hace nada)
+                if (window.gtmBeforeStart && !opts.afterAd) return window.gtmBeforeStart(() => startGame(m, { ...opts, afterAd: true }));
+                if (window.gtmHook) window.gtmHook('start');
                 mode = m;
                 variant = opts.variant || 'normal';
                 seed = opts.seed !== undefined ? opts.seed >>> 0 : (Math.random() * 4294967296) >>> 0;
@@ -2525,6 +2529,7 @@
             function finish() {
                 const prevBest = getBest(mode);
                 const isNew = score > prevBest;
+                if (window.gtmHook) window.gtmHook('finish', { isNew });
                 if (isNew) {
                     save(K.best[mode], score);
                     let cum = 0;
