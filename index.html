@@ -362,6 +362,101 @@
         .intro p { color: var(--muted); margin: 0 auto .5rem; max-width: 32rem; font-size: 1.05rem; }
         .best { margin-top: .8rem; font-weight: 800; }
 
+        /* ---------- Selección de modo ---------- */
+        .modes { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1.2rem; }
+
+        .mode-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .2rem;
+            font: inherit;
+            color: var(--ink);
+            text-align: center;
+            background: #fff;
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            padding: 1rem .8rem 1.1rem;
+            cursor: pointer;
+            transition: transform .08s, box-shadow .08s, background .15s;
+        }
+
+        .mode-btn:hover { background: #fff0ec; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+        .mode-btn.alt:hover { background: #e6f7ee; }
+        .mode-btn:active { transform: translate(3px, 3px); box-shadow: none; }
+        .mode-emoji { font-size: 2.2rem; line-height: 1.2; }
+        .mode-title { font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; }
+        .mode-desc { color: var(--muted); font-size: .88rem; line-height: 1.35; }
+        .mode-best { font: 700 .75rem 'Space Mono', monospace; margin-top: .3rem; }
+        .mode-best:empty { display: none; }
+
+        @media (max-width: 480px) { .modes { grid-template-columns: 1fr; } }
+
+        button.brand { font-family: inherit; color: var(--ink); cursor: pointer; }
+
+        /* ---------- Modo ¿Cuál pesa más? ---------- */
+        .duel-q { text-align: center; font-size: clamp(1.6rem, 6vw, 2rem); }
+        .duel-hint { text-align: center; color: var(--muted); margin: .2rem auto 0; max-width: 30rem; font-size: .95rem; }
+
+        .duel-balance {
+            display: block;
+            width: 100%;
+            max-width: 440px;
+            margin: .4rem auto 0;
+            overflow: visible;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            cursor: grab;
+        }
+
+        .duel-balance.dragging { cursor: grabbing; }
+        .duel-balance.locked { cursor: default; }
+        .d-beam, .d-pan, .d-ghost { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+        .d-beam, .d-ghost { transform-origin: 200px 70px; }
+        #d-pan-left { transform-origin: 60px 70px; }
+        #d-pan-right { transform-origin: 340px 70px; }
+        .duel-balance.dragging .d-beam, .duel-balance.dragging .d-pan { transition: none; }
+        .duel-balance.revealing .d-beam, .duel-balance.revealing .d-pan { transition: transform 1.6s cubic-bezier(.25, 1.55, .45, 1); }
+        .d-ghost { opacity: 0; }
+        .duel-balance.locked .d-ghost { opacity: .9; }
+        .d-pan text { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+        .d-grip { fill: var(--mustard); stroke: var(--ink); stroke-width: 3; }
+        .duel-balance.locked .d-grip { fill: #fff; }
+
+        .duel-names { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .3rem; text-align: center; }
+        .duel-names > div { border: 2px solid var(--ink); border-radius: 12px; background: #fff; padding: .45rem .5rem; transition: background .3s; }
+        .duel-names b { display: block; font-size: 1.05rem; line-height: 1.2; }
+        .d-w { display: block; font: 700 1rem 'Space Mono', monospace; color: var(--good); min-height: 1.4em; }
+        .duel-names .heavy { background: #e6f7ee; }
+        .duel-names .pick { background: #fff0ec; }
+
+        .duel-readout {
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.05rem;
+            background: var(--lcd);
+            color: var(--lcd-ink);
+            border: var(--border);
+            border-radius: 10px;
+            box-shadow: inset 0 3px 0 rgba(0, 0, 0, .12);
+            padding: .55rem .8rem;
+            margin: 1rem 0 .6rem;
+            min-height: 3.1rem;
+        }
+
+        .duel-readout big { font-size: 1.5rem; display: block; line-height: 1.1; }
+        input#duel-range { background: linear-gradient(90deg, var(--tomato), var(--mustard) 45%, #fff 50%, var(--mustard) 55%, var(--tomato)); }
+        .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: var(--shadow-sm); filter: none; }
+
+        .duel-legend { display: flex; justify-content: center; align-items: center; gap: .5rem; color: var(--muted); font-size: .85rem; margin-top: .6rem; }
+        .ghost-key { width: 2rem; border-top: 4px dashed var(--tomato); }
+
+        .history .e.pair { font-size: 1.15rem; letter-spacing: -.1em; white-space: nowrap; }
+        .history.duel li { grid-template-columns: 3.2rem 1fr auto; }
+
         .hidden { display: none !important; }
 
         footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.25rem 0; font-family: 'Space Mono', monospace; }
@@ -411,7 +506,7 @@
 <body>
     <header>
         <div class="wrap header-row">
-            <div class="brand">⚖️ <span data-i18n="brand">¿Cuánto pesa?</span></div>
+            <button type="button" class="brand" id="brand" data-i18n-aria="home">⚖️ <span data-i18n="brand">¿Cuánto pesa?</span></button>
             <div class="switches">
                 <div class="lang-switch units-switch" role="group" data-i18n-aria="unitsLabel">
                     <button type="button" data-units="metric">kg</button>
@@ -434,14 +529,26 @@
                 <h1 data-i18n-html="title"></h1>
                 <p data-i18n-html="intro1"></p>
                 <p data-i18n-html="intro2"></p>
-                <div class="best" id="best-intro"></div>
-                <button class="btn" id="btn-start" data-i18n="start"></button>
+                <div class="modes">
+                    <button type="button" class="mode-btn" id="btn-start">
+                        <span class="mode-emoji">🎯</span>
+                        <span class="mode-title" data-i18n="modeClassic"></span>
+                        <span class="mode-desc" data-i18n="modeClassicDesc"></span>
+                        <span class="mode-best" id="best-classic"></span>
+                    </button>
+                    <button type="button" class="mode-btn alt" id="btn-start-duel">
+                        <span class="mode-emoji">⚖️</span>
+                        <span class="mode-title" data-i18n="modeDuel"></span>
+                        <span class="mode-desc" data-i18n="modeDuelDesc"></span>
+                        <span class="mode-best" id="best-duel"></span>
+                    </button>
+                </div>
             </section>
 
             <!-- Pantalla de juego -->
             <section id="screen-game" class="card hidden">
                 <div class="hud">
-                    <span><span data-i18n="round"></span> <strong id="round">1</strong>/<span id="total-rounds">10</span></span>
+                    <span><span data-i18n="round"></span> <strong id="round">1</strong>/<span class="total-rounds">10</span></span>
                     <span><span data-i18n="points"></span>: <strong id="score">0</strong></span>
                 </div>
                 <div class="progress"><span id="bar" style="width:0%"></span></div>
@@ -511,6 +618,64 @@
                 </div>
             </section>
 
+            <!-- Modo: ¿Cuál pesa más? -->
+            <section id="screen-duel" class="card hidden">
+                <div class="hud">
+                    <span><span data-i18n="round"></span> <strong id="duel-round">1</strong>/<span class="total-rounds">10</span></span>
+                    <span><span data-i18n="points"></span>: <strong id="duel-score">0</strong></span>
+                </div>
+                <div class="progress"><span id="duel-bar" style="width:0%"></span></div>
+
+                <h2 class="duel-q" data-i18n="modeDuel"></h2>
+                <p class="duel-hint" id="duel-hint" data-i18n="duelHint"></p>
+
+                <svg id="duel-svg" class="duel-balance" viewBox="0 0 400 290" role="img" data-i18n-aria="duelSvgLabel">
+                    <rect x="192" y="70" width="16" height="190" rx="5" fill="#ffc23d" stroke="#1f1a17" stroke-width="3" />
+                    <rect x="130" y="256" width="140" height="16" rx="8" fill="#1f1a17" />
+                    <g id="d-ghost" class="d-ghost">
+                        <line x1="40" y1="70" x2="360" y2="70" stroke="#ff5a36" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round" />
+                    </g>
+                    <g id="d-beam" class="d-beam">
+                        <rect x="34" y="65" width="332" height="10" rx="5" fill="#1f1a17" />
+                        <g id="d-pan-left" class="d-pan">
+                            <line x1="60" y1="70" x2="22" y2="176" stroke="#1f1a17" stroke-width="2.5" />
+                            <line x1="60" y1="70" x2="98" y2="176" stroke="#1f1a17" stroke-width="2.5" />
+                            <text id="d-emoji-left" x="60" y="170" text-anchor="middle" font-size="52">🐈</text>
+                            <path d="M12 176 h96 a48 20 0 0 1 -96 0z" fill="#7cc6fe" stroke="#1f1a17" stroke-width="3" />
+                        </g>
+                        <g id="d-pan-right" class="d-pan">
+                            <line x1="340" y1="70" x2="302" y2="176" stroke="#1f1a17" stroke-width="2.5" />
+                            <line x1="340" y1="70" x2="378" y2="176" stroke="#1f1a17" stroke-width="2.5" />
+                            <text id="d-emoji-right" x="340" y="170" text-anchor="middle" font-size="52">🐁</text>
+                            <path d="M292 176 h96 a48 20 0 0 1 -96 0z" fill="#7cc6fe" stroke="#1f1a17" stroke-width="3" />
+                        </g>
+                        <circle class="d-grip" cx="34" cy="70" r="11" />
+                        <circle class="d-grip" cx="366" cy="70" r="11" />
+                    </g>
+                    <circle cx="200" cy="70" r="12" fill="#ffc23d" stroke="#1f1a17" stroke-width="3" />
+                </svg>
+
+                <div class="duel-names">
+                    <div id="d-side-left"><b id="d-name-left"></b><span id="d-w-left" class="d-w"></span></div>
+                    <div id="d-side-right"><b id="d-name-right"></b><span id="d-w-right" class="d-w"></span></div>
+                </div>
+
+                <div id="duel-guess-area">
+                    <div class="duel-readout" id="duel-readout"></div>
+                    <input type="range" id="duel-range" min="-100" max="100" step="1" value="0" data-i18n-aria="duelRangeLabel">
+                    <div class="scale-labels duel-labels"><span class="first" style="left:0">×1000</span><span style="left:21%">×10</span><span style="left:50%">=</span><span style="left:79%">×10</span><span class="last" style="left:100%">×1000</span></div>
+                    <button class="btn" id="duel-guess" data-i18n="weigh" disabled></button>
+                </div>
+
+                <div id="duel-result" class="result hidden">
+                    <div class="verdict" id="duel-verdict"></div>
+                    <div class="points" id="duel-points"></div>
+                    <div class="ratio" id="duel-ratio"></div>
+                    <div class="duel-legend"><span class="ghost-key"></span><span data-i18n="duelGhost"></span></div>
+                    <button class="btn" id="duel-next"></button>
+                </div>
+            </section>
+
             <!-- Pantalla final -->
             <section id="screen-end" class="card hidden">
                 <h2 style="text-align:center;margin-bottom:.5rem" data-i18n="finalTitle"></h2>
@@ -519,6 +684,7 @@
                 <div class="best" id="best-end" style="text-align:center;margin-bottom:1rem"></div>
                 <ul class="history" id="history"></ul>
                 <button class="btn" id="btn-again" data-i18n="again"></button>
+                <button class="btn secondary" id="btn-menu" data-i18n="menu"></button>
                 <button class="btn secondary" id="btn-share" data-i18n="share"></button>
             </section>
 
@@ -592,9 +758,29 @@
                     docDesc: 'Juego: adivina el peso de animales, objetos y vehículos. 10 rondas, ¿cuánto te acercas?',
                     brand: '¿Cuánto pesa?',
                     title: '¿Cuánto <span>pesa</span>?',
-                    intro1: 'Te mostraremos <b>10 cosas</b>: animales, comida, objetos y vehículos. Adivina cuánto pesan moviendo la barra o escribiendo el número.',
-                    intro2: 'Cuanto más te acerques, más puntos: hasta <b>1.000 por ronda</b>.',
+                    intro1: 'Animales, comida, objetos y vehículos: de una hormiga a una ballena azul. ¿Tienes buen ojo para el peso?',
+                    intro2: '<b>10 rondas</b> y hasta <b>1.000 puntos</b> por ronda. Elige modo:',
                     start: 'Empezar',
+                    home: 'Volver al inicio',
+                    menu: 'Cambiar de modo',
+                    modeClassic: '¿Cuánto pesa?',
+                    modeClassicDesc: 'Adivina el peso exacto de cada cosa.',
+                    modeDuel: '¿Cuál pesa más?',
+                    modeDuelDesc: 'Dos cosas en la balanza: inclínala hacia la más pesada.',
+                    duelHint: 'Arrastra la balanza hacia el lado que pese más. Cuanto más la inclines, más diferencia.',
+                    duelSvgLabel: 'Balanza con dos objetos',
+                    duelRangeLabel: 'Inclinación de la balanza',
+                    duelMove: 'Mueve la balanza ↕',
+                    duelPick: (n, r) => `<big>×${r}</big>${n} pesa más`,
+                    duelGhost: 'tu respuesta',
+                    duelVerdicts: {
+                        wrong: '¡Al revés! 🙃', perfect: '¡Clavado! 🎯', great: '¡Muy bien! 🔥',
+                        more: 'Bien, pero la diferencia es mayor', less: 'Bien, pero la diferencia es menor'
+                    },
+                    duelReal: (a, b, r) => `${a} pesa ${r} veces más que ${b}.`,
+                    duelYou: (n, r) => `Tú dijiste: ${n} ×${r}.`,
+                    duelHistory: (n, r, n2, r2) => `Tú: ${n} ×${r} · Real: ${n2} ×${r2}`,
+                    vs: 'vs',
                     round: 'Ronda',
                     points: 'Puntos',
                     display: 'PESO',
@@ -637,9 +823,29 @@
                     docDesc: 'Game: guess the weight of animals, objects and vehicles. 10 rounds — how close can you get?',
                     brand: 'Guess the Mass',
                     title: 'Guess the <span>Mass</span>',
-                    intro1: 'We’ll show you <b>10 things</b>: animals, food, objects and vehicles. Guess how much they weigh by moving the slider or typing the number.',
-                    intro2: 'The closer you get, the more points: up to <b>1,000 per round</b>.',
+                    intro1: 'Animals, food, objects and vehicles: from an ant to a blue whale. Do you have an eye for weight?',
+                    intro2: '<b>10 rounds</b> and up to <b>1,000 points</b> per round. Pick a mode:',
                     start: 'Start',
+                    home: 'Back to start',
+                    menu: 'Change mode',
+                    modeClassic: 'How heavy?',
+                    modeClassicDesc: 'Guess the exact weight of each thing.',
+                    modeDuel: 'Which is heavier?',
+                    modeDuelDesc: 'Two things on the scale: tip it toward the heavier one.',
+                    duelHint: 'Drag the scale toward the heavier side. The more you tip it, the bigger the difference.',
+                    duelSvgLabel: 'Balance scale with two objects',
+                    duelRangeLabel: 'Scale tilt',
+                    duelMove: 'Tip the scale ↕',
+                    duelPick: (n, r) => `<big>×${r}</big>${n} is heavier`,
+                    duelGhost: 'your guess',
+                    duelVerdicts: {
+                        wrong: 'Other way round! 🙃', perfect: 'Nailed it! 🎯', great: 'Great! 🔥',
+                        more: 'Right side, but the gap is bigger', less: 'Right side, but the gap is smaller'
+                    },
+                    duelReal: (a, b, r) => `${a} weighs ${r} times more than ${b}.`,
+                    duelYou: (n, r) => `You said: ${n} ×${r}.`,
+                    duelHistory: (n, r, n2, r2) => `You: ${n} ×${r} · Real: ${n2} ×${r2}`,
+                    vs: 'vs',
                     round: 'Round',
                     points: 'Points',
                     display: 'WEIGHT',
@@ -681,7 +887,9 @@
             const ROUNDS = 10;
             const MIN_LOG = -3;               // 1 mg
             const MAX_LOG = Math.log10(5e8);  // 500 t
-            const BEST_KEY = 'cuantoPesa.best';
+            const BEST_KEYS = { classic: 'cuantoPesa.best', duel: 'cuantoPesa.bestDuel' };
+            const DUEL_MAX_DEG = 22;   // inclinación máxima de la balanza
+            const DUEL_DECADES = 3;    // inclinación máxima = ×1000
             const LANG_KEY = 'cuantoPesa.lang';
             const UNITS_KEY = 'cuantoPesa.units';
 
@@ -700,11 +908,13 @@
             let units = 'metric', unitsSaved = false;
 
             const $ = id => document.getElementById(id);
-            const screens = { intro: $('screen-intro'), game: $('screen-game'), end: $('screen-end') };
+            const screens = { intro: $('screen-intro'), game: $('screen-game'), duel: $('screen-duel'), end: $('screen-end') };
 
             let lang = 'es', t = T.es;
             let deck = [], round = 0, score = 0, guess = 1000, history = [];
             let lastResult = null, finalPrev = 0;
+            let mode = 'classic';
+            let pairs = [], duelT = 0, duelResult = null;
 
             // ---------- Idioma ----------
             function detectLang() {
@@ -741,6 +951,7 @@
                     setGuess(guess);
                     if (lastResult) renderResult();
                 }
+                if (!screens.duel.classList.contains('hidden') && pairs[round]) renderDuel();
                 if (!screens.end.classList.contains('hidden')) renderEnd();
             }
 
@@ -820,11 +1031,13 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
-            function getBest() { return Number(localStorage.getItem(BEST_KEY)) || 0; }
+            function getBest(m = mode) { return Number(localStorage.getItem(BEST_KEYS[m])) || 0; }
 
             function showBest() {
-                const b = getBest();
-                $('best-intro').textContent = b ? t.best(fmtNum(b)) : '';
+                ['classic', 'duel'].forEach(m => {
+                    const b = getBest(m);
+                    $('best-' + m).textContent = b ? t.best(fmtNum(b)) : '';
+                });
             }
 
             // ---------- Entrada de la respuesta ----------
@@ -880,13 +1093,15 @@
 
             // ---------- Flujo del juego ----------
             function start() {
+                mode = 'classic';
                 deck = shuffle(ITEMS.slice()).slice(0, ROUNDS);
                 round = 0; score = 0; history = [];
                 $('score').textContent = 0;
-                $('total-rounds').textContent = ROUNDS;
                 show('game');
                 loadRound();
             }
+
+            function startMode(m) { m === 'duel' ? startDuel() : start(); }
 
             function renderObject(it) {
                 $('obj-name').textContent = name(it);
@@ -968,7 +1183,7 @@
             function finish() {
                 $('bar').style.width = '100%';
                 finalPrev = getBest();
-                if (score > finalPrev) localStorage.setItem(BEST_KEY, score);
+                if (score > finalPrev) localStorage.setItem(BEST_KEYS[mode], score);
                 renderEnd();
                 show('end');
                 showBest();
@@ -983,12 +1198,23 @@
 
                 const ul = $('history');
                 ul.innerHTML = '';
+                ul.classList.toggle('duel', mode === 'duel');
                 history.forEach(h => {
                     const li = document.createElement('li');
                     li.innerHTML = '<span class="e"></span><span><span class="n"></span><br><span class="d"></span></span><span class="p"></span>';
+                    if (mode === 'duel') {
+                        const { a, b } = h.pair;
+                        const heavy = a.g > b.g ? a : b;
+                        const pick = h.t < 0 ? a : b;
+                        li.querySelector('.e').textContent = a.e + b.e;
+                        li.querySelector('.e').classList.add('pair');
+                        li.querySelector('.n').textContent = `${name(a)} ${t.vs} ${name(b)}`;
+                        li.querySelector('.d').textContent = t.duelHistory(name(pick), fmtRatio(tToRatio(h.t)), name(heavy), fmtRatio(realRatio(h.pair)));
+                    } else {
                     li.querySelector('.e').textContent = h.it.e;
                     li.querySelector('.n').textContent = name(h.it);
                     li.querySelector('.d').textContent = t.historyLine(fmtWeight(h.guess), fmtWeight(h.it.g));
+                    }
                     const p = li.querySelector('.p');
                     p.textContent = fmtNum(h.pts);
                     p.style.color = h.pts >= 750 ? 'var(--good)' : h.pts >= 500 ? 'var(--mid)' : 'var(--bad)';
@@ -999,17 +1225,214 @@
             function share() {
                 const squares = history.map(h => h.pts >= 900 ? '🟩' : h.pts >= 600 ? '🟨' : h.pts > 0 ? '🟧' : '🟥').join('');
                 const url = location.origin + location.pathname + (lang === 'en' ? '?lang=en' : '');
-                const text = `⚖️ ${t.brand} — ${fmtNum(score)}/${fmtNum(ROUNDS * 1000)}\n${squares}\n${url}`;
+                const modeName = mode === 'duel' ? t.modeDuel : t.modeClassic;
+                const text = `⚖️ ${t.brand} · ${modeName} — ${fmtNum(score)}/${fmtNum(ROUNDS * 1000)}\n${squares}\n${url}`;
                 const btn = $('btn-share');
                 const done = () => { btn.textContent = t.copied; setTimeout(() => btn.textContent = t.share, 2000); };
                 if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => prompt(t.copyPrompt, text));
                 else prompt(t.copyPrompt, text);
             }
 
+            // ================= Modo: ¿Cuál pesa más? =================
+            const realRatio = p => Math.max(p.a.g, p.b.g) / Math.min(p.a.g, p.b.g);
+            // Escala no lineal: las diferencias pequeñas también se notan en la balanza
+            const tToDec = tt => tt * tt * DUEL_DECADES;
+            const tToRatio = tt => Math.pow(10, tToDec(tt));
+            const fmtRatio = r => fmtNum(r < 10 ? Math.round(r * 10) / 10 : sig(Math.round(r)));
+
+            function makePairs() {
+                // Dificultad variada: diferencias pequeñas, medianas y grandes (en décadas)
+                const bands = [[0.06, 0.35], [0.35, 0.9], [0.9, 2.6]];
+                const used = new Set(), out = [];
+                const pool = shuffle(ITEMS.slice());
+                for (let i = 0; out.length < ROUNDS && i < 200; i++) {
+                    const [lo, hi] = bands[out.length % bands.length];
+                    const a = pool.find(x => !used.has(x));
+                    if (!a) break;
+                    const cands = pool.filter(x => x !== a && !used.has(x) && x.g !== a.g &&
+                        Math.abs(Math.log10(x.g / a.g)) >= lo && Math.abs(Math.log10(x.g / a.g)) <= hi);
+                    used.add(a);
+                    if (!cands.length) continue;
+                    const b = cands[Math.floor(Math.random() * cands.length)];
+                    used.add(b);
+                    out.push(Math.random() < .5 ? { a, b } : { a: b, b: a });
+                }
+                return shuffle(out);
+            }
+
+            function startDuel() {
+                mode = 'duel';
+                pairs = makePairs();
+                round = 0; score = 0; history = [];
+                $('duel-score').textContent = 0;
+                show('duel');
+                loadDuel();
+            }
+
+            function setDuelTilt(tt, opts = {}) {
+                // tt: -1 (izquierda abajo, ×1000) … 0 (nivelada) … 1 (derecha abajo, ×1000)
+                const deg = Math.max(-1, Math.min(1, tt)) * DUEL_MAX_DEG;
+                const target = opts.ghost ? $('d-ghost') : $('d-beam');
+                target.style.transform = `rotate(${deg}deg)`;
+                if (!opts.ghost) {
+                    $('d-pan-left').style.transform = `rotate(${-deg}deg)`;
+                    $('d-pan-right').style.transform = `rotate(${-deg}deg)`;
+                }
+            }
+
+            function loadDuel() {
+                const p = pairs[round];
+                duelT = 0; duelResult = null;
+                $('duel-round').textContent = round + 1;
+                $('duel-bar').style.width = (round / ROUNDS * 100) + '%';
+                $('d-emoji-left').textContent = p.a.e;
+                $('d-emoji-right').textContent = p.b.e;
+                $('duel-range').value = 0;
+                const svg = $('duel-svg');
+                svg.classList.remove('locked', 'revealing');
+                setDuelTilt(0, { ghost: true });
+                setDuelTilt(0);
+                $('duel-guess-area').classList.remove('hidden');
+                $('duel-result').classList.add('hidden');
+                $('duel-hint').classList.remove('hidden');
+                renderDuel();
+            }
+
+            function renderDuel() {
+                const p = pairs[round];
+                $('d-name-left').textContent = name(p.a);
+                $('d-name-right').textContent = name(p.b);
+                const sideL = $('d-side-left'), sideR = $('d-side-right');
+                sideL.className = sideR.className = '';
+                if (duelResult) {
+                    $('d-w-left').textContent = fmtWeight(p.a.g);
+                    $('d-w-right').textContent = fmtWeight(p.b.g);
+                    (p.a.g > p.b.g ? sideL : sideR).className = 'heavy';
+                    renderDuelResult();
+                } else {
+                    $('d-w-left').textContent = $('d-w-right').textContent = '';
+                    if (duelT) (duelT < 0 ? sideL : sideR).className = 'pick';
+                    const ok = Math.abs(duelT) >= 0.02;
+                    $('duel-guess').disabled = !ok;
+                    $('duel-readout').innerHTML = ok
+                        ? t.duelPick(escapeHtml(name(duelT < 0 ? p.a : p.b)), fmtRatio(tToRatio(duelT)))
+                        : t.duelMove;
+                }
+                $('duel-next').textContent = round + 1 === ROUNDS ? t.seeResult : t.next;
+            }
+
+            function escapeHtml(x) {
+                return x.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            }
+
+            function setDuelGuess(tt) {
+                if (duelResult) return;
+                duelT = Math.max(-1, Math.min(1, tt));
+                if (Math.abs(duelT) < 0.02) duelT = 0;
+                $('duel-range').value = Math.round(duelT * 100);
+                setDuelTilt(duelT);
+                renderDuel();
+            }
+
+            $('duel-range').addEventListener('input', e => setDuelGuess(+e.target.value / 100));
+
+            // Arrastrar la balanza: el ángulo sale de la posición del puntero respecto al eje
+            (function () {
+                const svg = $('duel-svg');
+                let dragging = false;
+                function point(e) {
+                    const pt = svg.createSVGPoint();
+                    pt.x = e.clientX; pt.y = e.clientY;
+                    return pt.matrixTransform(svg.getScreenCTM().inverse());
+                }
+                function move(e) {
+                    const p = point(e);
+                    const dx = p.x - 200, dy = p.y - 70;
+                    if (Math.abs(dx) < 20) return;
+                    const deg = Math.atan(dy / dx) * 180 / Math.PI;
+                    setDuelGuess(deg / DUEL_MAX_DEG);
+                }
+                svg.addEventListener('pointerdown', e => {
+                    if (duelResult) return;
+                    dragging = true;
+                    svg.classList.add('dragging');
+                    svg.setPointerCapture(e.pointerId);
+                    move(e);
+                });
+                svg.addEventListener('pointermove', e => { if (dragging) move(e); });
+                const end = () => { dragging = false; svg.classList.remove('dragging'); };
+                svg.addEventListener('pointerup', end);
+                svg.addEventListener('pointercancel', end);
+            })();
+
+            function duelScore(p, tt) {
+                const heavyRight = p.b.g > p.a.g;
+                if ((tt > 0) !== heavyRight) return 0;                       // lado equivocado
+                const d = Math.abs(tToDec(tt) - Math.log10(realRatio(p)));
+                if (d <= Math.log10(1.05)) return 1000;                       // ±5 %: perfecto
+                return 500 + Math.round(500 * Math.pow(Math.max(0, 1 - d), 1.6));
+            }
+
+            function realT(p) {
+                const tt = Math.sqrt(Math.min(1, Math.log10(realRatio(p)) / DUEL_DECADES));
+                return p.b.g > p.a.g ? tt : -tt;
+            }
+
+            function submitDuel() {
+                if (duelResult || !duelT) return;
+                const p = pairs[round];
+                const pts = duelScore(p, duelT);
+                score += pts;
+                duelResult = { pair: p, t: duelT, pts };
+                history.push(duelResult);
+                $('duel-score').textContent = fmtNum(score);
+
+                const svg = $('duel-svg');
+                svg.classList.add('locked', 'revealing');
+                setDuelTilt(duelT, { ghost: true });        // tu respuesta queda marcada
+                $('duel-guess-area').classList.add('hidden');
+                $('duel-hint').classList.add('hidden');
+                $('duel-result').classList.remove('hidden');
+                renderDuel();
+                // La balanza vuelve a nivelarse y luego cae a su posición real
+                setDuelTilt(0);
+                setTimeout(() => setDuelTilt(realT(p)), 450);
+                $('duel-next').focus({ preventScroll: true });
+            }
+
+            function renderDuelResult() {
+                const { pair: p, t: tt, pts } = duelResult;
+                const v = t.duelVerdicts;
+                const real = Math.log10(realRatio(p)), mine = tToDec(tt);
+                let txt, c;
+                if (pts === 0) { txt = v.wrong; c = 'var(--bad)'; }
+                else if (pts === 1000) { txt = v.perfect; c = 'var(--good)'; }
+                else if (pts >= 850) { txt = v.great; c = 'var(--good)'; }
+                else { txt = mine < real ? v.more : v.less; c = 'var(--mid)'; }
+                $('duel-verdict').textContent = txt;
+                $('duel-verdict').style.color = c;
+                $('duel-points').textContent = t.plusPts(fmtNum(pts));
+                const heavy = p.a.g > p.b.g ? p.a : p.b, light = heavy === p.a ? p.b : p.a;
+                $('duel-ratio').textContent = t.duelReal(name(heavy), name(light), fmtRatio(realRatio(p))) + ' ' +
+                    t.duelYou(name(tt < 0 ? p.a : p.b), fmtRatio(tToRatio(tt)));
+            }
+
+            function nextDuel() {
+                round++;
+                if (round >= ROUNDS) { $('duel-bar').style.width = '100%'; return finish(); }
+                loadDuel();
+            }
+
+            document.querySelectorAll('.total-rounds').forEach(el => el.textContent = ROUNDS);
             $('btn-start').addEventListener('click', start);
+            $('btn-start-duel').addEventListener('click', startDuel);
             $('btn-guess').addEventListener('click', submitGuess);
             $('btn-next').addEventListener('click', next);
-            $('btn-again').addEventListener('click', start);
+            $('duel-guess').addEventListener('click', submitDuel);
+            $('duel-next').addEventListener('click', nextDuel);
+            $('btn-again').addEventListener('click', () => startMode(mode));
+            $('btn-menu').addEventListener('click', () => show('intro'));
+            $('brand').addEventListener('click', () => show('intro'));
             $('btn-share').addEventListener('click', share);
 
             const savedUnits = localStorage.getItem(UNITS_KEY);
