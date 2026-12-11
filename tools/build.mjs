@@ -357,7 +357,7 @@ function gamePage(kind) {
     if (kind !== 'root') head += `
     <script>window.GTM_LANG = '${lang}'; window.GTM_ALT = { es: '/es/', en: '/en/' };</script>`;
     let html = game.replace(/<!--head:start-->[\s\S]*?<!--head:end-->/, `<!--head:start-->\n    ${head}\n    <!--head:end-->`);
-    html = html.replace(/<html lang="[a-z]+">/, `<html lang="${lang}">`);
+    html = html.replace(/<html lang="[a-z]+"/, `<html lang="${lang}"`);
     let seo;
     if (kind === 'root') seo = seoBlock('en', false) + seoBlock('es', true);
     else seo = seoBlock(lang, false);
