@@ -3,8 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¿Cuánto pesa? · Adivina el peso de las cosas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0E0B1F">
+    <title>Guess the Mass · ¿Cuánto pesa?</title>
     <meta name="description" content="Juego: adivina el peso de animales, objetos y vehículos. 10 rondas, ¿cuánto te acercas?">
     <link rel="canonical" href="https://josevicentealandi.github.io/guess-the-mass/">
     <meta property="og:type" content="website">
@@ -12,405 +13,425 @@
     <meta property="og:title" content="Guess the Mass · ¿Cuánto pesa?">
     <meta property="og:description" content="Guess how much things weigh — from an ant to a blue whale. / Adivina cuánto pesan las cosas: de una hormiga a una ballena azul.">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%23C6FF3D%22/><path d=%22M50 18v64M28 82h44M18 34h64M28 34l-11 26a11 11 0 0 0 22 0zM72 34l-11 26a11 11 0 0 0 22 0z%22 fill=%22none%22 stroke=%22%230E0B1F%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --paper: #fff3dc;
-            --paper-2: #ffe7bd;
-            --ink: #1f1a17;
-            --muted: #6b5d52;
-            --tomato: #ff5a36;
-            --mustard: #ffc23d;
-            --mint: #2bb673;
-            --sky: #7cc6fe;
-            --lcd: #c4d6a4;
-            --lcd-ink: #26331a;
-            --good: #1e9c5e;
-            --mid: #c97a00;
-            --bad: #e0402a;
-            --border: 3px solid var(--ink);
-            --shadow: 6px 6px 0 var(--ink);
-            --shadow-sm: 3px 3px 0 var(--ink);
-            --radius: 14px;
+            --bg: #0E0B1F;
+            --card: #1A1533;
+            --card-2: #241C47;
+            --ink: #120D2A;
+            --line: rgba(255, 255, 255, .12);
+            --text: #F5F3FF;
+            --soft: #D9D4F5;
+            --muted: #A49CC9;
+            --lime: #C6FF3D;
+            --pink: #FF4FA3;
+            --pink-soft: #FF8CC6;
+            --amber: #FFB020;
+            --orange: #FF7A59;
+            --red: #FF4F6D;
+            --sky: #7CC6FE;
+            --display: 'Unbounded', system-ui, sans-serif;
+            --radius: 22px;
         }
 
         * { box-sizing: border-box; }
+        html { background: var(--bg); }
 
         body {
             margin: 0;
             min-height: 100vh;
-            font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-            color: var(--ink);
-            background-color: var(--paper);
-            background-image: radial-gradient(rgba(31, 26, 23, .09) 1.2px, transparent 1.2px);
-            background-size: 18px 18px;
-            display: flex;
-            flex-direction: column;
+            min-height: 100dvh;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background: radial-gradient(120% 70% at 50% -10%, #3A1F8F 0%, #150F33 45%, var(--bg) 100%) fixed;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .wrap { width: min(720px, 100% - 2rem); margin: 0 auto; }
+        body[data-screen="duel"] { background: radial-gradient(110% 60% at 50% 30%, #5A1648 0%, #1E1036 50%, var(--bg) 100%) fixed; }
+        body[data-screen="game"] { background: radial-gradient(110% 60% at 50% 30%, #2B1A6E 0%, #140F31 55%, var(--bg) 100%) fixed; }
+        body[data-screen="end"] { background: radial-gradient(120% 60% at 50% 10%, #6B2A7A 0%, #251248 45%, var(--bg) 100%) fixed; }
 
-        header { padding: 1.4rem 0 .4rem; }
-
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: .5rem;
-            font-weight: 800;
-            font-size: 1.35rem;
-            letter-spacing: -.02em;
-            background: var(--mustard);
-            border: var(--border);
-            box-shadow: var(--shadow-sm);
-            border-radius: 999px;
-            padding: .3rem 1rem .35rem;
-            transform: rotate(-2deg);
+        .app {
+            width: min(460px, 100%);
+            margin: 0 auto;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: max(16px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
         }
 
-        main { flex: 1; padding: 1rem 0 3rem; }
+        .screen { display: flex; flex-direction: column; gap: 14px; min-height: calc(100dvh - 40px); }
+        .hidden { display: none !important; }
+        .grow { flex: 1; }
 
-        h1, h2 { margin: 0; letter-spacing: -.03em; font-weight: 800; }
+        h1, h2, h3 { margin: 0; font-family: var(--display); letter-spacing: -0.03em; }
+        button { font: inherit; color: inherit; }
+        a { color: var(--lime); }
+
+        .display { font-family: var(--display); }
+        .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
         .card {
-            background: #fffaf0;
-            border: var(--border);
             border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 1.75rem;
+            background: var(--card);
+            border: 1px solid var(--line);
         }
-
-        /* ---------- HUD ---------- */
-        .hud {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: .5rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-            font-size: .95rem;
-        }
-
-        .hud > span {
-            background: var(--paper-2);
-            border: 2px solid var(--ink);
-            border-radius: 999px;
-            padding: .2rem .8rem;
-        }
-
-        .hud strong { font-family: 'Space Mono', monospace; font-variant-numeric: tabular-nums; }
-
-        .progress {
-            height: 14px;
-            background: #fff;
-            border: 2px solid var(--ink);
-            border-radius: 999px;
-            overflow: hidden;
-            margin-bottom: 1.25rem;
-        }
-
-        .progress span {
-            display: block;
-            height: 100%;
-            background: repeating-linear-gradient(-45deg, var(--tomato) 0 10px, #ff7b5c 10px 20px);
-            border-right: 2px solid var(--ink);
-            transition: width .4s ease;
-        }
-
-        /* ---------- Objeto ---------- */
-        .object { text-align: center; margin-bottom: 1.25rem; }
-
-        .emoji-plate {
-            display: inline-grid;
-            place-items: center;
-            width: clamp(8rem, 34vw, 10rem);
-            aspect-ratio: 1;
-            background: var(--sky);
-            border: var(--border);
-            border-radius: 50%;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .emoji {
-            font-size: clamp(4.2rem, 16vw, 6rem);
-            line-height: 1;
-            display: inline-block;
-            animation: pop .45s cubic-bezier(.2, 1.6, .4, 1);
-        }
-
-        @keyframes pop {
-            from { transform: scale(.3) rotate(-20deg); opacity: 0; }
-            to { transform: scale(1) rotate(0); opacity: 1; }
-        }
-
-        .object h2 { font-size: clamp(1.6rem, 6vw, 2rem); margin-top: .7rem; }
-        .object p { color: var(--muted); margin: .15rem 0 0; font-size: 1rem; }
-
-        /* ---------- Pantalla LCD ---------- */
-        .guess-display {
-            text-align: right;
-            font-family: 'Space Mono', monospace;
-            font-size: clamp(2rem, 8vw, 2.8rem);
-            font-weight: 700;
-            color: var(--lcd-ink);
-            background: var(--lcd);
-            background-image: linear-gradient(180deg, rgba(255, 255, 255, .25), transparent 60%);
-            border: var(--border);
-            border-radius: 10px;
-            box-shadow: inset 0 3px 0 rgba(0, 0, 0, .12);
-            padding: .35rem 1rem;
-            margin: .25rem 0 1rem;
-            font-variant-numeric: tabular-nums;
-            letter-spacing: -.02em;
-            position: relative;
-        }
-
-        .guess-display::before {
-            content: attr(data-label);
-            position: absolute;
-            left: .8rem;
-            top: .45rem;
-            font-size: .7rem;
-            letter-spacing: .15em;
-            opacity: .55;
-        }
-
-        /* ---------- Slider ---------- */
-        input[type=range] {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 18px;
-            background: linear-gradient(90deg, var(--mint), var(--mustard), var(--tomato));
-            border: 2px solid var(--ink);
-            border-radius: 999px;
-            cursor: pointer;
-            margin: .4rem 0;
-        }
-
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: #fff;
-            border: 3px solid var(--ink);
-            box-shadow: 2px 2px 0 var(--ink);
-        }
-
-        input[type=range]::-moz-range-thumb {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: #fff;
-            border: 3px solid var(--ink);
-            box-shadow: 2px 2px 0 var(--ink);
-        }
-
-        input[type=range]:focus-visible { outline: 3px dashed var(--tomato); outline-offset: 4px; }
-
-        .scale-labels {
-            position: relative;
-            height: 1.1rem;
-            font-family: 'Space Mono', monospace;
-            font-size: .72rem;
-            color: var(--muted);
-        }
-
-        .scale-labels span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
-        .scale-labels span.first { transform: none; }
-        .scale-labels span.last { transform: translateX(-100%); }
-
-        .steps { display: flex; gap: .5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
-
-        .steps button, .manual input, .manual select {
-            font: 700 .95rem 'Space Mono', monospace;
-            border: 2px solid var(--ink);
-            border-radius: 10px;
-            background: #fff;
-            color: var(--ink);
-            box-shadow: 2px 2px 0 var(--ink);
-        }
-
-        .steps button { padding: .35rem .8rem; cursor: pointer; transition: transform .08s, box-shadow .08s; }
-        .steps button:hover { background: var(--mustard); }
-        .steps button:active { transform: translate(2px, 2px); box-shadow: none; }
-
-        .manual {
-            display: flex;
-            gap: .5rem;
-            justify-content: center;
-            align-items: center;
-            margin: 1rem 0 .25rem;
-            flex-wrap: wrap;
-        }
-
-        .manual input, .manual select { padding: .5rem .7rem; }
-        .manual input { width: 9rem; text-align: right; }
-        .manual input:focus, .manual select:focus { outline: none; background: #fffbe8; border-color: var(--tomato); }
-        .manual label { color: var(--muted); font-weight: 600; }
 
         /* ---------- Botones ---------- */
-        .btn {
-            display: block;
-            width: 100%;
-            margin-top: 1.4rem;
-            border: var(--border);
-            border-radius: 12px;
-            padding: .95rem 1rem;
-            font: 800 1.2rem 'Bricolage Grotesque', sans-serif;
-            letter-spacing: -.01em;
-            color: #fff;
-            background: var(--tomato);
-            box-shadow: var(--shadow-sm);
-            cursor: pointer;
-            transition: transform .08s, box-shadow .08s, filter .15s;
-        }
-
-        .btn:hover { filter: brightness(1.05); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
-        .btn:active { transform: translate(3px, 3px); box-shadow: none; }
-        .btn.secondary { background: #fff; color: var(--ink); }
-        .btn.secondary:hover { background: var(--mustard); }
-
-        /* ---------- Resultado de la ronda ---------- */
-        .result { text-align: center; }
-
-        .verdict { font-size: 1.8rem; font-weight: 800; margin: .5rem 0 .2rem; line-height: 1.15; letter-spacing: -.03em; }
-
-        .points {
-            display: inline-block;
-            font: 700 1.05rem 'Space Mono', monospace;
-            background: var(--mustard);
-            border: 2px solid var(--ink);
-            border-radius: 999px;
-            padding: .1rem .8rem;
-            transform: rotate(-2deg);
-        }
-
-        .compare { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1.25rem 0 .6rem; }
-
-        .compare div {
-            border: 2px solid var(--ink);
-            border-radius: 12px;
-            padding: .7rem;
-            background: #fff;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .compare small { display: block; color: var(--muted); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-        .compare b { font-family: 'Space Mono', monospace; font-size: 1.3rem; }
-        .compare div:first-child { background: #fff0ec; }
-        .compare .real { background: #e6f7ee; }
-
-        .ratio { color: var(--muted); font-size: .95rem; }
-
-        .fact {
-            background: var(--paper-2);
-            border: 2px dashed var(--ink);
-            border-radius: 12px;
-            padding: .75rem 1rem;
-            margin-top: 1rem;
-            font-size: .95rem;
-            text-align: left;
-        }
-
-        /* ---------- Balanza ---------- */
-        .balance { width: 100%; max-width: 360px; margin: 0 auto; display: block; overflow: visible; }
-        .balance .beam { transition: transform 1s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 180px 60px; }
-        .balance .pan { transition: transform 1s cubic-bezier(.3, 1.5, .5, 1); }
-
-        /* ---------- Resumen final ---------- */
-        .summary-score {
-            font-family: 'Space Mono', monospace;
-            font-size: clamp(2.6rem, 11vw, 3.4rem);
-            font-weight: 700;
-            text-align: center;
-            line-height: 1.1;
-            color: var(--tomato);
-            -webkit-text-stroke: 1.5px var(--ink);
-        }
-
-        .summary-score small { font-size: 1.1rem; color: var(--muted); -webkit-text-stroke: 0; }
-
-        .rank { text-align: center; font-size: 1.25rem; font-weight: 800; margin: .4rem 0 1rem; }
-
-        .history { list-style: none; padding: 0; margin: 0; border: 2px solid var(--ink); border-radius: 12px; background: #fff; overflow: hidden; }
-
-        .history li {
-            display: grid;
-            grid-template-columns: 2.2rem 1fr auto;
-            gap: .6rem;
+        .cta {
+            display: flex;
             align-items: center;
-            padding: .55rem .8rem;
-            border-bottom: 2px dashed rgba(31, 26, 23, .2);
-            font-size: .95rem;
-            font-weight: 600;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 64px;
+            border: 0;
+            border-radius: 20px;
+            background: var(--lime);
+            color: var(--bg);
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: 19px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(198, 255, 61, .3);
+            transition: transform .1s, filter .15s, opacity .2s;
         }
 
-        .history li:nth-child(even) { background: #fffaf0; }
-        .history li:last-child { border-bottom: 0; }
-        .history .e { font-size: 1.5rem; }
-        .history .d { color: var(--muted); font-size: .82rem; font-weight: 400; font-family: 'Space Mono', monospace; }
-        .history .p { font-family: 'Space Mono', monospace; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .cta:hover { filter: brightness(1.06); }
+        .cta:active { transform: scale(.97); }
+        .cta:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; transform: none; }
+        .cta.pink { background: var(--pink); box-shadow: 0 10px 30px rgba(255, 79, 163, .35); }
+        .cta.pulse:not(:disabled) { animation: glow 1.8s ease-in-out infinite; }
+        .cta svg { flex-shrink: 0; }
+        /* En partida, el botón principal se queda siempre a la vista */
+        #btn-guess, #btn-next, #duel-guess, #duel-next { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5; }
 
-        /* ---------- Intro ---------- */
-        .intro { text-align: center; }
-        .intro .emoji-plate { background: var(--mustard); }
-        .intro h1 { font-size: clamp(2.4rem, 9vw, 3.4rem); line-height: 1; margin: 1rem 0 .7rem; }
-        .intro h1 span { color: var(--tomato); }
-        .intro p { color: var(--muted); margin: 0 auto .5rem; max-width: 32rem; font-size: 1.05rem; }
-        .best { margin-top: .8rem; font-weight: 800; }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(198, 255, 61, .55); }
+            50% { box-shadow: 0 0 0 14px rgba(198, 255, 61, 0); }
+        }
 
-        /* ---------- Selección de modo ---------- */
-        .modes { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1.2rem; }
+        .ghost-btn {
+            min-height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .16);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 0 12px;
+        }
 
-        .mode-btn {
+        .ghost-btn:hover { background: rgba(255, 255, 255, .13); }
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            border: 0;
+            background: rgba(255, 255, 255, .07);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .icon-btn:hover { background: rgba(255, 255, 255, .13); }
+        :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+        /* ---------- Inicio ---------- */
+        .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-mark { width: 36px; height: 36px; border-radius: 11px; background: var(--lime); display: grid; place-items: center; }
+        .logo-text { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+
+        .streak-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 79, 163, .14);
+            border: 1px solid rgba(255, 79, 163, .45);
+            border-radius: 999px;
+            padding: 6px 11px 6px 8px;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 13px;
+            color: #FFC2DF;
+        }
+
+        .streak-chip.off { background: rgba(255, 255, 255, .06); border-color: var(--line); color: var(--muted); }
+        .streak-chip.off svg { fill: var(--muted); animation: none; }
+        .flame { animation: flick 1.2s ease-in-out infinite; transform-origin: 50% 90%; }
+
+        @keyframes flick {
+            0%, 100% { transform: scale(1) rotate(-3deg); }
+            50% { transform: scale(1.12) rotate(3deg); }
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 26px;
+            padding: 20px 20px 18px;
+            background: linear-gradient(160deg, #2A1E5C 0%, #1A1438 100%);
+            border: 1px solid var(--line);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(198, 255, 61, .35), rgba(198, 255, 61, 0) 70%);
+            pointer-events: none;
+        }
+
+        .hero-score { margin: 4px 0 2px; font-family: var(--display); font-weight: 900; font-size: clamp(44px, 14vw, 56px); line-height: 1; letter-spacing: -0.04em; color: var(--lime); }
+        .hero-score.empty { font-size: 22px; line-height: 1.25; color: var(--text); letter-spacing: -0.02em; }
+        .hero-sub { font-size: 14px; color: var(--soft); }
+        .level-row { margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+        .level-name { font-family: var(--display); font-weight: 700; font-size: 13px; }
+        .small-muted { font-size: 12px; color: var(--muted); }
+        .xp-bar { margin-top: 8px; height: 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+        .xp-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #8CFF3D, var(--lime)); transition: width 1.2s cubic-bezier(.2, .8, .2, 1); }
+        .hero .small-muted b { color: var(--text); }
+
+        .daily {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            text-align: left;
+            border: 0;
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            background: linear-gradient(120deg, var(--pink) 0%, var(--orange) 100%);
+            color: #fff;
+            cursor: pointer;
+            transition: transform .1s;
+        }
+
+        .daily:active { transform: scale(.98); }
+        .daily-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(14, 11, 31, .22); display: grid; place-items: center; flex-shrink: 0; }
+        .daily-title { font-family: var(--display); font-weight: 800; font-size: 15px; }
+        .daily-desc { font-size: 13px; color: #FFF0F7; }
+        .daily-time { text-align: right; flex-shrink: 0; }
+        .daily-time small { display: block; font-size: 11px; font-weight: 600; color: #FFF0F7; }
+        .daily-time b { font-family: var(--display); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+        .challenge-banner {
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            background: rgba(124, 198, 254, .12);
+            border: 1px solid rgba(124, 198, 254, .45);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .challenge-banner p { margin: 0; flex: 1; font-size: 14px; line-height: 1.4; color: #DCEFFF; }
+        .challenge-banner button { flex-shrink: 0; border: 0; border-radius: 14px; background: var(--sky); color: var(--bg); font-weight: 800; padding: 0 14px; min-height: 44px; cursor: pointer; }
+
+        .section-label { font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--muted); margin-top: 2px; }
+        .modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+        .mode {
+            text-align: left;
+            border-radius: var(--radius);
+            padding: 16px 14px;
+            background: var(--card);
+            border: 1px solid rgba(198, 255, 61, .35);
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: .2rem;
-            font: inherit;
-            color: var(--ink);
-            text-align: center;
-            background: #fff;
-            border: var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-sm);
-            padding: 1rem .8rem 1.1rem;
+            gap: 6px;
             cursor: pointer;
-            transition: transform .08s, box-shadow .08s, background .15s;
+            transition: transform .1s, background .15s;
         }
 
-        .mode-btn:hover { background: #fff0ec; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
-        .mode-btn.alt:hover { background: #e6f7ee; }
-        .mode-btn:active { transform: translate(3px, 3px); box-shadow: none; }
-        .mode-emoji { font-size: 2.2rem; line-height: 1.2; }
-        .mode-title { font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; }
-        .mode-desc { color: var(--muted); font-size: .88rem; line-height: 1.35; }
-        .mode-best { font: 700 .75rem 'Space Mono', monospace; margin-top: .3rem; }
-        .mode-best:empty { display: none; }
+        .mode:hover { background: #211A40; }
+        .mode:active { transform: scale(.97); }
+        .mode.duel { border-color: rgba(255, 79, 163, .4); }
+        .mode-icon { width: 44px; height: 44px; border-radius: 13px; background: rgba(198, 255, 61, .14); display: grid; place-items: center; }
+        .mode.duel .mode-icon { background: rgba(255, 79, 163, .16); }
+        .mode-title { font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1.15; }
+        .mode-desc { font-size: 12px; color: var(--muted); line-height: 1.35; }
+        .mode-best { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--lime); }
+        .mode.duel .mode-best { color: var(--pink-soft); }
 
-        @media (max-width: 480px) { .modes { grid-template-columns: 1fr; } }
+        .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+        .chip { display: flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); font-size: 12px; font-weight: 600; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex-shrink: 0; }
+        .caption { text-align: center; font-size: 12px; color: var(--muted); margin-top: -4px; }
 
-        button.brand { font-family: inherit; color: var(--ink); cursor: pointer; }
+        .settings { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding-top: 6px; }
+        .seg { display: inline-flex; border-radius: 999px; background: rgba(255, 255, 255, .07); padding: 3px; border: 1px solid var(--line); }
+        .seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; min-height: 32px; }
+        .seg button.active { background: var(--text); color: var(--bg); }
+        .sound-btn { border: 1px solid var(--line); background: rgba(255, 255, 255, .07); border-radius: 999px; padding: 0 12px; min-height: 38px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+        .sound-btn[aria-pressed="true"] { color: var(--text); }
 
-        /* ---------- Modo ¿Cuál pesa más? ---------- */
-        .duel-q { text-align: center; font-size: clamp(1.6rem, 6vw, 2rem); }
-        .duel-hint { text-align: center; color: var(--muted); margin: .2rem auto 0; max-width: 30rem; font-size: .95rem; }
+        /* ---------- Cabecera de partida ---------- */
+        .hud { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+        .segments { flex: 1; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+        .segments span { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .14); transition: background .3s; }
+        .segments .s-great { background: var(--lime); }
+        .segments .s-ok { background: var(--amber); }
+        .segments .s-low { background: var(--orange); }
+        .segments .s-zero { background: var(--red); }
+        .segments .s-now { background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, .8); }
+        .hud-score { text-align: right; flex-shrink: 0; }
+        .hud-score b { display: block; font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1; font-variant-numeric: tabular-nums; }
+        .hud-score small { font-size: 11px; color: var(--muted); }
 
-        .duel-balance {
-            display: block;
-            width: 100%;
-            max-width: 440px;
-            margin: .4rem auto 0;
-            overflow: visible;
+        .strip { display: flex; gap: 8px; }
+        .pace { flex: 1; min-width: 0; border-radius: 16px; padding: 10px 12px; background: rgba(198, 255, 61, .1); border: 1px solid rgba(198, 255, 61, .35); }
+        .pace.behind { background: rgba(255, 176, 32, .1); border-color: rgba(255, 176, 32, .4); }
+        .pace .eyebrow { font-size: 11px; color: var(--lime); letter-spacing: .1em; }
+        .pace.behind .eyebrow { color: var(--amber); }
+        .pace-text { font-family: var(--display); font-weight: 800; font-size: 14px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pace-bar { position: relative; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .12); margin-top: 8px; }
+        .pace-bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--lime); transition: width .6s; }
+        .pace.behind .pace-bar .fill { background: var(--amber); }
+        .pace-bar .mark { position: absolute; top: -4px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: var(--pink); transition: left .6s; }
+
+        .combo { width: 88px; flex-shrink: 0; border-radius: 16px; padding: 8px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); transition: background .3s, border-color .3s; }
+        .combo b { font-family: var(--display); font-weight: 900; font-size: 18px; line-height: 1.1; }
+        .combo small { font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+        .combo svg { fill: var(--muted); }
+        .combo.on { background: rgba(255, 79, 163, .14); border-color: rgba(255, 79, 163, .45); color: #FFC2DF; }
+        .combo.on svg { fill: var(--pink); animation: flick 1.2s ease-in-out infinite; transform-origin: 50% 90%; }
+        .combo.bump { animation: bump .5s cubic-bezier(.2, 1.8, .4, 1); }
+
+        @keyframes bump { 0% { transform: scale(.8); } 100% { transform: scale(1); } }
+
+        /* ---------- Objeto ---------- */
+        .stage { position: relative; height: 200px; display: grid; place-items: center; transition: height .35s; }
+        .stage.small { height: 112px; }
+        .stage.small + .obj-name p { display: none; }
+        .pedestal { position: absolute; width: 184px; height: 184px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3D2A8F 0%, #221A52 70%); box-shadow: 0 30px 60px rgba(0, 0, 0, .45), inset 0 2px 0 rgba(255, 255, 255, .12); transition: transform .35s; }
+        .ring { position: absolute; width: 184px; height: 184px; border-radius: 50%; border: 2px solid rgba(198, 255, 61, .5); animation: ring 2.2s ease-out infinite; transition: transform .35s; }
+        .stage.small .pedestal { transform: scale(.58); }
+        .stage.small .ring { display: none; }
+        .stage.small .ring { border-width: 3px; border-color: var(--lime); }
+        .obj { position: relative; font-size: 104px; line-height: 1; animation: bob 2.6s ease-in-out infinite; transition: font-size .35s; }
+        .stage.small .obj { font-size: 62px; }
+        .obj.enter { animation: enter .5s cubic-bezier(.2, 1.6, .4, 1), bob 2.6s ease-in-out .5s infinite; }
+
+        @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes ring { 0% { transform: scale(.85); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+        @keyframes enter { from { transform: scale(.3) rotate(-15deg); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .obj-name { text-align: center; }
+        .obj-name h2 { font-weight: 800; font-size: 24px; letter-spacing: -0.02em; line-height: 1.15; }
+        .obj-name p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+
+        /* ---------- Respuesta: báscula ---------- */
+        .readout-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .readout { font-family: var(--display); font-weight: 900; font-size: clamp(36px, 11vw, 46px); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+        .ruler {
+            position: relative;
+            height: 64px;
+            border-radius: 18px;
+            background: var(--ink);
+            border: 1px solid var(--line);
+            overflow: hidden;
             touch-action: none;
+            cursor: grab;
             user-select: none;
             -webkit-user-select: none;
-            cursor: grab;
         }
 
+        .ruler.dragging { cursor: grabbing; }
+        .ruler-strip { position: absolute; left: 0; top: 0; bottom: 0; will-change: transform; }
+        .tick { position: absolute; top: 18px; width: 1px; height: 14px; background: rgba(245, 243, 255, .35); }
+        .tick.major { top: 8px; width: 2px; height: 26px; background: var(--text); }
+        .tick-label { position: absolute; bottom: 6px; width: 70px; margin-left: -35px; text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+        .tick-label::before { content: ''; position: absolute; left: 50%; top: -12px; width: 2px; height: 8px; margin-left: -1px; background: var(--muted); }
+        .ruler-needle { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--lime); box-shadow: 0 0 14px var(--lime); pointer-events: none; }
+        .ruler-fade-l, .ruler-fade-r { position: absolute; top: 0; bottom: 0; width: 56px; pointer-events: none; }
+        .ruler-fade-l { left: 0; background: linear-gradient(90deg, var(--ink), rgba(18, 13, 42, 0)); }
+        .ruler-fade-r { right: 0; background: linear-gradient(270deg, var(--ink), rgba(18, 13, 42, 0)); }
+        .ruler-hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: -6px; }
+
+        .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+        .steps button { min-height: 44px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .06); font-family: var(--display); font-weight: 700; font-size: 14px; cursor: pointer; transition: transform .08s, background .15s; }
+        .steps button:hover { background: rgba(255, 255, 255, .12); }
+        .steps button:active { transform: scale(.93); }
+
+        .manual { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .manual label { font-size: 13px; font-weight: 600; color: var(--muted); }
+        .manual input, .manual select {
+            font: 700 15px 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--ink);
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 12px;
+            min-height: 44px;
+            padding: 0 10px;
+        }
+
+        .manual input { width: 7.5rem; text-align: right; }
+        .manual select { max-width: 100%; }
+        .manual input:focus, .manual select:focus { outline: none; border-color: var(--lime); }
+        .manual-amount { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .manual-amount b { font-family: var(--display); }
+        .manual-amount span { font-size: 13px; color: var(--muted); font-weight: 600; }
+        .manual input#duel-num { width: 5.5rem; }
+
+        /* ---------- Resultado de ronda ---------- */
+        .result { display: flex; flex-direction: column; gap: 12px; }
+        .verdict-wrap { text-align: center; }
+        .verdict { margin-top: 2px; font-family: var(--display); font-weight: 900; font-size: clamp(28px, 9vw, 38px); line-height: 1.05; letter-spacing: -0.03em; }
+        .pop { animation: pop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+
+        @keyframes pop {
+            0% { transform: scale(.4) rotate(-8deg); opacity: 0; }
+            60% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-1deg); }
+        }
+
+        .gain-row { display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .gain { font-family: var(--display); font-weight: 900; font-size: clamp(48px, 15vw, 62px); line-height: 1; letter-spacing: -0.04em; color: var(--lime); text-shadow: 0 0 28px rgba(198, 255, 61, .5); font-variant-numeric: tabular-nums; }
+        .gain.zero { color: var(--red); text-shadow: none; }
+        .gain.mid { color: var(--amber); text-shadow: none; }
+        .badges { display: flex; flex-direction: column; gap: 4px; }
+        .badge { padding: 4px 9px; border-radius: 999px; font-family: var(--display); font-weight: 800; font-size: 12px; white-space: nowrap; }
+        .badge.combo-b { background: var(--pink); color: var(--bg); }
+        .badge.xp { background: rgba(255, 255, 255, .12); font-family: 'Inter', sans-serif; font-weight: 700; }
+
+        .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .compare > div { border-radius: 18px; padding: 12px 14px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); min-width: 0; }
+        .compare .real-c { background: rgba(198, 255, 61, .12); border-color: rgba(198, 255, 61, .45); }
+        .compare .eyebrow { font-size: 11px; letter-spacing: .1em; }
+        .compare .real-c .eyebrow { color: var(--lime); }
+        .compare b { display: block; font-family: var(--display); font-weight: 800; font-size: 20px; margin-top: 2px; overflow-wrap: anywhere; }
+
+        .accuracy { border-radius: 18px; padding: 12px 14px; background: rgba(255, 255, 255, .05); }
+        .accuracy-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-weight: 600; }
+        .accuracy-top b { color: var(--text); }
+        .accuracy-bar { position: relative; height: 10px; border-radius: 5px; margin-top: 8px; background: linear-gradient(90deg, var(--red) 0%, var(--amber) 45%, var(--lime) 85%); }
+        .accuracy-bar i { position: absolute; top: -5px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--lime); left: 0; transition: left 1s cubic-bezier(.2, .8, .2, 1); }
+
+        .fact { display: flex; gap: 10px; align-items: flex-start; border-radius: 18px; padding: 12px 14px; background: rgba(124, 198, 254, .1); border: 1px solid rgba(124, 198, 254, .3); font-size: 14px; line-height: 1.45; color: #DCEFFF; }
+        .fact svg { flex-shrink: 0; margin-top: 1px; }
+        .pace-line { text-align: center; font-size: 13px; color: var(--soft); }
+        .pace-line b { color: var(--lime); }
+        .pace-line.behind b { color: var(--amber); }
+        .ratio-text { text-align: center; font-size: 14px; color: var(--soft); line-height: 1.45; }
+
+        /* ---------- Duelo ---------- */
+        .duel-title { text-align: center; }
+        .duel-title h1 { font-weight: 900; font-size: clamp(26px, 8vw, 30px); }
+        .duel-title p { margin: 4px 0 0; font-size: 14px; color: #D9C8E6; }
+        .duel-balance { display: block; width: 100%; max-width: 420px; margin: 0 auto; overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
         .duel-balance.dragging { cursor: grabbing; }
         .duel-balance.locked { cursor: default; }
         .d-beam, .d-pan, .d-ghost { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
@@ -420,298 +441,454 @@
         .duel-balance.dragging .d-beam, .duel-balance.dragging .d-pan { transition: none; }
         .duel-balance.revealing .d-beam, .duel-balance.revealing .d-pan { transition: transform 1.6s cubic-bezier(.25, 1.55, .45, 1); }
         .d-ghost { opacity: 0; }
-        .duel-balance.locked .d-ghost { opacity: .9; }
+        .duel-balance.locked .d-ghost { opacity: .95; }
         .d-pan text { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
-        .d-grip { fill: var(--mustard); stroke: var(--ink); stroke-width: 3; }
+        .d-grip { fill: var(--lime); stroke: var(--bg); stroke-width: 3; }
         .duel-balance.locked .d-grip { fill: #fff; }
 
-        .duel-names { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .3rem; text-align: center; }
-        .duel-names > div { border: 2px solid var(--ink); border-radius: 12px; background: #fff; padding: .45rem .5rem; transition: background .3s; }
-        .duel-names b { display: block; font-size: 1.05rem; line-height: 1.2; }
-        .d-w { display: block; font: 700 1rem 'Space Mono', monospace; color: var(--good); min-height: 1.4em; }
-        .duel-names .heavy { background: #e6f7ee; }
-        .duel-names .pick { background: #fff0ec; }
+        .duel-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: center; }
+        .duel-names > div { border-radius: 16px; padding: 10px 8px; background: rgba(255, 255, 255, .05); border: 2px solid rgba(255, 255, 255, .12); transition: background .3s, border-color .3s; min-width: 0; }
+        .duel-names b { display: block; font-family: var(--display); font-weight: 800; font-size: 14px; line-height: 1.2; color: #D9C8E6; }
+        .duel-names .d-w { display: block; font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--lime); min-height: 1.3em; margin-top: 2px; }
+        .duel-names .d-w:empty { display: none; }
+        .duel-names .pick { background: rgba(255, 79, 163, .2); border-color: var(--pink); }
+        .duel-names .pick b, .duel-names .heavy b { color: #fff; }
+        .duel-names .heavy { background: rgba(198, 255, 61, .14); border-color: var(--lime); }
 
-        .duel-readout {
-            text-align: center;
-            font-family: 'Space Mono', monospace;
-            font-weight: 700;
-            font-size: 1.05rem;
-            background: var(--lcd);
-            color: var(--lcd-ink);
-            border: var(--border);
-            border-radius: 10px;
-            box-shadow: inset 0 3px 0 rgba(0, 0, 0, .12);
-            padding: .55rem .8rem;
-            margin: 1rem 0 .6rem;
-            min-height: 3.1rem;
+        .duel-readout { border-radius: 20px; padding: 12px 14px; background: var(--ink); border: 1px solid rgba(255, 79, 163, .35); text-align: center; }
+        .duel-readout big { display: block; font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1.05; color: var(--pink-soft); }
+        .duel-readout span { display: block; font-size: 14px; font-weight: 600; margin-top: 4px; }
+        input[type=range].tilt { width: 100%; height: 28px; accent-color: var(--pink); cursor: pointer; margin: 0; }
+        .tilt-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--muted); }
+        .duel-legend { display: flex; justify-content: center; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+        .ghost-key { width: 2rem; border-top: 4px dashed var(--orange); }
+
+        /* ---------- Fin de partida ---------- */
+        .end-top { text-align: center; margin-top: 8px; }
+        .end-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid var(--line); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--soft); }
+        .end-badge.gold { background: rgba(255, 176, 32, .16); border-color: rgba(255, 176, 32, .5); color: #FFD27A; }
+        .end-score { margin: 12px 0 0; font-family: var(--display); font-weight: 900; font-size: clamp(60px, 20vw, 78px); line-height: .95; letter-spacing: -0.05em; color: var(--text); font-variant-numeric: tabular-nums; }
+        .end-score.shine { background: linear-gradient(100deg, var(--amber) 20%, #FFF3C4 40%, var(--pink) 60%, var(--amber) 80%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 3s linear infinite; }
+
+        @keyframes shine { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+        .end-sub { margin-top: 8px; font-size: 15px; color: #D9C8E6; }
+        .end-sub b { color: var(--lime); }
+        .end-sub s { color: var(--muted); }
+        .squares { display: flex; justify-content: center; gap: 5px; }
+        .squares span { width: 24px; height: 24px; border-radius: 7px; background: rgba(255, 255, 255, .14); }
+        .squares .s-great { background: var(--lime); }
+        .squares .s-ok { background: var(--amber); }
+        .squares .s-low { background: var(--orange); }
+        .squares .s-zero { background: var(--red); }
+
+        .level-card { border-radius: 24px; padding: 16px; background: linear-gradient(150deg, #2E1F63, #1A1438); border: 1px solid rgba(198, 255, 61, .4); }
+        .level-card-top { display: flex; align-items: center; gap: 12px; }
+        .trophy { width: 52px; height: 52px; border-radius: 16px; background: var(--lime); display: grid; place-items: center; flex-shrink: 0; }
+        .level-card .eyebrow { color: var(--lime); font-size: 12px; letter-spacing: .1em; }
+        .level-card h3 { font-weight: 800; font-size: 19px; margin-top: 2px; }
+
+        .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .stats > div { border-radius: 16px; padding: 10px 6px; background: rgba(255, 255, 255, .06); text-align: center; }
+        .stats b { display: block; font-family: var(--display); font-weight: 900; font-size: 22px; }
+        .stats small { font-size: 11px; color: #D9C8E6; font-weight: 600; }
+
+        .note { display: flex; align-items: center; gap: 10px; border-radius: 16px; padding: 10px 12px; font-size: 13px; line-height: 1.35; }
+        .note.streak { background: rgba(255, 79, 163, .12); border: 1px solid rgba(255, 79, 163, .4); }
+        .note.challenge { background: rgba(124, 198, 254, .12); border: 1px solid rgba(124, 198, 254, .45); color: #DCEFFF; }
+        .note svg { flex-shrink: 0; }
+        .end-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .text-btn { background: none; border: 0; color: var(--muted); font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px; }
+
+        details.rounds { border-radius: 18px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+        details.rounds summary { cursor: pointer; padding: 12px 14px; font-weight: 700; font-size: 14px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        details.rounds summary::-webkit-details-marker { display: none; }
+        details.rounds summary::after { content: '+'; font-family: var(--display); font-size: 18px; color: var(--muted); }
+        details.rounds[open] summary::after { content: '−'; }
+        .history { list-style: none; margin: 0; padding: 0 14px 8px; }
+        .history li { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+        .history .e { font-size: 1.5rem; }
+        .history .e.pair { font-size: 1.1rem; letter-spacing: -0.1em; white-space: nowrap; }
+        .history.duel li { grid-template-columns: 3.2rem 1fr auto; }
+        .history .d { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+        .history .p { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+        /* ---------- Confeti ---------- */
+        .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+        .confetti i { position: absolute; top: -20px; display: block; border-radius: 2px; animation: fall linear forwards; }
+
+        @keyframes fall {
+            0% { transform: translate3d(0, 0, 0) rotate(0); opacity: 1; }
+            100% { transform: translate3d(var(--dx), 105vh, 0) rotate(var(--rot)); opacity: .9; }
         }
 
-        .duel-readout big { font-size: 1.5rem; display: block; line-height: 1.1; }
-        input#duel-range { background: linear-gradient(90deg, var(--tomato), var(--mustard) 45%, #fff 50%, var(--mustard) 55%, var(--tomato)); }
-        .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: var(--shadow-sm); filter: none; }
+        .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--bg); font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; z-index: 60; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        .duel-manual { gap: .4rem; }
-        .duel-manual select { max-width: 100%; }
-        .manual input#duel-num { width: 5.5rem; }
-        .duel-amount { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
-        .duel-x, .duel-suffix { font-weight: 700; }
-        .duel-suffix { color: var(--muted); font-weight: 600; }
-
-        .duel-legend { display: flex; justify-content: center; align-items: center; gap: .5rem; color: var(--muted); font-size: .85rem; margin-top: .6rem; }
-        .ghost-key { width: 2rem; border-top: 4px dashed var(--tomato); }
-
-        .history .e.pair { font-size: 1.15rem; letter-spacing: -.1em; white-space: nowrap; }
-        .history.duel li { grid-template-columns: 3.2rem 1fr auto; }
-
-        .hidden { display: none !important; }
-
-        footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.25rem 0; font-family: 'Space Mono', monospace; }
-
-        @media (max-width: 480px) {
-            .brand { font-size: 1.02rem; padding: .25rem .7rem .3rem; }
-            .lang-switch button { padding: .28rem .5rem; font-size: .78rem; }
-            .header-row { gap: .5rem; flex-wrap: wrap; }
-            .manual input { width: 6.5rem; }
-            .card { padding: 1.2rem; box-shadow: 4px 4px 0 var(--ink); }
+        @media (max-width: 370px) {
+            .app { padding-left: 14px; padding-right: 14px; }
+            .logo-text { font-size: 15px; }
+            .modes { gap: 8px; }
+            .mode { padding: 14px 12px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
-
-        /* ---------- Cabecera e idioma ---------- */
-        .header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-
-        .lang-switch {
-            display: inline-flex;
-            border: 2px solid var(--ink);
-            border-radius: 999px;
-            overflow: hidden;
-            background: #fff;
-            box-shadow: 2px 2px 0 var(--ink);
-        }
-
-        .lang-switch button {
-            font: 700 .85rem 'Space Mono', monospace;
-            border: 0;
-            background: transparent;
-            color: var(--ink);
-            padding: .3rem .75rem;
-            cursor: pointer;
-        }
-
-        .switches { display: flex; gap: .4rem; flex-shrink: 0; }
-        .brand { white-space: nowrap; }
-
-        .lang-switch button + button { border-left: 2px solid var(--ink); }
-        .lang-switch button:hover { background: var(--paper-2); }
-        .lang-switch button.active { background: var(--ink); color: var(--paper); }
     </style>
 </head>
 
-<body>
-    <header>
-        <div class="wrap header-row">
-            <button type="button" class="brand" id="brand" data-i18n-aria="home">⚖️ <span data-i18n="brand">¿Cuánto pesa?</span></button>
-            <div class="switches">
-                <div class="lang-switch units-switch" role="group" data-i18n-aria="unitsLabel">
+<body data-screen="home">
+    <div class="app">
+
+        <!-- ================= Inicio ================= -->
+        <section id="screen-home" class="screen">
+            <div class="topbar">
+                <div class="logo">
+                    <div class="logo-mark">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 0 0 6 0L7 7M17 7l-3 7a3 3 0 0 0 6 0l-3-7"></path></svg>
+                    </div>
+                    <span class="logo-text">Guess the Mass</span>
+                </div>
+                <div class="streak-chip" id="streak-chip">
+                    <svg class="flame" width="18" height="18" viewBox="0 0 24 24" fill="#FF4FA3" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"></path></svg>
+                    <span id="streak-text"></span>
+                </div>
+            </div>
+
+            <div class="challenge-banner hidden" id="challenge-banner">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC6FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"></path></svg>
+                <p id="challenge-text"></p>
+                <button type="button" id="btn-accept" data-i18n="acceptChallenge"></button>
+            </div>
+
+            <div class="hero">
+                <div class="eyebrow" id="hero-label"></div>
+                <h1 class="hero-score" id="hero-score"></h1>
+                <div class="hero-sub" id="hero-sub"></div>
+                <div class="level-row">
+                    <span class="level-name" id="level-name"></span>
+                    <span class="small-muted" id="level-xp"></span>
+                </div>
+                <div class="xp-bar"><span id="xp-fill" style="width:0%"></span></div>
+                <div class="small-muted" id="level-next" style="margin-top:8px"></div>
+            </div>
+
+            <button type="button" class="daily" id="btn-daily">
+                <span class="daily-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+                </span>
+                <span style="flex:1;min-width:0">
+                    <span class="daily-title" data-i18n="daily" style="display:block"></span>
+                    <span class="daily-desc" id="daily-desc" style="display:block"></span>
+                </span>
+                <span class="daily-time">
+                    <small data-i18n="endsIn"></small>
+                    <b id="daily-countdown">--:--:--</b>
+                </span>
+            </button>
+
+            <div class="section-label" data-i18n="pickMode"></div>
+            <div class="modes">
+                <button type="button" class="mode" id="btn-classic">
+                    <span class="mode-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C6FF3D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="#C6FF3D"></circle></svg></span>
+                    <span class="mode-title" data-i18n="modeClassic"></span>
+                    <span class="mode-desc" data-i18n="modeClassicDesc"></span>
+                    <span class="mode-best" id="best-classic"></span>
+                </button>
+                <button type="button" class="mode duel" id="btn-duel">
+                    <span class="mode-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M3 9l18-3M6 8.5l-3 6a3 3 0 0 0 6 0l-3-6M18 6.5l-3 6a3 3 0 0 0 6 0l-3-6"></path></svg></span>
+                    <span class="mode-title" data-i18n="modeDuel"></span>
+                    <span class="mode-desc" data-i18n="modeDuelDesc"></span>
+                    <span class="mode-best" id="best-duel"></span>
+                </button>
+            </div>
+
+            <div class="chips" id="home-chips"></div>
+
+            <div class="grow"></div>
+
+            <button type="button" class="cta pulse" id="btn-play">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#0E0B1F" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"></path></svg>
+                <span id="play-text"></span>
+            </button>
+            <div class="caption" data-i18n="ctaCaption"></div>
+
+            <div class="settings">
+                <div class="seg" role="group" data-i18n-aria="unitsLabel">
                     <button type="button" data-units="metric">kg</button>
                     <button type="button" data-units="imperial">lb</button>
                 </div>
-                <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <div class="seg" role="group" aria-label="Idioma / Language">
                     <button type="button" data-lang="es" lang="es">ES</button>
                     <button type="button" data-lang="en" lang="en">EN</button>
                 </div>
+                <button type="button" class="sound-btn" id="btn-sound" aria-pressed="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path id="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path></svg>
+                    <span data-i18n="sound"></span>
+                </button>
             </div>
-        </div>
-    </header>
+        </section>
 
-    <main>
-        <div class="wrap">
+        <!-- ================= Partida: ¿Cuánto pesa? ================= -->
+        <section id="screen-game" class="screen hidden">
+            <div class="hud">
+                <button type="button" class="icon-btn" data-home data-i18n-aria="exit">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                </button>
+                <div class="segments" data-segments></div>
+                <div class="hud-score"><b data-score>0</b><small data-round></small></div>
+            </div>
 
-            <!-- Pantalla inicial -->
-            <section id="screen-intro" class="card intro">
-                <div class="emoji-plate"><div class="emoji">⚖️</div></div>
-                <h1 data-i18n-html="title"></h1>
-                <p data-i18n-html="intro1"></p>
-                <p data-i18n-html="intro2"></p>
-                <div class="modes">
-                    <button type="button" class="mode-btn" id="btn-start">
-                        <span class="mode-emoji">🎯</span>
-                        <span class="mode-title" data-i18n="modeClassic"></span>
-                        <span class="mode-desc" data-i18n="modeClassicDesc"></span>
-                        <span class="mode-best" id="best-classic"></span>
-                    </button>
-                    <button type="button" class="mode-btn alt" id="btn-start-duel">
-                        <span class="mode-emoji">⚖️</span>
-                        <span class="mode-title" data-i18n="modeDuel"></span>
-                        <span class="mode-desc" data-i18n="modeDuelDesc"></span>
-                        <span class="mode-best" id="best-duel"></span>
-                    </button>
+            <div class="strip">
+                <div class="pace" data-pace>
+                    <div class="eyebrow" data-i18n="pace"></div>
+                    <div class="pace-text" data-pace-text></div>
+                    <div class="pace-bar"><span class="fill" data-pace-fill style="width:0%"></span><span class="mark" data-pace-mark style="left:0%"></span></div>
                 </div>
-            </section>
-
-            <!-- Pantalla de juego -->
-            <section id="screen-game" class="card hidden">
-                <div class="hud">
-                    <span><span data-i18n="round"></span> <strong id="round">1</strong>/<span class="total-rounds">10</span></span>
-                    <span><span data-i18n="points"></span>: <strong id="score">0</strong></span>
+                <div class="combo" data-combo>
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"></path></svg>
+                    <b data-combo-n>×0</b>
+                    <small>COMBO</small>
                 </div>
-                <div class="progress"><span id="bar" style="width:0%"></span></div>
+            </div>
 
-                <div class="object">
-                    <div class="emoji-plate"><div class="emoji" id="obj-emoji">🍎</div></div>
-                    <h2 id="obj-name"></h2>
-                    <p id="obj-desc"></p>
-                </div>
+            <div class="stage" id="stage">
+                <div class="ring"></div>
+                <div class="pedestal"></div>
+                <div class="obj" id="obj-emoji"></div>
+            </div>
+            <div class="obj-name">
+                <h2 id="obj-name"></h2>
+                <p id="obj-desc"></p>
+            </div>
 
-                <!-- Entrada de la respuesta -->
-                <div id="guess-area">
-                    <div class="guess-display" id="guess-display" data-label="PESO">1 kg</div>
-                    <input type="range" id="slider" min="0" max="1000" step="1" data-i18n-aria="sliderLabel">
-                    <div class="scale-labels" id="scale-labels"></div>
-
-                    <div class="steps">
-                        <button type="button" data-mult="0.5">÷2</button>
-                        <button type="button" data-mult="0.9">−10%</button>
-                        <button type="button" data-mult="1.1">+10%</button>
-                        <button type="button" data-mult="2">×2</button>
+            <!-- Fase: responder -->
+            <div id="guess-area" style="display:flex;flex-direction:column;gap:14px;flex:1">
+                <div class="readout-row">
+                    <div class="readout" id="guess-display">1 kg</div>
+                    <div class="seg" role="group" data-i18n-aria="unitsLabel">
+                        <button type="button" data-units="metric">kg</button>
+                        <button type="button" data-units="imperial">lb</button>
                     </div>
-
-                    <div class="manual">
-                        <label for="manual-num" data-i18n="typeIt"></label>
-                        <input type="number" id="manual-num" min="0" step="any" inputmode="decimal">
-                        <select id="manual-unit" data-i18n-aria="unit"></select>
-                    </div>
-
-                    <button class="btn" id="btn-guess" data-i18n="weigh"></button>
                 </div>
-
-                <!-- Resultado de la ronda -->
-                <div id="result-area" class="result hidden">
-                    <svg class="balance" viewBox="0 0 360 170" aria-hidden="true">
-                        <rect x="172" y="60" width="16" height="90" rx="4" fill="#ffc23d" stroke="#1f1a17" stroke-width="3" />
-                        <rect x="120" y="148" width="120" height="12" rx="6" fill="#1f1a17" />
-                        <g class="beam" id="beam">
-                            <rect x="40" y="56" width="280" height="8" rx="4" fill="#1f1a17" />
-                            <circle cx="180" cy="60" r="9" fill="#ffc23d" stroke="#1f1a17" stroke-width="3" />
-                            <g class="pan" id="pan-left">
-                                <line x1="50" y1="60" x2="30" y2="110" stroke="#1f1a17" stroke-width="2" />
-                                <line x1="50" y1="60" x2="70" y2="110" stroke="#1f1a17" stroke-width="2" />
-                                <path d="M20 110 h60 a30 14 0 0 1 -60 0z" fill="#ff5a36" stroke="#1f1a17" stroke-width="3" />
-                                <text x="50" y="140" text-anchor="middle" font-size="12" fill="#1f1a17" font-weight="700" font-family="Space Mono, monospace" data-i18n="you"></text>
-                            </g>
-                            <g class="pan" id="pan-right">
-                                <line x1="310" y1="60" x2="290" y2="110" stroke="#1f1a17" stroke-width="2" />
-                                <line x1="310" y1="60" x2="330" y2="110" stroke="#1f1a17" stroke-width="2" />
-                                <path d="M280 110 h60 a30 14 0 0 1 -60 0z" fill="#2bb673" stroke="#1f1a17" stroke-width="3" />
-                                <text x="310" y="140" text-anchor="middle" font-size="12" fill="#1f1a17" font-weight="700" font-family="Space Mono, monospace" data-i18n="real"></text>
-                            </g>
-                        </g>
-                    </svg>
-
-                    <div class="verdict" id="verdict"></div>
-                    <div class="points" id="round-points"></div>
-
-                    <div class="compare">
-                        <div><small data-i18n="yourGuess"></small><b id="cmp-guess"></b></div>
-                        <div class="real"><small data-i18n="realWeight"></small><b id="cmp-real"></b></div>
-                    </div>
-                    <div class="ratio" id="ratio"></div>
-                    <div class="fact" id="fact"></div>
-
-                    <button class="btn" id="btn-next"></button>
+                <div class="ruler" id="ruler" tabindex="0" role="slider" data-i18n-aria="sliderLabel">
+                    <div class="ruler-strip" id="ruler-strip"></div>
+                    <div class="ruler-needle"></div>
+                    <div class="ruler-fade-l"></div>
+                    <div class="ruler-fade-r"></div>
                 </div>
-            </section>
-
-            <!-- Modo: ¿Cuál pesa más? -->
-            <section id="screen-duel" class="card hidden">
-                <div class="hud">
-                    <span><span data-i18n="round"></span> <strong id="duel-round">1</strong>/<span class="total-rounds">10</span></span>
-                    <span><span data-i18n="points"></span>: <strong id="duel-score">0</strong></span>
+                <div class="ruler-hint" data-i18n="rulerHint"></div>
+                <div class="steps">
+                    <button type="button" data-mult="0.5">÷2</button>
+                    <button type="button" data-mult="0.9">−10%</button>
+                    <button type="button" data-mult="1.1">+10%</button>
+                    <button type="button" data-mult="2">×2</button>
                 </div>
-                <div class="progress"><span id="duel-bar" style="width:0%"></span></div>
+                <div class="manual">
+                    <label for="manual-num" data-i18n="typeIt"></label>
+                    <input type="number" id="manual-num" min="0" step="any" inputmode="decimal">
+                    <select id="manual-unit" data-i18n-aria="unit"></select>
+                </div>
+                <div class="grow"></div>
+                <button type="button" class="cta" id="btn-guess">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 0 0 6 0L7 7M17 7l-3 7a3 3 0 0 0 6 0l-3-7"></path></svg>
+                    <span data-i18n="weigh"></span>
+                </button>
+            </div>
 
-                <h2 class="duel-q" data-i18n="modeDuel"></h2>
-                <p class="duel-hint" id="duel-hint" data-i18n="duelHint"></p>
+            <!-- Fase: resultado -->
+            <div id="result-area" class="result hidden" style="flex:1">
+                <div class="verdict-wrap"><div class="verdict" id="verdict"></div></div>
+                <div class="gain-row">
+                    <div class="gain" id="gain">+0</div>
+                    <div class="badges" id="gain-badges"></div>
+                </div>
+                <div class="compare">
+                    <div><div class="eyebrow" data-i18n="youSaid"></div><b id="cmp-guess"></b></div>
+                    <div class="real-c"><div class="eyebrow" data-i18n="realWeight"></div><b id="cmp-real"></b></div>
+                </div>
+                <div class="accuracy">
+                    <div class="accuracy-top"><span data-i18n="precision"></span><b id="acc-text"></b></div>
+                    <div class="accuracy-bar"><i id="acc-dot"></i></div>
+                </div>
+                <div class="ratio-text" id="ratio"></div>
+                <div class="fact">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7CC6FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"></path></svg>
+                    <span id="fact"></span>
+                </div>
+                <div class="grow"></div>
+                <div class="pace-line" data-pace-line></div>
+                <button type="button" class="cta" id="btn-next">
+                    <span data-next-text></span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </button>
+            </div>
+        </section>
 
-                <svg id="duel-svg" class="duel-balance" viewBox="0 0 400 290" role="img" data-i18n-aria="duelSvgLabel">
-                    <rect x="192" y="70" width="16" height="190" rx="5" fill="#ffc23d" stroke="#1f1a17" stroke-width="3" />
-                    <rect x="130" y="256" width="140" height="16" rx="8" fill="#1f1a17" />
-                    <g id="d-ghost" class="d-ghost">
-                        <line x1="40" y1="70" x2="360" y2="70" stroke="#ff5a36" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round" />
+        <!-- ================= Partida: ¿Cuál pesa más? ================= -->
+        <section id="screen-duel" class="screen hidden">
+            <div class="hud">
+                <button type="button" class="icon-btn" data-home data-i18n-aria="exit">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                </button>
+                <div class="segments" data-segments></div>
+                <div class="hud-score"><b data-score>0</b><small data-round></small></div>
+            </div>
+
+            <div class="strip">
+                <div class="pace" data-pace>
+                    <div class="eyebrow" data-i18n="pace"></div>
+                    <div class="pace-text" data-pace-text></div>
+                    <div class="pace-bar"><span class="fill" data-pace-fill style="width:0%"></span><span class="mark" data-pace-mark style="left:0%"></span></div>
+                </div>
+                <div class="combo" data-combo>
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"></path></svg>
+                    <b data-combo-n>×0</b>
+                    <small>COMBO</small>
+                </div>
+            </div>
+
+            <div class="duel-title" id="duel-title">
+                <h1 data-i18n="modeDuel"></h1>
+                <p data-i18n="duelHint"></p>
+            </div>
+
+            <svg id="duel-svg" class="duel-balance" viewBox="0 0 400 290" role="img" data-i18n-aria="duelSvgLabel">
+                <ellipse cx="200" cy="276" rx="130" ry="10" fill="rgba(0,0,0,.35)"></ellipse>
+                <rect x="191" y="70" width="18" height="192" rx="7" fill="#FF4FA3"></rect>
+                <rect x="135" y="258" width="130" height="14" rx="7" fill="#F5F3FF"></rect>
+                <g id="d-ghost" class="d-ghost">
+                    <line x1="34" y1="70" x2="366" y2="70" stroke="#FF7A59" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"></line>
+                </g>
+                <g id="d-beam" class="d-beam">
+                    <rect x="28" y="65" width="344" height="10" rx="5" fill="#F5F3FF"></rect>
+                    <g id="d-pan-left" class="d-pan">
+                        <line x1="60" y1="70" x2="22" y2="176" stroke="#D9C8E6" stroke-width="2"></line>
+                        <line x1="60" y1="70" x2="98" y2="176" stroke="#D9C8E6" stroke-width="2"></line>
+                        <text id="d-emoji-left" x="60" y="170" text-anchor="middle" font-size="54"></text>
+                        <path d="M12 176 h96 a48 20 0 0 1 -96 0z" fill="#7CC6FE"></path>
                     </g>
-                    <g id="d-beam" class="d-beam">
-                        <rect x="34" y="65" width="332" height="10" rx="5" fill="#1f1a17" />
-                        <g id="d-pan-left" class="d-pan">
-                            <line x1="60" y1="70" x2="22" y2="176" stroke="#1f1a17" stroke-width="2.5" />
-                            <line x1="60" y1="70" x2="98" y2="176" stroke="#1f1a17" stroke-width="2.5" />
-                            <text id="d-emoji-left" x="60" y="170" text-anchor="middle" font-size="52">🐈</text>
-                            <path d="M12 176 h96 a48 20 0 0 1 -96 0z" fill="#7cc6fe" stroke="#1f1a17" stroke-width="3" />
-                        </g>
-                        <g id="d-pan-right" class="d-pan">
-                            <line x1="340" y1="70" x2="302" y2="176" stroke="#1f1a17" stroke-width="2.5" />
-                            <line x1="340" y1="70" x2="378" y2="176" stroke="#1f1a17" stroke-width="2.5" />
-                            <text id="d-emoji-right" x="340" y="170" text-anchor="middle" font-size="52">🐁</text>
-                            <path d="M292 176 h96 a48 20 0 0 1 -96 0z" fill="#7cc6fe" stroke="#1f1a17" stroke-width="3" />
-                        </g>
-                        <circle class="d-grip" cx="34" cy="70" r="11" />
-                        <circle class="d-grip" cx="366" cy="70" r="11" />
+                    <g id="d-pan-right" class="d-pan">
+                        <line x1="340" y1="70" x2="302" y2="176" stroke="#D9C8E6" stroke-width="2"></line>
+                        <line x1="340" y1="70" x2="378" y2="176" stroke="#D9C8E6" stroke-width="2"></line>
+                        <text id="d-emoji-right" x="340" y="170" text-anchor="middle" font-size="54"></text>
+                        <path d="M292 176 h96 a48 20 0 0 1 -96 0z" fill="#7CC6FE"></path>
                     </g>
-                    <circle cx="200" cy="70" r="12" fill="#ffc23d" stroke="#1f1a17" stroke-width="3" />
-                </svg>
+                    <circle class="d-grip" cx="28" cy="70" r="11"></circle>
+                    <circle class="d-grip" cx="372" cy="70" r="11"></circle>
+                </g>
+                <circle cx="200" cy="70" r="13" fill="#C6FF3D" stroke="#0E0B1F" stroke-width="3"></circle>
+            </svg>
 
-                <div class="duel-names">
-                    <div id="d-side-left"><b id="d-name-left"></b><span id="d-w-left" class="d-w"></span></div>
-                    <div id="d-side-right"><b id="d-name-right"></b><span id="d-w-right" class="d-w"></span></div>
+            <div class="duel-names">
+                <div id="d-side-left"><b id="d-name-left"></b><span id="d-w-left" class="d-w"></span></div>
+                <div id="d-side-right"><b id="d-name-right"></b><span id="d-w-right" class="d-w"></span></div>
+            </div>
+
+            <div id="duel-guess-area" style="display:flex;flex-direction:column;gap:12px;flex:1">
+                <div class="duel-readout" id="duel-readout"></div>
+                <div>
+                    <input type="range" class="tilt" id="duel-range" min="-100" max="100" step="1" value="0" data-i18n-aria="duelRangeLabel">
+                    <div class="tilt-labels"><span>×1000</span><span>×10</span><span>=</span><span>×10</span><span>×1000</span></div>
                 </div>
+                <div class="manual">
+                    <label for="duel-num" data-i18n="typeIt"></label>
+                    <select id="duel-side" data-i18n-aria="duelSideLabel">
+                        <option value="0" id="duel-opt-none"></option>
+                        <option value="-1" id="duel-opt-left"></option>
+                        <option value="1" id="duel-opt-right"></option>
+                    </select>
+                    <span class="manual-amount">
+                        <b>×</b>
+                        <input type="number" id="duel-num" min="1" max="1000" step="any" inputmode="decimal" data-i18n-aria="duelNumLabel">
+                        <span data-i18n="duelSuffix"></span>
+                    </span>
+                </div>
+                <div class="grow"></div>
+                <button type="button" class="cta pink" id="duel-guess" disabled>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 0 0 6 0L7 7M17 7l-3 7a3 3 0 0 0 6 0l-3-7"></path></svg>
+                    <span data-i18n="weigh"></span>
+                </button>
+            </div>
 
-                <div id="duel-guess-area">
-                    <div class="duel-readout" id="duel-readout"></div>
-                    <input type="range" id="duel-range" min="-100" max="100" step="1" value="0" data-i18n-aria="duelRangeLabel">
-                    <div class="scale-labels duel-labels"><span class="first" style="left:0">×1000</span><span style="left:21%">×10</span><span style="left:50%">=</span><span style="left:79%">×10</span><span class="last" style="left:100%">×1000</span></div>
-                    <div class="manual duel-manual">
-                        <label for="duel-num" data-i18n="typeIt"></label>
-                        <select id="duel-side" data-i18n-aria="duelSideLabel">
-                            <option value="0" id="duel-opt-none"></option>
-                            <option value="-1" id="duel-opt-left"></option>
-                            <option value="1" id="duel-opt-right"></option>
-                        </select>
-                        <span class="duel-amount">
-                            <span class="duel-x">×</span>
-                            <input type="number" id="duel-num" min="1" max="1000" step="any" inputmode="decimal" data-i18n-aria="duelNumLabel">
-                            <span class="duel-suffix" data-i18n="duelSuffix"></span>
-                        </span>
+            <div id="duel-result" class="result hidden" style="flex:1">
+                <div class="verdict-wrap"><div class="verdict" id="duel-verdict"></div></div>
+                <div class="gain-row">
+                    <div class="gain" id="duel-gain">+0</div>
+                    <div class="badges" id="duel-badges"></div>
+                </div>
+                <div class="ratio-text" id="duel-ratio"></div>
+                <div class="duel-legend"><span class="ghost-key"></span><span data-i18n="duelGhost"></span></div>
+                <div class="grow"></div>
+                <div class="pace-line" data-pace-line></div>
+                <button type="button" class="cta pink" id="duel-next">
+                    <span data-next-text></span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= Fin de partida ================= -->
+        <section id="screen-end" class="screen hidden">
+            <div class="end-top">
+                <div class="end-badge" id="end-badge"></div>
+                <h1 class="end-score" id="end-score">0</h1>
+                <div class="end-sub" id="end-sub"></div>
+            </div>
+            <div class="squares" id="end-squares"></div>
+
+            <div class="note challenge hidden" id="end-challenge"></div>
+
+            <div class="level-card">
+                <div class="level-card-top">
+                    <div class="trophy">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path></svg>
                     </div>
-                    <button class="btn" id="duel-guess" data-i18n="weigh" disabled></button>
+                    <div style="flex:1;min-width:0">
+                        <div class="eyebrow" id="end-level-eyebrow"></div>
+                        <h3 id="end-level-name"></h3>
+                    </div>
                 </div>
+                <div class="xp-bar" style="margin-top:12px"><span id="end-xp-fill" style="width:0%"></span></div>
+                <div class="small-muted" id="end-xp-text" style="margin-top:6px"></div>
+            </div>
 
-                <div id="duel-result" class="result hidden">
-                    <div class="verdict" id="duel-verdict"></div>
-                    <div class="points" id="duel-points"></div>
-                    <div class="ratio" id="duel-ratio"></div>
-                    <div class="duel-legend"><span class="ghost-key"></span><span data-i18n="duelGhost"></span></div>
-                    <button class="btn" id="duel-next"></button>
-                </div>
-            </section>
+            <div class="stats">
+                <div><b id="st-nailed" style="color:var(--lime)">0</b><small data-i18n="stNailed"></small></div>
+                <div><b id="st-combo" style="color:var(--pink-soft)">×0</b><small data-i18n="stCombo"></small></div>
+                <div><b id="st-acc" style="color:var(--sky)">0 %</b><small data-i18n="stAcc"></small></div>
+            </div>
 
-            <!-- Pantalla final -->
-            <section id="screen-end" class="card hidden">
-                <h2 style="text-align:center;margin-bottom:.5rem" data-i18n="finalTitle"></h2>
-                <div class="summary-score"><span id="final-score">0</span><small id="max-score"></small></div>
-                <div class="rank" id="rank"></div>
-                <div class="best" id="best-end" style="text-align:center;margin-bottom:1rem"></div>
+            <div class="note streak" id="end-streak">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF4FA3" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"></path></svg>
+                <span id="end-streak-text"></span>
+            </div>
+
+            <details class="rounds">
+                <summary data-i18n="seeRounds"></summary>
                 <ul class="history" id="history"></ul>
-                <button class="btn" id="btn-again" data-i18n="again"></button>
-                <button class="btn secondary" id="btn-menu" data-i18n="menu"></button>
-                <button class="btn secondary" id="btn-share" data-i18n="share"></button>
-            </section>
+            </details>
 
-        </div>
-    </main>
+            <div class="grow"></div>
 
-    <footer data-i18n="footer"></footer>
+            <button type="button" class="cta pulse" id="btn-again">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg>
+                <span data-i18n="again"></span>
+            </button>
+            <div class="end-actions">
+                <button type="button" class="ghost-btn" data-home><span data-i18n="home"></span></button>
+                <button type="button" class="ghost-btn" id="btn-challenge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"></path></svg>
+                    <span data-i18n="challengeFriend"></span>
+                </button>
+            </div>
+            <button type="button" class="text-btn" id="btn-share" data-i18n="share"></button>
+        </section>
+    </div>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
         (function () {
@@ -774,256 +951,298 @@
             const T = {
                 es: {
                     locale: 'es-ES',
-                    docTitle: '¿Cuánto pesa? · Adivina el peso de las cosas',
+                    docTitle: 'Guess the Mass · ¿Cuánto pesa?',
                     docDesc: 'Juego: adivina el peso de animales, objetos y vehículos. 10 rondas, ¿cuánto te acercas?',
-                    brand: '¿Cuánto pesa?',
-                    title: '¿Cuánto <span>pesa</span>?',
-                    intro1: 'Animales, comida, objetos y vehículos: de una hormiga a una ballena azul. ¿Tienes buen ojo para el peso?',
-                    intro2: '<b>10 rondas</b> y hasta <b>1.000 puntos</b> por ronda. Elige modo:',
-                    start: 'Empezar',
-                    home: 'Volver al inicio',
-                    menu: 'Cambiar de modo',
+                    yourBest: 'Tu récord',
+                    ofMax: n => `de ${n}`,
+                    noBest: 'Aún sin récord. ¡Estrena uno!',
+                    noBestSub: '10 rondas, hasta 1.000 puntos cada una.',
+                    level: (n, name) => `Nivel ${n} · ${name}`,
+                    xpOf: (a, b) => `${a} / ${b} XP`,
+                    toNext: (n, name) => `Te faltan ${n} XP para <b>${name}</b>`,
+                    levels: ['Novato', 'Aprendiz', 'Tanteador', 'Buen pulso', 'Afinado', 'Ojo fino', 'Ojo clínico', 'Báscula humana', 'Balanza de precisión', 'Leyenda del peso'],
+                    streakDays: n => n === 1 ? '1 día' : `${n} días`,
+                    daily: 'Reto del día',
+                    dailyDesc: 'Los mismos 10 objetos para todos',
+                    dailyDone: n => `Hecho hoy: ${n} puntos`,
+                    endsIn: 'Termina en',
+                    pickMode: 'Elige modo',
                     modeClassic: '¿Cuánto pesa?',
-                    modeClassicDesc: 'Adivina el peso exacto de cada cosa.',
+                    modeClassicDesc: 'Adivina el peso exacto',
                     modeDuel: '¿Cuál pesa más?',
-                    modeDuelDesc: 'Dos cosas en la balanza: inclínala hacia la más pesada.',
-                    duelHint: 'Arrastra la balanza hacia el lado que pese más. Cuanto más la inclines, más diferencia.',
+                    modeDuelDesc: 'Inclina la balanza',
+                    recordShort: n => `Récord ${n}`,
+                    noRecordShort: 'Sin récord aún',
+                    chipGames: n => n === 1 ? '1 partida' : `${n.toLocaleString('es-ES')} partidas`,
+                    chipNailed: n => `${n} clavados`,
+                    chipCombo: n => `Mejor combo ×${n}`,
+                    cta: 'Batir mi récord',
+                    ctaFirst: 'Jugar',
+                    ctaCaption: 'Partida de 10 rondas · unos 2 minutos',
+                    challenged: (s, m) => `Te han retado: <b>${s} puntos</b> en «${m}». ¿Lo superas con los mismos objetos?`,
+                    acceptChallenge: 'Aceptar',
+                    unitsLabel: 'Unidades',
+                    sound: 'Sonido',
+                    exit: 'Salir al inicio',
+                    roundOf: (a, b) => `Ronda ${a}/${b}`,
+                    pace: 'Ritmo de récord',
+                    paceAhead: n => `+${n} sobre tu récord`,
+                    paceBehind: n => `−${n} bajo tu récord`,
+                    paceEven: 'Igual que tu récord',
+                    paceTarget: n => `A batir: ${n}`,
+                    paceNone: 'Marca tu primer récord',
+                    paceLineAhead: n => `Vas <b>+${n}</b> por encima de tu récord. ¡No pares!`,
+                    paceLineBehind: n => `Estás a <b>${n}</b> de tu récord. ¡Remonta!`,
+                    paceLineEven: 'Vas <b>igualado</b> con tu récord.',
+                    sliderLabel: 'Peso estimado',
+                    rulerHint: 'Desliza la regla o usa los botones',
+                    typeIt: 'o escríbelo:',
+                    unit: 'Unidad',
+                    weigh: '¡Pesar!',
+                    youSaid: 'Tú dijiste',
+                    realWeight: 'Peso real',
+                    precision: 'Precisión',
+                    next: 'Siguiente',
+                    seeResult: 'Ver resultado',
+                    plusXp: n => `+${n} XP`,
+                    combo: n => `COMBO ×${n}`,
+                    exact: 'Prácticamente exacto.',
+                    over: n => `Tu respuesta es ${n} veces el peso real.`,
+                    under: n => `El peso real es ${n} veces tu respuesta.`,
+                    verdicts: {
+                        perfect: '¡Clavado!', almost: '¡Casi clavado!', close: '¡Muy cerca!',
+                        overA: 'Te has pasado un poco', underA: 'Te has quedado corto',
+                        overB: 'Te has pasado bastante', underB: 'Pesa mucho más',
+                        overC: '¡Ni de lejos! Pesa mucho menos', underC: '¡Ni de lejos! Pesa muchísimo más'
+                    },
+                    duelHint: 'Inclina la balanza. Cuanto más, más diferencia.',
                     duelSvgLabel: 'Balanza con dos objetos',
                     duelRangeLabel: 'Inclinación de la balanza',
-                    duelMove: 'Mueve la balanza ↕',
-                    duelPick: (n, r) => `<big>×${r}</big>${n} pesa más`,
+                    duelMove: '<big>=</big><span>Mueve la balanza</span>',
+                    duelPick: (n, r) => `<big>×${r}</big><span>${n} pesa más</span>`,
                     duelGhost: 'tu respuesta',
                     duelWhich: '¿Cuál?',
                     duelSuffix: 'veces más',
                     duelSideLabel: 'Qué pesa más',
                     duelNumLabel: 'Cuántas veces más pesa',
                     duelVerdicts: {
-                        wrong: '¡Al revés! 🙃', perfect: '¡Clavado! 🎯', great: '¡Muy bien! 🔥',
+                        wrong: '¡Al revés!', perfect: '¡Clavado!', great: '¡Muy bien!',
                         more: 'Bien, pero la diferencia es mayor', less: 'Bien, pero la diferencia es menor'
                     },
-                    duelReal: (a, b, r) => `${a} pesa ${r} veces más que ${b}.`,
+                    duelReal: (a, b, r) => `<b>${a}</b> pesa ${r} veces más que ${b}.`,
                     duelYou: (n, r) => `Tú dijiste: ${n} ×${r}.`,
                     duelHistory: (n, r, n2, r2) => `Tú: ${n} ×${r} · Real: ${n2} ×${r2}`,
                     vs: 'vs',
-                    round: 'Ronda',
-                    points: 'Puntos',
-                    display: 'PESO',
-                    sliderLabel: 'Peso estimado',
-                    typeIt: 'o escríbelo:',
-                    unit: 'Unidad',
-                    unitsLabel: 'Unidades',
-                    weigh: '¡Pesar! ⚖️',
-                    you: 'Tú',
-                    real: 'Real',
-                    yourGuess: 'Tu respuesta',
-                    realWeight: 'Peso real',
-                    next: 'Siguiente →',
-                    seeResult: 'Ver resultado 🏁',
-                    finalTitle: 'Resultado final',
-                    again: 'Jugar otra vez',
-                    share: 'Copiar resultado 📋',
-                    copied: '¡Copiado! ✅',
-                    copyPrompt: 'Copia tu resultado:',
-                    footer: '¿Cuánto pesa? · Adivina el peso de las cosas',
-                    best: n => `🏆 Tu récord: ${n} puntos`,
-                    bestEnd: n => `Tu récord: ${n} puntos`,
-                    newBest: '🎉 ¡Nuevo récord!',
-                    plusPts: n => `+${n} puntos`,
-                    exact: 'Prácticamente exacto.',
-                    over: n => `Tu respuesta es ${n} veces el peso real.`,
-                    under: n => `El peso real es ${n} veces tu respuesta.`,
                     historyLine: (g, r) => `Tú: ${g} · Real: ${r}`,
-                    verdicts: {
-                        perfect: '¡Clavado! 🎯', almost: '¡Casi perfecto! 🔥', close: 'Muy cerca 👏',
-                        overA: 'Te has pasado un poco', underA: 'Te has quedado corto',
-                        overB: 'Te has pasado bastante 😅', underB: 'Pesa mucho más 😮',
-                        overC: '¡Ni de lejos! Pesa mucho menos 🪶', underC: '¡Ni de lejos! Pesa muchísimo más 🏋️'
-                    },
-                    ranks: ['🏆 Báscula humana', '🥇 Ojo clínico', '🥈 Nada mal', '🥉 Se puede mejorar', '🪶 Mejor no te dediques a pesar maletas']
+                    newRecord: 'NUEVO RÉCORD',
+                    firstRecord: 'TU PRIMER RÉCORD',
+                    gameOver: 'PARTIDA TERMINADA',
+                    dailyOver: 'RETO DEL DÍA',
+                    beforeRec: (a, d) => `Antes <s>${a}</s> · <b>+${d}</b>`,
+                    missed: (b, d) => `Tu récord: ${b} · te faltaron <b>${d}</b>`,
+                    firstSub: 'Ahora, a superarlo',
+                    levelUp: n => `¡Subes a nivel ${n}!`,
+                    levelNow: n => `Nivel ${n}`,
+                    xpTo: (a, n) => `${a} / 1.000 XP para el nivel ${n}`,
+                    gainedXp: n => `+${n} XP en esta partida`,
+                    stNailed: 'clavados',
+                    stCombo: 'mejor combo',
+                    stAcc: 'precisión',
+                    streakMsg: n => `Racha de <b>${n === 1 ? '1 día' : n + ' días'}</b>. Vuelve mañana para no perderla.`,
+                    challengeWon: (a, b) => `<b>¡Reto superado!</b> ${a} contra ${b}.`,
+                    challengeLost: (a, b) => `<b>Reto perdido:</b> ${a} contra ${b}. ¡Otra vez!`,
+                    seeRounds: 'Ver las 10 rondas',
+                    again: 'Una más',
+                    home: 'Inicio',
+                    challengeFriend: 'Retar a un amigo',
+                    share: 'Copiar resultado',
+                    copied: '¡Copiado!',
+                    linkCopied: 'Enlace del reto copiado',
+                    copyPrompt: 'Copia tu resultado:',
+                    challengeText: (s, m) => `⚖️ He sacado ${s} puntos en «${m}» de Guess the Mass. ¿Me superas con los mismos 10 objetos?`
                 },
                 en: {
                     locale: 'en-US',
-                    docTitle: 'Guess the Mass · How much does it weigh?',
+                    docTitle: 'Guess the Mass · How heavy is it?',
                     docDesc: 'Game: guess the weight of animals, objects and vehicles. 10 rounds — how close can you get?',
-                    brand: 'Guess the Mass',
-                    title: 'Guess the <span>Mass</span>',
-                    intro1: 'Animals, food, objects and vehicles: from an ant to a blue whale. Do you have an eye for weight?',
-                    intro2: '<b>10 rounds</b> and up to <b>1,000 points</b> per round. Pick a mode:',
-                    start: 'Start',
-                    home: 'Back to start',
-                    menu: 'Change mode',
+                    yourBest: 'Your best',
+                    ofMax: n => `out of ${n}`,
+                    noBest: 'No record yet. Set one!',
+                    noBestSub: '10 rounds, up to 1,000 points each.',
+                    level: (n, name) => `Level ${n} · ${name}`,
+                    xpOf: (a, b) => `${a} / ${b} XP`,
+                    toNext: (n, name) => `${n} XP to <b>${name}</b>`,
+                    levels: ['Rookie', 'Apprentice', 'Guesser', 'Steady hand', 'Fine-tuned', 'Sharp eye', 'Expert eye', 'Human scale', 'Precision balance', 'Weight legend'],
+                    streakDays: n => n === 1 ? '1 day' : `${n} days`,
+                    daily: 'Daily challenge',
+                    dailyDesc: 'Same 10 items for everyone',
+                    dailyDone: n => `Done today: ${n} points`,
+                    endsIn: 'Ends in',
+                    pickMode: 'Pick a mode',
                     modeClassic: 'How heavy?',
-                    modeClassicDesc: 'Guess the exact weight of each thing.',
+                    modeClassicDesc: 'Guess the exact weight',
                     modeDuel: 'Which is heavier?',
-                    modeDuelDesc: 'Two things on the scale: tip it toward the heavier one.',
-                    duelHint: 'Drag the scale toward the heavier side. The more you tip it, the bigger the difference.',
+                    modeDuelDesc: 'Tip the scale',
+                    recordShort: n => `Best ${n}`,
+                    noRecordShort: 'No best yet',
+                    chipGames: n => n === 1 ? '1 game' : `${n.toLocaleString('en-US')} games`,
+                    chipNailed: n => `${n} nailed`,
+                    chipCombo: n => `Best combo ×${n}`,
+                    cta: 'Beat my record',
+                    ctaFirst: 'Play',
+                    ctaCaption: '10 rounds · about 2 minutes',
+                    challenged: (s, m) => `You've been challenged: <b>${s} points</b> in “${m}”. Can you beat it with the same items?`,
+                    acceptChallenge: 'Accept',
+                    unitsLabel: 'Units',
+                    sound: 'Sound',
+                    exit: 'Back to home',
+                    roundOf: (a, b) => `Round ${a}/${b}`,
+                    pace: 'Record pace',
+                    paceAhead: n => `+${n} ahead of your best`,
+                    paceBehind: n => `${n} behind your best`,
+                    paceEven: 'Level with your best',
+                    paceTarget: n => `To beat: ${n}`,
+                    paceNone: 'Set your first record',
+                    paceLineAhead: n => `You're <b>+${n}</b> ahead of your best. Keep going!`,
+                    paceLineBehind: n => `You're <b>${n}</b> behind your best. Catch up!`,
+                    paceLineEven: 'You’re <b>level</b> with your best.',
+                    sliderLabel: 'Estimated weight',
+                    rulerHint: 'Slide the ruler or use the buttons',
+                    typeIt: 'or type it:',
+                    unit: 'Unit',
+                    weigh: 'Weigh it!',
+                    youSaid: 'You said',
+                    realWeight: 'Real weight',
+                    precision: 'Accuracy',
+                    next: 'Next',
+                    seeResult: 'See results',
+                    plusXp: n => `+${n} XP`,
+                    combo: n => `COMBO ×${n}`,
+                    exact: 'Practically spot on.',
+                    over: n => `Your guess is ${n} times the real weight.`,
+                    under: n => `The real weight is ${n} times your guess.`,
+                    verdicts: {
+                        perfect: 'Nailed it!', almost: 'So close!', close: 'Very close!',
+                        overA: 'A bit too heavy', underA: 'A bit too light',
+                        overB: 'Way too heavy', underB: 'It weighs a lot more',
+                        overC: 'Not even close! Much lighter', underC: 'Not even close! Way heavier'
+                    },
+                    duelHint: 'Tip the scale. The more you tip it, the bigger the gap.',
                     duelSvgLabel: 'Balance scale with two objects',
                     duelRangeLabel: 'Scale tilt',
-                    duelMove: 'Tip the scale ↕',
-                    duelPick: (n, r) => `<big>×${r}</big>${n} is heavier`,
+                    duelMove: '<big>=</big><span>Tip the scale</span>',
+                    duelPick: (n, r) => `<big>×${r}</big><span>${n} is heavier</span>`,
                     duelGhost: 'your guess',
                     duelWhich: 'Which?',
                     duelSuffix: 'times heavier',
                     duelSideLabel: 'Which one is heavier',
                     duelNumLabel: 'How many times heavier',
                     duelVerdicts: {
-                        wrong: 'Other way round! 🙃', perfect: 'Nailed it! 🎯', great: 'Great! 🔥',
+                        wrong: 'Other way round!', perfect: 'Nailed it!', great: 'Great!',
                         more: 'Right side, but the gap is bigger', less: 'Right side, but the gap is smaller'
                     },
-                    duelReal: (a, b, r) => `${a} weighs ${r} times more than ${b}.`,
+                    duelReal: (a, b, r) => `<b>${a}</b> weighs ${r} times more than ${b}.`,
                     duelYou: (n, r) => `You said: ${n} ×${r}.`,
                     duelHistory: (n, r, n2, r2) => `You: ${n} ×${r} · Real: ${n2} ×${r2}`,
                     vs: 'vs',
-                    round: 'Round',
-                    points: 'Points',
-                    display: 'WEIGHT',
-                    sliderLabel: 'Estimated weight',
-                    typeIt: 'or type it:',
-                    unit: 'Unit',
-                    unitsLabel: 'Units',
-                    weigh: 'Weigh it! ⚖️',
-                    you: 'You',
-                    real: 'Real',
-                    yourGuess: 'Your guess',
-                    realWeight: 'Real weight',
-                    next: 'Next →',
-                    seeResult: 'See results 🏁',
-                    finalTitle: 'Final score',
-                    again: 'Play again',
-                    share: 'Copy result 📋',
-                    copied: 'Copied! ✅',
-                    copyPrompt: 'Copy your result:',
-                    footer: 'Guess the Mass · How much does it weigh?',
-                    best: n => `🏆 Your best: ${n} points`,
-                    bestEnd: n => `Your best: ${n} points`,
-                    newBest: '🎉 New record!',
-                    plusPts: n => `+${n} points`,
-                    exact: 'Practically spot on.',
-                    over: n => `Your guess is ${n} times the real weight.`,
-                    under: n => `The real weight is ${n} times your guess.`,
                     historyLine: (g, r) => `You: ${g} · Real: ${r}`,
-                    verdicts: {
-                        perfect: 'Nailed it! 🎯', almost: 'Almost perfect! 🔥', close: 'Very close 👏',
-                        overA: 'A bit too heavy', underA: 'A bit too light',
-                        overB: 'Way too heavy 😅', underB: 'It weighs a lot more 😮',
-                        overC: 'Not even close! It’s much lighter 🪶', underC: 'Not even close! It’s way heavier 🏋️'
-                    },
-                    ranks: ['🏆 Human scale', '🥇 Sharp eye', '🥈 Not bad', '🥉 Room to improve', '🪶 Better not weigh luggage for a living']
+                    newRecord: 'NEW RECORD',
+                    firstRecord: 'YOUR FIRST RECORD',
+                    gameOver: 'GAME OVER',
+                    dailyOver: 'DAILY CHALLENGE',
+                    beforeRec: (a, d) => `Before <s>${a}</s> · <b>+${d}</b>`,
+                    missed: (b, d) => `Your best: ${b} · <b>${d}</b> short`,
+                    firstSub: 'Now go beat it',
+                    levelUp: n => `Level ${n} reached!`,
+                    levelNow: n => `Level ${n}`,
+                    xpTo: (a, n) => `${a} / 1,000 XP to level ${n}`,
+                    gainedXp: n => `+${n} XP this game`,
+                    stNailed: 'nailed',
+                    stCombo: 'best combo',
+                    stAcc: 'accuracy',
+                    streakMsg: n => `<b>${n}-day</b> streak. Come back tomorrow to keep it.`,
+                    challengeWon: (a, b) => `<b>Challenge won!</b> ${a} vs ${b}.`,
+                    challengeLost: (a, b) => `<b>Challenge lost:</b> ${a} vs ${b}. Try again!`,
+                    seeRounds: 'See all 10 rounds',
+                    again: 'One more',
+                    home: 'Home',
+                    challengeFriend: 'Challenge a friend',
+                    share: 'Copy result',
+                    copied: 'Copied!',
+                    linkCopied: 'Challenge link copied',
+                    copyPrompt: 'Copy your result:',
+                    challengeText: (s, m) => `⚖️ I scored ${s} in “${m}” on Guess the Mass. Can you beat me with the same 10 items?`
                 }
             };
 
+            // ---------- Constantes y almacenamiento ----------
             const ROUNDS = 10;
             const MIN_LOG = -3;               // 1 mg
             const MAX_LOG = Math.log10(5e8);  // 500 t
-            const BEST_KEYS = { classic: 'cuantoPesa.best', duel: 'cuantoPesa.bestDuel' };
-            const DUEL_MAX_DEG = 22;   // inclinación máxima de la balanza
-            const DUEL_DECADES = 3;    // inclinación máxima = ×1000
-            const LANG_KEY = 'cuantoPesa.lang';
-            const UNITS_KEY = 'cuantoPesa.units';
+            const PX_PER_DECADE = 64;         // regla
+            const DUEL_MAX_DEG = 22;
+            const DUEL_DECADES = 3;
+            const XP_PER_LEVEL = 1000;
+            const GREAT = 850;                // a partir de aquí suma combo
+            const NAILED = 950;               // cuenta como «clavado»
 
-            // Unidades: factor en gramos. 'ton' = tonelada corta de EE. UU. (2.000 lb)
+            const K = {
+                best: { classic: 'cuantoPesa.best', duel: 'cuantoPesa.bestDuel' },
+                curve: { classic: 'cuantoPesa.curve.classic', duel: 'cuantoPesa.curve.duel' },
+                lang: 'cuantoPesa.lang', units: 'cuantoPesa.units', xp: 'cuantoPesa.xp',
+                streak: 'cuantoPesa.streak', daily: 'cuantoPesa.daily', stats: 'cuantoPesa.stats',
+                sound: 'cuantoPesa.sound', lastMode: 'cuantoPesa.lastMode'
+            };
+
+            function load(k, d) {
+                let v = null;
+                try { v = localStorage.getItem(k); } catch (e) { return d; }
+                if (v === null) return d;
+                try { return JSON.parse(v); } catch (e) { return v; }  // valores antiguos guardados como texto
+            }
+            const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+
             const OZ = 28.349523125, LB = 453.59237, TON = 2000 * LB;
             const SYSTEMS = {
                 metric: {
                     units: [{ f: 0.001, s: 'mg' }, { f: 1, s: 'g' }, { f: 1000, s: 'kg' }, { f: 1e6, s: 't' }],
-                    labels: [[0.001, '1 mg'], [1, '1 g'], [1000, '1 kg'], [1e6, '1 t'], [5e8, '500 t']]
+                    labels: [[0.001, '1 mg'], [0.01, '10 mg'], [0.1, '100 mg'], [1, '1 g'], [10, '10 g'], [100, '100 g'], [1000, '1 kg'], [1e4, '10 kg'], [1e5, '100 kg'], [1e6, '1 t'], [1e7, '10 t'], [1e8, '100 t']]
                 },
                 imperial: {
                     units: [{ f: OZ, s: 'oz' }, { f: LB, s: 'lb' }, { f: TON, s: 'ton', pl: 'tons' }],
-                    labels: [[0.001, ''], [OZ, '1 oz'], [100 * LB, '100 lb'], [5e8, '550 tons']]
+                    labels: [[OZ / 100, '0.01 oz'], [OZ / 10, '0.1 oz'], [OZ, '1 oz'], [LB, '1 lb'], [10 * LB, '10 lb'], [100 * LB, '100 lb'], [TON, '1 ton'], [10 * TON, '10 tons'], [100 * TON, '100 tons']]
                 }
             };
-            let units = 'metric', unitsSaved = false;
 
             const $ = id => document.getElementById(id);
-            const screens = { intro: $('screen-intro'), game: $('screen-game'), duel: $('screen-duel'), end: $('screen-end') };
+            const $$ = sel => document.querySelectorAll(sel);
+            const screens = { home: $('screen-home'), game: $('screen-game'), duel: $('screen-duel'), end: $('screen-end') };
 
             let lang = 'es', t = T.es;
-            let deck = [], round = 0, score = 0, guess = 1000, history = [];
-            let lastResult = null, finalPrev = 0;
-            let mode = 'classic';
-            let pairs = [], duelT = 0, duelResult = null;
+            let units = 'metric', unitsSaved = false;
+            let soundOn = load(K.sound, true);
 
-            // ---------- Idioma ----------
-            function detectLang() {
-                const q = new URLSearchParams(location.search).get('lang');
-                if (q && T[q]) return q;
-                const saved = localStorage.getItem(LANG_KEY);
-                if (saved && T[saved]) return saved;
-                return (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+            // Estado de la partida
+            let mode = 'classic', variant = 'normal', seed = 0, rng = Math.random;
+            let deck = [], pairs = [], round = 0, score = 0, history = [];
+            let combo = 0, comboMax = 0, gameXp = 0;
+            let guessG = 1000, lastResult = null;
+            let duelT = 0, duelResult = null;
+            let endInfo = null;
+
+            // Reto recibido por enlace: ?reto=<semilla>&m=c|d&p=<puntos>
+            const params = new URLSearchParams(location.search);
+            let challenge = null;
+            if (params.get('reto')) {
+                const cs = parseInt(params.get('reto'), 10);
+                if (cs >= 0) challenge = { seed: cs >>> 0, mode: params.get('m') === 'd' ? 'duel' : 'classic', score: Math.max(0, Math.min(10000, parseInt(params.get('p'), 10) || 0)), active: true };
             }
-
-            function setLang(l, save) {
-                lang = l; t = T[l];
-                if (save) localStorage.setItem(LANG_KEY, l);
-                // Si no se han elegido unidades a mano: libras en inglés, kilos en español
-                if (!unitsSaved) units = l === 'en' ? 'imperial' : 'metric';
-                document.documentElement.lang = l;
-                document.title = t.docTitle;
-                document.querySelector('meta[name=description]').content = t.docDesc;
-                document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t[el.dataset.i18n]);
-                document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = t[el.dataset.i18nHtml]);
-                document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nAria]));
-                document.querySelectorAll('[data-lang]').forEach(b => {
-                    const on = b.dataset.lang === l;
-                    b.classList.toggle('active', on);
-                    b.setAttribute('aria-pressed', on);
-                });
-                $('guess-display').dataset.label = t.display;
-                $('max-score').textContent = ' / ' + fmtNum(ROUNDS * 1000);
-                renderUnits();
-                // Volver a pintar lo que esté en pantalla
-                showBest();
-                if (!screens.game.classList.contains('hidden') && deck[round]) {
-                    renderObject(deck[round]);
-                    setGuess(guess);
-                    if (lastResult) renderResult();
-                }
-                if (!screens.duel.classList.contains('hidden') && pairs[round]) renderDuel();
-                if (!screens.end.classList.contains('hidden')) renderEnd();
-            }
-
-            document.querySelectorAll('[data-lang]').forEach(b =>
-                b.addEventListener('click', () => setLang(b.dataset.lang, true)));
-
-            document.querySelectorAll('[data-units]').forEach(b =>
-                b.addEventListener('click', () => {
-                    units = b.dataset.units; unitsSaved = true;
-                    localStorage.setItem(UNITS_KEY, units);
-                    setLang(lang, false);
-                }));
-
-            function renderUnits() {
-                document.querySelectorAll('[data-units]').forEach(b => {
-                    const on = b.dataset.units === units;
-                    b.classList.toggle('active', on);
-                    b.setAttribute('aria-pressed', on);
-                });
-                const sys = SYSTEMS[units];
-                const sel = $('manual-unit');
-                sel.innerHTML = '';
-                sys.units.forEach(u => sel.add(new Option(u.pl || u.s, String(u.f))));
-                const box = $('scale-labels');
-                box.innerHTML = '';
-                sys.labels.forEach(([g, txt], i) => {
-                    const sp = document.createElement('span');
-                    sp.textContent = txt;
-                    sp.style.left = (gramsToSlider(g) / 10) + '%';
-                    if (i === 0) sp.className = 'first';
-                    if (i === sys.labels.length - 1) sp.className = 'last';
-                    box.appendChild(sp);
-                });
-            }
-
-            const name = it => it[lang][0];
-            const desc = it => it[lang][1];
-            const fact = it => it[lang][2].replace(/\{w:([\d.]+)\}/g, (_, g) => fmtWeight(Number(g)));
 
             // ---------- Utilidades ----------
             const fmtNum = (n, max = 2) => n.toLocaleString(t.locale, { maximumFractionDigits: max, useGrouping: 'always' });
+            const escapeHtml = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
             function sig(n) {
-                // Redondeo a 3 cifras significativas para mostrar
                 if (n === 0) return 0;
                 const p = Math.pow(10, 2 - Math.floor(Math.log10(Math.abs(n))));
                 return Math.round(n * p) / p;
@@ -1042,74 +1261,508 @@
                 return fmtNum(n, n < 0.01 ? 6 : 2) + ' ' + (u.pl && n !== 1 ? u.pl : u.s);
             }
 
-            const sliderToGrams = v => Math.pow(10, MIN_LOG + (v / 1000) * (MAX_LOG - MIN_LOG));
-            const gramsToSlider = g => Math.round((Math.log10(g) - MIN_LOG) / (MAX_LOG - MIN_LOG) * 1000);
             const clampG = g => Math.min(5e8, Math.max(0.001, g));
+            const name = it => it[lang][0];
+            const desc = it => it[lang][1];
+            const fact = it => it[lang][2].replace(/\{w:([\d.]+)\}/g, (_, g) => fmtWeight(Number(g)));
 
-            function shuffle(a) {
+            function mulberry32(a) {
+                return function () {
+                    a |= 0; a = a + 0x6D2B79F5 | 0;
+                    let x = Math.imul(a ^ a >>> 15, 1 | a);
+                    x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x;
+                    return ((x ^ x >>> 14) >>> 0) / 4294967296;
+                };
+            }
+
+            function shuffle(a, r = rng) {
                 for (let i = a.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
+                    const j = Math.floor(r() * (i + 1));
                     [a[i], a[j]] = [a[j], a[i]];
                 }
                 return a;
             }
 
-            function show(name) {
-                Object.entries(screens).forEach(([k, el]) => el.classList.toggle('hidden', k !== name));
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+            const pad = n => String(n).padStart(2, '0');
+            const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+            const today = () => ymd(new Date());
+            const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return ymd(d); };
+            const dailySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+
+            const modeName = m => m === 'duel' ? t.modeDuel : t.modeClassic;
+            const getBest = m => Number(load(K.best[m], 0)) || 0;
+            const getXp = () => Number(load(K.xp, 0)) || 0;
+            const levelOf = xp => Math.floor(xp / XP_PER_LEVEL) + 1;
+            const levelName = lv => t.levels[Math.min(lv, t.levels.length) - 1];
+            function streakNow() {
+                const s = load(K.streak, { n: 0, last: '' });
+                return (s.last === today() || s.last === yesterday()) ? s.n : 0;
             }
 
-            function getBest(m = mode) { return Number(localStorage.getItem(BEST_KEYS[m])) || 0; }
-
-            function showBest() {
-                ['classic', 'duel'].forEach(m => {
-                    const b = getBest(m);
-                    $('best-' + m).textContent = b ? t.best(fmtNum(b)) : '';
-                });
+            function segClass(pts) {
+                if (pts >= GREAT) return 's-great';
+                if (pts >= 500) return 's-ok';
+                if (pts > 0) return 's-low';
+                return 's-zero';
             }
 
-            // ---------- Entrada de la respuesta ----------
-            function setGuess(g, from) {
-                guess = clampG(g);
-                $('guess-display').textContent = fmtWeight(guess);
-                if (from !== 'slider') $('slider').value = gramsToSlider(guess);
-                if (from !== 'manual') {
-                    const u = bestUnit(guess);
-                    $('manual-unit').value = String(u.f);
-                    $('manual-num').value = sig(guess / u.f);
+            function show(nameS) {
+                Object.entries(screens).forEach(([k, el]) => el.classList.toggle('hidden', k !== nameS));
+                document.body.dataset.screen = nameS;
+                window.scrollTo(0, 0);
+                if (nameS === 'home') renderHome();
+            }
+
+            function toast(msg) {
+                const el = $('toast');
+                el.textContent = msg;
+                el.classList.add('show');
+                clearTimeout(toast.tm);
+                toast.tm = setTimeout(() => el.classList.remove('show'), 2000);
+            }
+
+            function countUp(el, to, prefix = '', ms = 700) {
+                const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reduce || to === 0) { el.textContent = prefix + fmtNum(to); return; }
+                const t0 = performance.now();
+                const step = now => {
+                    const k = Math.min(1, (now - t0) / ms);
+                    const e = 1 - Math.pow(1 - k, 3);
+                    el.textContent = prefix + fmtNum(Math.round(to * e));
+                    if (k < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            }
+
+            // ---------- Sonido y vibración ----------
+            let actx = null;
+            function tone(freq, dur, type = 'sine', vol = 0.12, delay = 0) {
+                if (!soundOn) return;
+                try {
+                    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+                    const t0 = actx.currentTime + delay;
+                    const o = actx.createOscillator(), g = actx.createGain();
+                    o.type = type; o.frequency.setValueAtTime(freq, t0);
+                    g.gain.setValueAtTime(0.0001, t0);
+                    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+                    o.connect(g); g.connect(actx.destination);
+                    o.start(t0); o.stop(t0 + dur + 0.02);
+                } catch (e) { }
+            }
+
+            const sfx = {
+                tick: () => tone(1800, 0.03, 'square', 0.025),
+                tap: () => tone(660, 0.06, 'triangle', 0.06),
+                good: () => { tone(660, 0.12, 'triangle'); tone(990, 0.18, 'triangle', 0.12, 0.09); },
+                perfect: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, 'triangle', 0.12, i * 0.08)),
+                meh: () => tone(440, 0.18, 'triangle', 0.1),
+                bad: () => { tone(220, 0.2, 'sawtooth', 0.06); tone(165, 0.3, 'sawtooth', 0.06, 0.12); },
+                record: () => [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, 0.3, 'triangle', 0.13, i * 0.09))
+            };
+
+            const buzz = p => { try { if (soundOn && navigator.vibrate) navigator.vibrate(p); } catch (e) { } };
+
+            function confetti(n = 60) {
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const box = $('confetti');
+                const colors = ['#C6FF3D', '#FF4FA3', '#7CC6FE', '#FFB020', '#FFFFFF'];
+                for (let i = 0; i < n; i++) {
+                    const p = document.createElement('i');
+                    const w = 6 + Math.random() * 6;
+                    p.style.left = Math.random() * 100 + 'vw';
+                    p.style.width = w + 'px';
+                    p.style.height = (Math.random() < .4 ? w : w * .45) + 'px';
+                    p.style.background = colors[i % colors.length];
+                    p.style.borderRadius = Math.random() < .4 ? '50%' : '2px';
+                    p.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+                    p.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+                    p.style.animationDuration = (1.4 + Math.random() * 1.4) + 's';
+                    p.style.animationDelay = (Math.random() * .25) + 's';
+                    box.appendChild(p);
+                    setTimeout(() => p.remove(), 3200);
                 }
             }
 
-            $('slider').addEventListener('input', e => setGuess(sliderToGrams(+e.target.value), 'slider'));
+            // ---------- Idioma y unidades ----------
+            function detectLang() {
+                const q = params.get('lang');
+                if (q && T[q]) return q;
+                const saved = load(K.lang, null);
+                if (saved && T[saved]) return saved;
+                return (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+            }
+
+            function applyStatic() {
+                document.documentElement.lang = lang;
+                document.title = t.docTitle;
+                document.querySelector('meta[name=description]').content = t.docDesc;
+                $$('[data-i18n]').forEach(el => el.textContent = t[el.dataset.i18n]);
+                $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nAria]));
+                $$('[data-lang]').forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+                $$('[data-units]').forEach(b => { const on = b.dataset.units === units; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+                $('btn-sound').setAttribute('aria-pressed', soundOn);
+                $('sound-waves').style.display = soundOn ? '' : 'none';
+            }
+
+            function refreshAll() {
+                applyStatic();
+                buildUnitSelect();
+                buildRuler();
+                if (!screens.home.classList.contains('hidden')) renderHome();
+                if (!screens.game.classList.contains('hidden') && deck[round]) {
+                    renderHud();
+                    renderObject(deck[round]);
+                    setGuess(guessG);
+                    if (lastResult) renderResult(false);
+                }
+                if (!screens.duel.classList.contains('hidden') && pairs[round]) { renderHud(); renderDuel(); }
+                if (!screens.end.classList.contains('hidden') && endInfo) renderEnd(false);
+            }
+
+            function setLang(l, saveIt) {
+                lang = l; t = T[l];
+                if (saveIt) save(K.lang, l);
+                if (!unitsSaved) units = l === 'en' ? 'imperial' : 'metric';
+                refreshAll();
+            }
+
+            $$('[data-lang]').forEach(b => b.addEventListener('click', () => { sfx.tap(); setLang(b.dataset.lang, true); }));
+            $$('[data-units]').forEach(b => b.addEventListener('click', () => {
+                sfx.tap();
+                units = b.dataset.units; unitsSaved = true;
+                save(K.units, units);
+                refreshAll();
+            }));
+            $('btn-sound').addEventListener('click', () => {
+                soundOn = !soundOn; save(K.sound, soundOn);
+                applyStatic(); sfx.tap();
+            });
+
+            // ---------- Inicio ----------
+            function renderHome() {
+                const last = load(K.lastMode, 'classic') === 'duel' ? 'duel' : 'classic';
+                const best = getBest(last);
+                const s = streakNow();
+                $('streak-text').textContent = t.streakDays(s);
+                $('streak-chip').classList.toggle('off', s === 0);
+
+                $('hero-label').textContent = `${t.yourBest} · ${modeName(last)}`;
+                const hs = $('hero-score');
+                if (best) { hs.textContent = fmtNum(best); hs.classList.remove('empty'); $('hero-sub').textContent = t.ofMax(fmtNum(ROUNDS * 1000)); }
+                else { hs.textContent = t.noBest; hs.classList.add('empty'); $('hero-sub').textContent = t.noBestSub; }
+
+                const xp = getXp(), lv = levelOf(xp), into = xp % XP_PER_LEVEL;
+                $('level-name').textContent = t.level(lv, levelName(lv));
+                $('level-xp').textContent = t.xpOf(fmtNum(into), fmtNum(XP_PER_LEVEL));
+                $('xp-fill').style.width = (into / XP_PER_LEVEL * 100) + '%';
+                $('level-next').innerHTML = t.toNext(fmtNum(XP_PER_LEVEL - into), escapeHtml(levelName(lv + 1)));
+
+                const d = load(K.daily, null);
+                $('daily-desc').textContent = d && d.date === today() ? t.dailyDone(fmtNum(d.score)) : t.dailyDesc;
+
+                ['classic', 'duel'].forEach(m => {
+                    const b = getBest(m);
+                    $('best-' + m).textContent = b ? t.recordShort(fmtNum(b)) : t.noRecordShort;
+                });
+
+                const st = load(K.stats, { games: 0, nailed: 0, bestCombo: 0 });
+                const chips = $('home-chips');
+                chips.innerHTML = '';
+                const addChip = (txt, color) => {
+                    const c = document.createElement('div');
+                    c.className = 'chip';
+                    c.innerHTML = `<span class="dot" style="background:${color}"></span>`;
+                    c.appendChild(document.createTextNode(txt));
+                    chips.appendChild(c);
+                };
+                if (st.games) addChip(t.chipGames(st.games), '#7CC6FE');
+                if (st.nailed) addChip(t.chipNailed(fmtNum(st.nailed)), '#C6FF3D');
+                if (st.bestCombo >= 2) addChip(t.chipCombo(st.bestCombo), '#FF4FA3');
+
+                $('play-text').textContent = best ? t.cta : t.ctaFirst;
+
+                const cb = $('challenge-banner');
+                if (challenge && challenge.active) {
+                    cb.classList.remove('hidden');
+                    $('challenge-text').innerHTML = t.challenged(fmtNum(challenge.score), escapeHtml(modeName(challenge.mode)));
+                } else cb.classList.add('hidden');
+
+                tickCountdown();
+            }
+
+            function tickCountdown() {
+                const now = new Date(), end = new Date(now);
+                end.setHours(24, 0, 0, 0);
+                let s = Math.max(0, Math.floor((end - now) / 1000));
+                const h = Math.floor(s / 3600); s -= h * 3600;
+                const m = Math.floor(s / 60); s -= m * 60;
+                $('daily-countdown').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+            }
+            setInterval(() => { if (!screens.home.classList.contains('hidden')) tickCountdown(); }, 1000);
+
+            // ---------- Empezar partida ----------
+            function startGame(m, opts = {}) {
+                mode = m;
+                variant = opts.variant || 'normal';
+                seed = opts.seed !== undefined ? opts.seed >>> 0 : (Math.random() * 4294967296) >>> 0;
+                rng = mulberry32(seed);
+                round = 0; score = 0; history = [];
+                combo = 0; comboMax = 0; gameXp = 0;
+                lastResult = null; duelResult = null; endInfo = null;
+                save(K.lastMode, m);
+                sfx.tap();
+                if (m === 'duel') {
+                    pairs = makePairs();
+                    show('duel');
+                    loadDuel();
+                } else {
+                    deck = shuffle(ITEMS.slice()).slice(0, ROUNDS);
+                    show('game');
+                    loadRound();
+                }
+            }
+
+            $('btn-classic').addEventListener('click', () => startGame('classic'));
+            $('btn-duel').addEventListener('click', () => startGame('duel'));
+            $('btn-play').addEventListener('click', () => startGame(load(K.lastMode, 'classic') === 'duel' ? 'duel' : 'classic'));
+            $('btn-daily').addEventListener('click', () => startGame('classic', { variant: 'daily', seed: dailySeed() }));
+            $('btn-accept').addEventListener('click', () => startGame(challenge.mode, { variant: 'challenge', seed: challenge.seed }));
+            $('btn-again').addEventListener('click', () => startGame(mode, variant === 'normal' ? {} : { variant, seed }));
+            $$('[data-home]').forEach(b => b.addEventListener('click', () => { sfx.tap(); show('home'); }));
+
+            // ---------- Cabecera de partida ----------
+            function scr() { return mode === 'duel' ? screens.duel : screens.game; }
+
+            function renderHud() {
+                const s = scr();
+                const segs = s.querySelector('[data-segments]');
+                segs.innerHTML = '';
+                for (let i = 0; i < ROUNDS; i++) {
+                    const sp = document.createElement('span');
+                    if (history[i]) sp.className = segClass(history[i].pts);
+                    else if (i === round) sp.className = 's-now';
+                    segs.appendChild(sp);
+                }
+                s.querySelector('[data-score]').textContent = fmtNum(score);
+                s.querySelector('[data-round]').textContent = t.roundOf(Math.min(round + 1, ROUNDS), ROUNDS);
+
+                const curve = load(K.curve[mode], null);
+                const best = getBest(mode);
+                const done = history.length;
+                const pace = s.querySelector('[data-pace]');
+                let text, behind = false, diff = null;
+                if (!best) text = t.paceNone;
+                else if (!done) text = t.paceTarget(fmtNum(best));
+                else {
+                    const ref = curve && curve[done - 1] !== undefined ? curve[done - 1] : best * done / ROUNDS;
+                    diff = score - ref;
+                    if (diff > 0) text = t.paceAhead(fmtNum(Math.round(diff)));
+                    else if (diff < 0) { text = t.paceBehind(fmtNum(Math.round(-diff))); behind = true; }
+                    else text = t.paceEven;
+                }
+                pace.classList.toggle('behind', behind);
+                s.querySelector('[data-pace-text]').textContent = text;
+                s.querySelector('[data-pace-fill]').style.width = (score / (ROUNDS * 10)) + '%';
+                const refNow = best ? (curve && done ? curve[done - 1] : (done ? best * done / ROUNDS : 0)) : 0;
+                s.querySelector('[data-pace-mark]').style.left = (refNow / (ROUNDS * 10)) + '%';
+
+                const pl = s.querySelector('[data-pace-line]');
+                if (diff === null) { pl.innerHTML = ''; pl.className = 'pace-line'; }
+                else {
+                    pl.className = 'pace-line' + (behind ? ' behind' : '');
+                    pl.innerHTML = diff > 0 ? t.paceLineAhead(fmtNum(Math.round(diff))) : diff < 0 ? t.paceLineBehind(fmtNum(Math.round(-diff))) : t.paceLineEven;
+                }
+
+                const c = s.querySelector('[data-combo]');
+                c.classList.toggle('on', combo >= 2);
+                s.querySelector('[data-combo-n]').textContent = '×' + combo;
+                s.querySelector('[data-next-text]').textContent = round + 1 >= ROUNDS ? t.seeResult : t.next;
+            }
+
+            function registerRound(entry) {
+                const pts = entry.pts;
+                score += pts;
+                combo = pts >= GREAT ? combo + 1 : 0;
+                comboMax = Math.max(comboMax, combo);
+                const xp = Math.round(pts / 10) + (combo >= 2 ? combo * 10 : 0);
+                gameXp += xp;
+                entry.combo = combo;
+                entry.xp = xp;
+                history.push(entry);
+                const c = scr().querySelector('[data-combo]');
+                c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+                if (pts >= NAILED) { sfx.perfect(); buzz([20, 40, 20]); confetti(40); }
+                else if (pts >= GREAT) { sfx.good(); buzz(20); confetti(18); }
+                else if (pts > 0) sfx.meh();
+                else { sfx.bad(); buzz(80); }
+            }
+
+            function renderBadges(box, entry) {
+                box.innerHTML = '';
+                if (entry.combo >= 2) {
+                    const b = document.createElement('span');
+                    b.className = 'badge combo-b';
+                    b.textContent = t.combo(entry.combo);
+                    box.appendChild(b);
+                }
+                const x = document.createElement('span');
+                x.className = 'badge xp';
+                x.textContent = t.plusXp(entry.xp);
+                box.appendChild(x);
+            }
+
+            function gainClass(el, pts) {
+                el.classList.toggle('zero', pts === 0);
+                el.classList.toggle('mid', pts > 0 && pts < GREAT);
+            }
+
+            // ================= Modo ¿Cuánto pesa? =================
+            function renderObject(it) {
+                $('obj-name').textContent = name(it);
+                $('obj-desc').textContent = desc(it);
+            }
+
+            function loadRound() {
+                const it = deck[round];
+                lastResult = null;
+                const em = $('obj-emoji');
+                em.textContent = it.e;
+                em.classList.remove('enter'); void em.offsetWidth; em.classList.add('enter');
+                $('stage').classList.remove('small');
+                renderObject(it);
+                $('guess-area').classList.remove('hidden');
+                $('result-area').classList.add('hidden');
+                renderHud();
+                setGuess(units === 'imperial' ? LB : 1000);
+            }
+
+            // --- Regla deslizante ---
+            function buildRuler() {
+                const strip = $('ruler-strip');
+                strip.innerHTML = '';
+                for (let d = MIN_LOG; d <= 8; d++) {
+                    for (let m = 1; m <= 9; m++) {
+                        const pos = d + Math.log10(m);
+                        if (pos > MAX_LOG) break;
+                        const tk = document.createElement('span');
+                        tk.className = 'tick' + (m === 1 && units === 'metric' ? ' major' : '');
+                        tk.style.left = ((pos - MIN_LOG) * PX_PER_DECADE) + 'px';
+                        strip.appendChild(tk);
+                    }
+                }
+                SYSTEMS[units].labels.forEach(([g, txt]) => {
+                    const lb = document.createElement('span');
+                    lb.className = 'tick-label';
+                    lb.textContent = units === 'metric' ? txt : txt;
+                    lb.style.left = ((Math.log10(g) - MIN_LOG) * PX_PER_DECADE) + 'px';
+                    strip.appendChild(lb);
+                });
+                positionRuler();
+            }
+
+            function positionRuler() {
+                const w = $('ruler').clientWidth || 354;
+                const x = w / 2 - (Math.log10(guessG) - MIN_LOG) * PX_PER_DECADE;
+                $('ruler-strip').style.transform = `translateX(${x}px)`;
+            }
+            window.addEventListener('resize', positionRuler);
+
+            let lastTickBucket = null;
+            function setGuess(g, from) {
+                guessG = clampG(g);
+                $('guess-display').textContent = fmtWeight(guessG);
+                positionRuler();
+                const r = $('ruler');
+                r.setAttribute('aria-valuemin', MIN_LOG);
+                r.setAttribute('aria-valuemax', MAX_LOG.toFixed(2));
+                r.setAttribute('aria-valuenow', Math.log10(guessG).toFixed(2));
+                r.setAttribute('aria-valuetext', fmtWeight(guessG));
+                const bucket = Math.floor(Math.log10(guessG) * 4);
+                if (from === 'ruler' && lastTickBucket !== null && bucket !== lastTickBucket) sfx.tick();
+                lastTickBucket = bucket;
+                if (from !== 'manual') {
+                    const u = bestUnit(guessG);
+                    $('manual-unit').value = String(u.f);
+                    $('manual-num').value = sig(guessG / u.f);
+                }
+            }
+
+            (function () {
+                const r = $('ruler');
+                let drag = null, vel = 0, raf = 0;
+                const setLog = lg => setGuess(Math.pow(10, Math.max(MIN_LOG, Math.min(MAX_LOG, lg))), 'ruler');
+                r.addEventListener('pointerdown', e => {
+                    if (lastResult) return;
+                    cancelAnimationFrame(raf);
+                    drag = { x: e.clientX, lg: Math.log10(guessG), lastX: e.clientX, lastT: performance.now() };
+                    vel = 0;
+                    r.classList.add('dragging');
+                    r.setPointerCapture(e.pointerId);
+                });
+                r.addEventListener('pointermove', e => {
+                    if (!drag) return;
+                    const now = performance.now();
+                    vel = (e.clientX - drag.lastX) / Math.max(1, now - drag.lastT);
+                    drag.lastX = e.clientX; drag.lastT = now;
+                    setLog(drag.lg - (e.clientX - drag.x) / PX_PER_DECADE);
+                });
+                const end = () => {
+                    if (!drag) return;
+                    drag = null;
+                    r.classList.remove('dragging');
+                    // Inercia: la regla sigue un poco al soltarla
+                    let v = vel * 16;
+                    const glide = () => {
+                        if (Math.abs(v) < 0.4 || lastResult) return;
+                        setLog(Math.log10(guessG) - v / PX_PER_DECADE);
+                        v *= 0.9;
+                        raf = requestAnimationFrame(glide);
+                    };
+                    raf = requestAnimationFrame(glide);
+                };
+                r.addEventListener('pointerup', end);
+                r.addEventListener('pointercancel', end);
+                r.addEventListener('keydown', e => {
+                    const step = e.shiftKey ? 0.1 : 0.02;
+                    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setLog(Math.log10(guessG) - step); }
+                    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setLog(Math.log10(guessG) + step); }
+                    else if (e.key === 'Enter') { e.preventDefault(); submitGuess(); }
+                });
+            })();
+
+            function buildUnitSelect() {
+                const sel = $('manual-unit');
+                sel.innerHTML = '';
+                SYSTEMS[units].units.forEach(u => sel.add(new Option(u.pl || u.s, String(u.f))));
+                if (deck[round]) { const u = bestUnit(guessG); sel.value = String(u.f); $('manual-num').value = sig(guessG / u.f); }
+            }
 
             function fromManual() {
-                const n = parseFloat($('manual-num').value.replace(',', '.'));
+                const n = parseFloat(String($('manual-num').value).replace(',', '.'));
                 if (n > 0) setGuess(n * Number($('manual-unit').value), 'manual');
             }
             $('manual-num').addEventListener('input', fromManual);
             $('manual-unit').addEventListener('change', fromManual);
             $('manual-num').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitGuess(); } });
+            $$('.steps button').forEach(b => b.addEventListener('click', () => { sfx.tick(); setGuess(guessG * Number(b.dataset.mult)); }));
 
-            document.querySelectorAll('.steps button').forEach(b =>
-                b.addEventListener('click', () => setGuess(guess * Number(b.dataset.mult))));
-
-            // ---------- Puntuación ----------
-            // Se mide en escala logarítmica: decir el doble o la mitad cuenta igual.
+            // --- Puntuación (escala logarítmica: el doble y la mitad cuentan igual) ---
             // ±2 % = 1.000; el doble/la mitad ≈ 560; 10 veces o más = 0.
             function scoreFor(g, real) {
-                const err = Math.abs(Math.log10(g / real)); // 0.30 = el doble/la mitad
-                if (err <= Math.log10(1.02)) return 1000;   // ±2 %: perfecto
+                const err = Math.abs(Math.log10(g / real));
+                if (err <= Math.log10(1.02)) return 1000;
                 return Math.max(0, Math.round(1000 * Math.pow(Math.max(0, 1 - err), 1.6)));
             }
 
             function verdictFor(pts, g, real) {
                 const up = g > real, v = t.verdicts;
-                if (pts === 1000) return { t: v.perfect, c: 'var(--good)' };
-                if (pts >= 900) return { t: v.almost, c: 'var(--good)' };
-                if (pts >= 750) return { t: v.close, c: 'var(--good)' };
-                if (pts >= 500) return { t: up ? v.overA : v.underA, c: 'var(--mid)' };
-                if (pts > 0) return { t: up ? v.overB : v.underB, c: 'var(--bad)' };
-                return { t: up ? v.overC : v.underC, c: 'var(--bad)' };
+                if (pts === 1000) return v.perfect;
+                if (pts >= 900) return v.almost;
+                if (pts >= 750) return v.close;
+                if (pts >= 500) return up ? v.overA : v.underA;
+                if (pts > 0) return up ? v.overB : v.underB;
+                return up ? v.overC : v.underC;
             }
 
             function ratioText(g, real) {
@@ -1119,149 +1772,55 @@
                 return t.under(fmtNum(sig(1 / r)));
             }
 
-            // ---------- Flujo del juego ----------
-            function start() {
-                mode = 'classic';
-                deck = shuffle(ITEMS.slice()).slice(0, ROUNDS);
-                round = 0; score = 0; history = [];
-                $('score').textContent = 0;
-                show('game');
-                loadRound();
-            }
-
-            function startMode(m) { m === 'duel' ? startDuel() : start(); }
-
-            function renderObject(it) {
-                $('obj-name').textContent = name(it);
-                $('obj-desc').textContent = desc(it);
-            }
-
-            function loadRound() {
-                const it = deck[round];
-                lastResult = null;
-                $('round').textContent = round + 1;
-                $('bar').style.width = (round / ROUNDS * 100) + '%';
-                const em = $('obj-emoji');
-                em.textContent = it.e;
-                em.style.animation = 'none'; void em.offsetWidth; em.style.animation = '';
-                renderObject(it);
-                $('guess-area').classList.remove('hidden');
-                $('result-area').classList.add('hidden');
-                setGuess(units === 'imperial' ? LB : 1000); // empieza en 1 lb o 1 kg
-                setBalance(0);
-            }
-
-            function setBalance(tilt) {
-                // tilt > 0: tu respuesta pesa más (baja el plato izquierdo)
-                const deg = Math.max(-18, Math.min(18, tilt));
-                $('beam').style.transform = `rotate(${-deg}deg)`;
-                // Los platos se contrarrotan para quedar verticales
-                $('pan-left').style.transformOrigin = '50px 60px';
-                $('pan-right').style.transformOrigin = '310px 60px';
-                $('pan-left').style.transform = `rotate(${deg}deg)`;
-                $('pan-right').style.transform = `rotate(${deg}deg)`;
-            }
-
-            function renderResult() {
-                const { it, guess: g, pts } = lastResult;
-                const v = verdictFor(pts, g, it.g);
-                $('verdict').textContent = v.t;
-                $('verdict').style.color = v.c;
-                $('round-points').textContent = t.plusPts(fmtNum(pts));
-                $('cmp-guess').textContent = fmtWeight(g);
-                $('cmp-real').textContent = fmtWeight(it.g);
-                $('ratio').textContent = ratioText(g, it.g);
-                $('fact').textContent = '💡 ' + fact(it);
-                $('score').textContent = fmtNum(score);
-                $('btn-next').textContent = round + 1 === ROUNDS ? t.seeResult : t.next;
-            }
+            const accuracyOf = (g, real) => Math.max(0, 1 - Math.abs(Math.log10(g / real))) * 100;
 
             function submitGuess() {
-                if ($('guess-area').classList.contains('hidden')) return;
+                if (lastResult || !deck[round]) return;
                 const it = deck[round];
-                const pts = scoreFor(guess, it.g);
-                score += pts;
-                lastResult = { it, guess, pts };
-                history.push(lastResult);
-                renderResult();
-
+                const pts = scoreFor(guessG, it.g);
+                lastResult = { it, guess: guessG, pts };
+                registerRound(lastResult);
                 $('guess-area').classList.add('hidden');
                 $('result-area').classList.remove('hidden');
-                setBalance(0);
-                requestAnimationFrame(() => requestAnimationFrame(() =>
-                    setBalance(Math.log10(guess / it.g) * 12)));
-                $('btn-next').focus();
+                $('stage').classList.add('small');
+                renderHud();
+                renderResult(true);
+                $('btn-next').focus({ preventScroll: true });
+            }
+
+            function renderResult(animate) {
+                const { it, guess, pts } = lastResult;
+                const v = $('verdict');
+                v.textContent = verdictFor(pts, guess, it.g);
+                v.style.color = pts >= GREAT ? 'var(--text)' : pts >= 500 ? 'var(--amber)' : 'var(--red)';
+                const gain = $('gain');
+                gainClass(gain, pts);
+                if (animate) {
+                    v.classList.remove('pop'); void v.offsetWidth; v.classList.add('pop');
+                    countUp(gain, pts, '+');
+                } else gain.textContent = '+' + fmtNum(pts);
+                renderBadges($('gain-badges'), lastResult);
+                $('cmp-guess').textContent = fmtWeight(guess);
+                $('cmp-real').textContent = fmtWeight(it.g);
+                const acc = accuracyOf(guess, it.g);
+                $('acc-text').textContent = Math.round(acc) + ' %';
+                const dot = $('acc-dot');
+                if (animate) { dot.style.left = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => dot.style.left = acc + '%')); }
+                else dot.style.left = acc + '%';
+                $('ratio').textContent = ratioText(guess, it.g);
+                $('fact').textContent = fact(it);
             }
 
             function next() {
                 round++;
                 if (round >= ROUNDS) return finish();
+                sfx.tap();
                 loadRound();
             }
+            $('btn-guess').addEventListener('click', submitGuess);
+            $('btn-next').addEventListener('click', next);
 
-            function rankFor(s) {
-                const r = t.ranks;
-                if (s >= 9000) return r[0];
-                if (s >= 7500) return r[1];
-                if (s >= 6000) return r[2];
-                if (s >= 4000) return r[3];
-                return r[4];
-            }
-
-            function finish() {
-                $('bar').style.width = '100%';
-                finalPrev = getBest();
-                if (score > finalPrev) localStorage.setItem(BEST_KEYS[mode], score);
-                renderEnd();
-                show('end');
-                showBest();
-            }
-
-            function renderEnd() {
-                $('final-score').textContent = fmtNum(score);
-                $('rank').textContent = rankFor(score);
-                $('best-end').textContent = score > finalPrev
-                    ? (finalPrev ? t.newBest : '')
-                    : t.bestEnd(fmtNum(finalPrev));
-
-                const ul = $('history');
-                ul.innerHTML = '';
-                ul.classList.toggle('duel', mode === 'duel');
-                history.forEach(h => {
-                    const li = document.createElement('li');
-                    li.innerHTML = '<span class="e"></span><span><span class="n"></span><br><span class="d"></span></span><span class="p"></span>';
-                    if (mode === 'duel') {
-                        const { a, b } = h.pair;
-                        const heavy = a.g > b.g ? a : b;
-                        const pick = h.t < 0 ? a : b;
-                        li.querySelector('.e').textContent = a.e + b.e;
-                        li.querySelector('.e').classList.add('pair');
-                        li.querySelector('.n').textContent = `${name(a)} ${t.vs} ${name(b)}`;
-                        li.querySelector('.d').textContent = t.duelHistory(name(pick), fmtRatio(tToRatio(h.t)), name(heavy), fmtRatio(realRatio(h.pair)));
-                    } else {
-                    li.querySelector('.e').textContent = h.it.e;
-                    li.querySelector('.n').textContent = name(h.it);
-                    li.querySelector('.d').textContent = t.historyLine(fmtWeight(h.guess), fmtWeight(h.it.g));
-                    }
-                    const p = li.querySelector('.p');
-                    p.textContent = fmtNum(h.pts);
-                    p.style.color = h.pts >= 750 ? 'var(--good)' : h.pts >= 500 ? 'var(--mid)' : 'var(--bad)';
-                    ul.appendChild(li);
-                });
-            }
-
-            function share() {
-                const squares = history.map(h => h.pts >= 900 ? '🟩' : h.pts >= 600 ? '🟨' : h.pts > 0 ? '🟧' : '🟥').join('');
-                const url = location.origin + location.pathname + (lang === 'en' ? '?lang=en' : '');
-                const modeName = mode === 'duel' ? t.modeDuel : t.modeClassic;
-                const text = `⚖️ ${t.brand} · ${modeName} — ${fmtNum(score)}/${fmtNum(ROUNDS * 1000)}\n${squares}\n${url}`;
-                const btn = $('btn-share');
-                const done = () => { btn.textContent = t.copied; setTimeout(() => btn.textContent = t.share, 2000); };
-                if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => prompt(t.copyPrompt, text));
-                else prompt(t.copyPrompt, text);
-            }
-
-            // ================= Modo: ¿Cuál pesa más? =================
+            // ================= Modo ¿Cuál pesa más? =================
             const realRatio = p => Math.max(p.a.g, p.b.g) / Math.min(p.a.g, p.b.g);
             // Escala no lineal: las diferencias pequeñas también se notan en la balanza
             const tToDec = tt => tt * tt * DUEL_DECADES;
@@ -1281,24 +1840,14 @@
                         Math.abs(Math.log10(x.g / a.g)) >= lo && Math.abs(Math.log10(x.g / a.g)) <= hi);
                     used.add(a);
                     if (!cands.length) continue;
-                    const b = cands[Math.floor(Math.random() * cands.length)];
+                    const b = cands[Math.floor(rng() * cands.length)];
                     used.add(b);
-                    out.push(Math.random() < .5 ? { a, b } : { a: b, b: a });
+                    out.push(rng() < .5 ? { a, b } : { a: b, b: a });
                 }
                 return shuffle(out);
             }
 
-            function startDuel() {
-                mode = 'duel';
-                pairs = makePairs();
-                round = 0; score = 0; history = [];
-                $('duel-score').textContent = 0;
-                show('duel');
-                loadDuel();
-            }
-
             function setDuelTilt(tt, opts = {}) {
-                // tt: -1 (izquierda abajo, ×1000) … 0 (nivelada) … 1 (derecha abajo, ×1000)
                 const deg = Math.max(-1, Math.min(1, tt)) * DUEL_MAX_DEG;
                 const target = opts.ghost ? $('d-ghost') : $('d-beam');
                 target.style.transform = `rotate(${deg}deg)`;
@@ -1311,8 +1860,6 @@
             function loadDuel() {
                 const p = pairs[round];
                 duelT = 0; duelResult = null;
-                $('duel-round').textContent = round + 1;
-                $('duel-bar').style.width = (round / ROUNDS * 100) + '%';
                 $('d-emoji-left').textContent = p.a.e;
                 $('d-emoji-right').textContent = p.b.e;
                 $('duel-range').value = 0;
@@ -1324,7 +1871,8 @@
                 setDuelTilt(0);
                 $('duel-guess-area').classList.remove('hidden');
                 $('duel-result').classList.add('hidden');
-                $('duel-hint').classList.remove('hidden');
+                $('duel-title').classList.remove('hidden');
+                renderHud();
                 renderDuel();
             }
 
@@ -1334,11 +1882,14 @@
                 $('d-name-right').textContent = name(p.b);
                 const sideL = $('d-side-left'), sideR = $('d-side-right');
                 sideL.className = sideR.className = '';
+                $('duel-opt-none').textContent = t.duelWhich;
+                $('duel-opt-left').textContent = name(p.a);
+                $('duel-opt-right').textContent = name(p.b);
                 if (duelResult) {
                     $('d-w-left').textContent = fmtWeight(p.a.g);
                     $('d-w-right').textContent = fmtWeight(p.b.g);
                     (p.a.g > p.b.g ? sideL : sideR).className = 'heavy';
-                    renderDuelResult();
+                    renderDuelResult(false);
                 } else {
                     $('d-w-left').textContent = $('d-w-right').textContent = '';
                     if (duelT) (duelT < 0 ? sideL : sideR).className = 'pick';
@@ -1348,18 +1899,11 @@
                         ? t.duelPick(escapeHtml(name(duelT < 0 ? p.a : p.b)), fmtRatio(tToRatio(duelT)))
                         : t.duelMove;
                 }
-                $('duel-opt-none').textContent = t.duelWhich;
-                $('duel-opt-left').textContent = name(p.a);
-                $('duel-opt-right').textContent = name(p.b);
-                $('duel-next').textContent = round + 1 === ROUNDS ? t.seeResult : t.next;
-            }
-
-            function escapeHtml(x) {
-                return x.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
             }
 
             function setDuelGuess(tt, from) {
                 if (duelResult) return;
+                const before = duelT;
                 duelT = Math.max(-1, Math.min(1, tt));
                 if (Math.abs(duelT) < 0.02 && from !== 'manual') duelT = 0;
                 if (from !== 'range') $('duel-range').value = Math.round(duelT * 100);
@@ -1367,19 +1911,18 @@
                     $('duel-side').value = duelT ? String(Math.sign(duelT)) : '0';
                     $('duel-num').value = duelT ? Math.round(tToRatio(duelT) * 10) / 10 : '';
                 }
+                if (Math.round(before * 10) !== Math.round(duelT * 10)) sfx.tick();
                 setDuelTilt(duelT);
                 renderDuel();
             }
 
             $('duel-range').addEventListener('input', e => setDuelGuess(+e.target.value / 100, 'range'));
 
-            // Escribir la respuesta: lado + cuántas veces más pesa
             function fromDuelManual() {
                 const side = Number($('duel-side').value);
                 const r = parseFloat(String($('duel-num').value).replace(',', '.'));
                 if (!side) return;
                 if (!(r > 1)) {
-                    // Sin número todavía: inclina un poco hacia el lado elegido
                     if (!$('duel-num').value) setDuelGuess(side * 0.2, 'manual');
                     return;
                 }
@@ -1403,8 +1946,7 @@
                     const p = point(e);
                     const dx = p.x - 200, dy = p.y - 70;
                     if (Math.abs(dx) < 20) return;
-                    const deg = Math.atan(dy / dx) * 180 / Math.PI;
-                    setDuelGuess(deg / DUEL_MAX_DEG);
+                    setDuelGuess(Math.atan(dy / dx) * 180 / Math.PI / DUEL_MAX_DEG);
                 }
                 svg.addEventListener('pointerdown', e => {
                     if (duelResult) return;
@@ -1421,9 +1963,9 @@
 
             function duelScore(p, tt) {
                 const heavyRight = p.b.g > p.a.g;
-                if ((tt > 0) !== heavyRight) return 0;                       // lado equivocado
+                if ((tt > 0) !== heavyRight) return 0;
                 const d = Math.abs(tToDec(tt) - Math.log10(realRatio(p)));
-                if (d <= Math.log10(1.05)) return 1000;                       // ±5 %: perfecto
+                if (d <= Math.log10(1.05)) return 1000;
                 return 500 + Math.round(500 * Math.pow(Math.max(0, 1 - d), 1.6));
             }
 
@@ -1436,62 +1978,202 @@
                 if (duelResult || !duelT) return;
                 const p = pairs[round];
                 const pts = duelScore(p, duelT);
-                score += pts;
                 duelResult = { pair: p, t: duelT, pts };
-                history.push(duelResult);
-                $('duel-score').textContent = fmtNum(score);
-
+                registerRound(duelResult);
                 const svg = $('duel-svg');
                 svg.classList.add('locked', 'revealing');
-                setDuelTilt(duelT, { ghost: true });        // tu respuesta queda marcada
+                setDuelTilt(duelT, { ghost: true });
                 $('duel-guess-area').classList.add('hidden');
-                $('duel-hint').classList.add('hidden');
+                $('duel-title').classList.add('hidden');
                 $('duel-result').classList.remove('hidden');
+                renderHud();
                 renderDuel();
-                // La balanza vuelve a nivelarse y luego cae a su posición real
+                renderDuelResult(true);
                 setDuelTilt(0);
                 setTimeout(() => setDuelTilt(realT(p)), 450);
                 $('duel-next').focus({ preventScroll: true });
             }
 
-            function renderDuelResult() {
+            function renderDuelResult(animate) {
                 const { pair: p, t: tt, pts } = duelResult;
                 const v = t.duelVerdicts;
                 const real = Math.log10(realRatio(p)), mine = tToDec(tt);
                 let txt, c;
-                if (pts === 0) { txt = v.wrong; c = 'var(--bad)'; }
-                else if (pts === 1000) { txt = v.perfect; c = 'var(--good)'; }
-                else if (pts >= 850) { txt = v.great; c = 'var(--good)'; }
-                else { txt = mine < real ? v.more : v.less; c = 'var(--mid)'; }
-                $('duel-verdict').textContent = txt;
-                $('duel-verdict').style.color = c;
-                $('duel-points').textContent = t.plusPts(fmtNum(pts));
+                if (pts === 0) { txt = v.wrong; c = 'var(--red)'; }
+                else if (pts === 1000) { txt = v.perfect; c = 'var(--text)'; }
+                else if (pts >= GREAT) { txt = v.great; c = 'var(--text)'; }
+                else { txt = mine < real ? v.more : v.less; c = 'var(--amber)'; }
+                const ve = $('duel-verdict');
+                ve.textContent = txt;
+                ve.style.color = c;
+                const gain = $('duel-gain');
+                gainClass(gain, pts);
+                if (animate) {
+                    ve.classList.remove('pop'); void ve.offsetWidth; ve.classList.add('pop');
+                    countUp(gain, pts, '+');
+                } else gain.textContent = '+' + fmtNum(pts);
+                renderBadges($('duel-badges'), duelResult);
                 const heavy = p.a.g > p.b.g ? p.a : p.b, light = heavy === p.a ? p.b : p.a;
-                $('duel-ratio').textContent = t.duelReal(name(heavy), name(light), fmtRatio(realRatio(p))) + ' ' +
-                    t.duelYou(name(tt < 0 ? p.a : p.b), fmtRatio(tToRatio(tt)));
+                $('duel-ratio').innerHTML = t.duelReal(escapeHtml(name(heavy)), escapeHtml(name(light)), fmtRatio(realRatio(p))) + ' ' +
+                    escapeHtml(t.duelYou(name(tt < 0 ? p.a : p.b), fmtRatio(tToRatio(tt))));
             }
 
             function nextDuel() {
                 round++;
-                if (round >= ROUNDS) { $('duel-bar').style.width = '100%'; return finish(); }
+                if (round >= ROUNDS) return finish();
+                sfx.tap();
                 loadDuel();
             }
-
-            document.querySelectorAll('.total-rounds').forEach(el => el.textContent = ROUNDS);
-            $('btn-start').addEventListener('click', start);
-            $('btn-start-duel').addEventListener('click', startDuel);
-            $('btn-guess').addEventListener('click', submitGuess);
-            $('btn-next').addEventListener('click', next);
             $('duel-guess').addEventListener('click', submitDuel);
             $('duel-next').addEventListener('click', nextDuel);
-            $('btn-again').addEventListener('click', () => startMode(mode));
-            $('btn-menu').addEventListener('click', () => show('intro'));
-            $('brand').addEventListener('click', () => show('intro'));
-            $('btn-share').addEventListener('click', share);
 
-            const savedUnits = localStorage.getItem(UNITS_KEY);
+            // ================= Fin de partida =================
+            function finish() {
+                const prevBest = getBest(mode);
+                const isNew = score > prevBest;
+                if (isNew) {
+                    save(K.best[mode], score);
+                    let cum = 0;
+                    save(K.curve[mode], history.map(h => (cum += h.pts)));
+                }
+
+                const xpBefore = getXp(), xpAfter = xpBefore + gameXp;
+                save(K.xp, xpAfter);
+
+                const st = load(K.stats, { games: 0, nailed: 0, bestCombo: 0 });
+                const nailed = history.filter(h => h.pts >= NAILED).length;
+                st.games += 1; st.nailed += nailed; st.bestCombo = Math.max(st.bestCombo, comboMax);
+                save(K.stats, st);
+
+                const s = load(K.streak, { n: 0, last: '' });
+                if (s.last !== today()) {
+                    s.n = s.last === yesterday() ? s.n + 1 : 1;
+                    s.last = today();
+                    save(K.streak, s);
+                }
+
+                if (variant === 'daily') {
+                    const d = load(K.daily, null);
+                    if (!d || d.date !== today()) save(K.daily, { date: today(), score });
+                }
+
+                let acc = 0;
+                history.forEach(h => {
+                    if (mode === 'duel') acc += h.pts === 0 ? 0 : Math.max(0, 1 - Math.abs(tToDec(h.t) - Math.log10(realRatio(h.pair)))) * 100;
+                    else acc += accuracyOf(h.guess, h.it.g);
+                });
+
+                endInfo = {
+                    prevBest, isNew, xpBefore, xpAfter, nailed, acc: acc / history.length,
+                    streak: s.n, challenge: variant === 'challenge' && challenge ? challenge.score : null
+                };
+                if (variant === 'challenge' && challenge) challenge.active = false;
+
+                show('end');
+                renderEnd(true);
+            }
+
+            function renderEnd(animate) {
+                const e = endInfo;
+                const badge = $('end-badge');
+                const scoreEl = $('end-score');
+                const first = e.isNew && !e.prevBest;
+                badge.className = 'end-badge' + (e.isNew ? ' gold' : '');
+                badge.innerHTML = (e.isNew ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="#FFB020" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"></path></svg>' : '') +
+                    escapeHtml(e.isNew ? (first ? t.firstRecord : t.newRecord) : (variant === 'daily' ? t.dailyOver : t.gameOver));
+                scoreEl.classList.toggle('shine', e.isNew);
+                if (animate) countUp(scoreEl, score, '', 1100); else scoreEl.textContent = fmtNum(score);
+                $('end-sub').innerHTML = e.isNew
+                    ? (first ? escapeHtml(t.firstSub) : t.beforeRec(fmtNum(e.prevBest), fmtNum(score - e.prevBest)))
+                    : t.missed(fmtNum(e.prevBest), fmtNum(e.prevBest - score));
+
+                const sq = $('end-squares');
+                sq.innerHTML = '';
+                history.forEach(h => { const s = document.createElement('span'); s.className = segClass(h.pts); sq.appendChild(s); });
+
+                const ch = $('end-challenge');
+                if (e.challenge !== null) {
+                    ch.classList.remove('hidden');
+                    ch.innerHTML = score > e.challenge ? t.challengeWon(fmtNum(score), fmtNum(e.challenge)) : t.challengeLost(fmtNum(score), fmtNum(e.challenge));
+                } else ch.classList.add('hidden');
+
+                const lvB = levelOf(e.xpBefore), lvA = levelOf(e.xpAfter);
+                const into = e.xpAfter % XP_PER_LEVEL;
+                $('end-level-eyebrow').textContent = lvA > lvB ? t.levelUp(lvA) : `${t.levelNow(lvA)} · ${t.gainedXp(fmtNum(e.xpAfter - e.xpBefore))}`;
+                $('end-level-name').textContent = levelName(lvA);
+                $('end-xp-text').textContent = t.xpTo(fmtNum(into), lvA + 1);
+                const fill = $('end-xp-fill');
+                if (animate) {
+                    fill.style.transition = 'none';
+                    fill.style.width = (lvA > lvB ? 0 : (e.xpBefore % XP_PER_LEVEL) / XP_PER_LEVEL * 100) + '%';
+                    void fill.offsetWidth;
+                    fill.style.transition = '';
+                    setTimeout(() => fill.style.width = (into / XP_PER_LEVEL * 100) + '%', 300);
+                } else fill.style.width = (into / XP_PER_LEVEL * 100) + '%';
+
+                $('st-nailed').textContent = fmtNum(e.nailed);
+                $('st-combo').textContent = '×' + comboMax;
+                $('st-acc').textContent = Math.round(e.acc) + ' %';
+                $('end-streak-text').innerHTML = t.streakMsg(e.streak);
+
+                const ul = $('history');
+                ul.innerHTML = '';
+                ul.classList.toggle('duel', mode === 'duel');
+                history.forEach(h => {
+                    const li = document.createElement('li');
+                    li.innerHTML = '<span class="e"></span><span><span class="n"></span><span class="d"></span></span><span class="p"></span>';
+                    if (mode === 'duel') {
+                        const { a, b } = h.pair;
+                        const heavy = a.g > b.g ? a : b;
+                        const pick = h.t < 0 ? a : b;
+                        li.querySelector('.e').textContent = a.e + b.e;
+                        li.querySelector('.e').classList.add('pair');
+                        li.querySelector('.n').textContent = `${name(a)} ${t.vs} ${name(b)}`;
+                        li.querySelector('.d').textContent = t.duelHistory(name(pick), fmtRatio(tToRatio(h.t)), name(heavy), fmtRatio(realRatio(h.pair)));
+                    } else {
+                        li.querySelector('.e').textContent = h.it.e;
+                        li.querySelector('.n').textContent = name(h.it);
+                        li.querySelector('.d').textContent = t.historyLine(fmtWeight(h.guess), fmtWeight(h.it.g));
+                    }
+                    const p = li.querySelector('.p');
+                    p.textContent = fmtNum(h.pts);
+                    p.style.color = h.pts >= GREAT ? 'var(--lime)' : h.pts >= 500 ? 'var(--amber)' : 'var(--red)';
+                    ul.appendChild(li);
+                });
+
+                if (animate) {
+                    if (e.isNew) { setTimeout(() => { sfx.record(); buzz([30, 50, 30, 50, 60]); confetti(140); }, 350); }
+                    else if (lvA > lvB) { setTimeout(() => { sfx.perfect(); confetti(60); }, 350); }
+                    else sfx.good();
+                }
+            }
+
+            function baseUrl() { return location.origin + location.pathname; }
+
+            function copyText(text, okMsg) {
+                const done = () => toast(okMsg);
+                if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => prompt(t.copyPrompt, text));
+                else prompt(t.copyPrompt, text);
+            }
+
+            $('btn-share').addEventListener('click', () => {
+                const squares = history.map(h => h.pts >= GREAT ? '🟩' : h.pts >= 500 ? '🟨' : h.pts > 0 ? '🟧' : '🟥').join('');
+                const url = baseUrl() + (lang === 'en' ? '?lang=en' : '');
+                copyText(`⚖️ Guess the Mass · ${modeName(mode)} — ${fmtNum(score)}/${fmtNum(ROUNDS * 1000)}\n${squares}\n${url}`, t.copied);
+            });
+
+            $('btn-challenge').addEventListener('click', () => {
+                const url = `${baseUrl()}?reto=${seed}&m=${mode === 'duel' ? 'd' : 'c'}&p=${score}` + (lang === 'en' ? '&lang=en' : '');
+                const text = t.challengeText(fmtNum(score), modeName(mode));
+                if (navigator.share) navigator.share({ title: 'Guess the Mass', text, url }).catch(() => { });
+                else copyText(text + '\n' + url, t.linkCopied);
+            });
+
+            // ---------- Arranque ----------
+            const savedUnits = load(K.units, null);
             if (SYSTEMS[savedUnits]) { units = savedUnits; unitsSaved = true; }
             setLang(detectLang(), false);
+            show('home');
         })();
     </script>
 </body>

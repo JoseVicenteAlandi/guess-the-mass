@@ -9,6 +9,18 @@ Minijuego para adivinar el peso de las cosas: animales, comida, objetos y vehíc
 - Hasta **1.000 puntos por ronda**. El error se mide en escala logarítmica: pasarse al doble cuenta igual que quedarse en la mitad. Solo a menos de un 2 % del peso real te llevas los 1.000; si dices el doble o la mitad te quedas en unos 560, y si te equivocas 10 veces o más, 0.
 - Al final verás el resumen de cada ronda y tu rango; el récord se guarda en el navegador y puedes copiar el resultado para compartirlo.
 
+## Para engancharse
+
+- **Niveles y XP:** cada partida da experiencia (puntos ÷ 10, más bonus por combo).
+- **Combos:** rondas seguidas de 850 puntos o más.
+- **Ritmo de récord:** durante la partida ves si vas por encima o por debajo de tu mejor partida, ronda a ronda.
+- **Racha de días** jugando seguidos.
+- **Reto del día:** los mismos 10 objetos para todo el mundo ese día (se sacan de la fecha, sin servidor).
+- **Retar a un amigo:** comparte un enlace con tu puntuación; tu amigo juega con los mismos 10 objetos.
+- Sonidos (se pueden quitar) y confeti al acertar y al batir el récord.
+
+Todo se guarda en el navegador.
+
 ## Modo «¿Cuál pesa más?»
 
 Dos cosas, una en cada plato de la balanza. Arrastra la balanza (o usa la barra, o escríbelo: qué pesa más y cuántas veces) hacia el lado que creas que pesa más: cuanto más la inclines, más diferencia de peso estás diciendo (hasta ×1000). Al pulsar «¡Pesar!» la balanza se mueve a su posición real y tu respuesta queda marcada con una línea discontinua.
