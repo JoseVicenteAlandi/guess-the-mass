@@ -14,3 +14,20 @@ Minijuego para adivinar el peso de las cosas: animales, comida, objetos y vehíc
 Es un único `index.html` sin dependencias: ábrelo en el navegador o publícalo con GitHub Pages.
 
 Los pesos son valores medios aproximados. Para añadir o cambiar objetos, edita la lista `ITEMS` del script.
+
+## Idiomas
+
+El juego está en español e inglés. Elige solo el idioma del navegador, se puede cambiar con el selector ES/EN de arriba (se recuerda la elección) o forzar con `?lang=en` / `?lang=es` en la dirección.
+
+---
+
+# ⚖️ Guess the Mass (English)
+
+A little game about guessing how much things weigh — animals, food, objects and vehicles, from an ant to a blue whale.
+
+- 10 random rounds out of 52 items.
+- Pick a weight with the slider (1 mg to 500 t), by typing it with its unit, or with the ÷2, −10%, +10% and ×2 buttons.
+- Up to **1,000 points per round**. Error is measured on a log scale: guessing double counts the same as guessing half. Within 5% of the real weight you get all 1,000.
+- At the end you get a round-by-round summary and a rank; your best score is saved in the browser and you can copy your result to share it.
+
+It's a single `index.html` with no dependencies. Open it in a browser or publish it with GitHub Pages. Add `?lang=en` to the URL to force English.
