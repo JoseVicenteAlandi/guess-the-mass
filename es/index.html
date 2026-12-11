@@ -1622,11 +1622,12 @@
 
             function load(k, d) {
                 let v = null;
-                try { v = localStorage.getItem(k); } catch (e) { return d; }
+                try { v = (window.gtmStorage || localStorage).getItem(k); } catch (e) { return d; }
                 if (v === null) return d;
                 try { return JSON.parse(v); } catch (e) { return v; }  // valores antiguos guardados como texto
             }
-            const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+            // En CrazyGames se guarda con su SDK (gtmStorage), que conserva el progreso entre dispositivos
+            const save = (k, v) => { try { (window.gtmStorage || localStorage).setItem(k, JSON.stringify(v)); } catch (e) { } };
 
             const OZ = 28.349523125, LB = 453.59237, TON = 2000 * LB;
             const SYSTEMS = {

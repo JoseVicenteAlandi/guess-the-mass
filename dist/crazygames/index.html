@@ -668,8 +668,29 @@
         (function () {
             var sdk = null, played = 0, playing = false;
             function safe(fn) { try { return fn(); } catch (e) { } }
-            var ready = safe(function () { return window.CrazyGames.SDK.init().then(function () { sdk = window.CrazyGames.SDK; }); });
-            if (ready && ready.catch) ready.catch(function () { });
+            var booted = false, waiting = null;
+            function boot() { if (booted || !waiting) return; booted = true; waiting(); }
+            window.gtmWhenReady = function (fn) { waiting = fn; if (settled) boot(); };
+            var settled = false;
+            function settle() { settled = true; boot(); }
+            var ready = safe(function () {
+                return window.CrazyGames.SDK.init().then(function () {
+                    sdk = window.CrazyGames.SDK;
+                    // Progreso con el módulo de datos del SDK (si está disponible)
+                    if (sdk.data && sdk.data.getItem && sdk.data.setItem) {
+                        // La primera vez, pasa al SDK lo que hubiera en el navegador
+                        safe(function () {
+                            for (var i = 0; i < localStorage.length; i++) {
+                                var k = localStorage.key(i);
+                                if (k.indexOf('cuantoPesa.') === 0 && sdk.data.getItem(k) === null) sdk.data.setItem(k, localStorage.getItem(k));
+                            }
+                        });
+                        window.gtmStorage = sdk.data;
+                    }
+                });
+            });
+            if (ready && ready.then) ready.then(settle, settle); else settle();
+            setTimeout(settle, 5000);  // si el SDK no responde, el juego arranca igual
             window.gtmHook = function (ev, data) {
                 if (!sdk) return;
                 safe(function () {
@@ -1112,7 +1133,7 @@
     
 
     <script>
-        (function () {
+        window.gtmBoot = function () {
             // Pesos en gramos (valores medios aproximados). [nombre, descripción, dato curioso]
             const ITEMS = [
                 { e: '🐜', g: 0.003, es: ['Hormiga', 'Una hormiga obrera común', 'Puede cargar entre 10 y 50 veces su propio peso.'], en: ['Ant', 'A common worker ant', 'It can carry 10 to 50 times its own weight.'] },
@@ -1565,11 +1586,12 @@
 
             function load(k, d) {
                 let v = null;
-                try { v = localStorage.getItem(k); } catch (e) { return d; }
+                try { v = (window.gtmStorage || localStorage).getItem(k); } catch (e) { return d; }
                 if (v === null) return d;
                 try { return JSON.parse(v); } catch (e) { return v; }  // valores antiguos guardados como texto
             }
-            const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+            // En CrazyGames se guarda con su SDK (gtmStorage), que conserva el progreso entre dispositivos
+            const save = (k, v) => { try { (window.gtmStorage || localStorage).setItem(k, JSON.stringify(v)); } catch (e) { } };
 
             const OZ = 28.349523125, LB = 453.59237, TON = 2000 * LB;
             const SYSTEMS = {
@@ -2837,7 +2859,8 @@
             if (SYSTEMS[savedUnits]) { units = savedUnits; unitsSaved = true; }
             setLang(detectLang(), false);
             show('home');
-        })();
+        };
+        window.gtmWhenReady(window.gtmBoot);
     </script>
 </body>
 

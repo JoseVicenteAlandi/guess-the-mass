@@ -38,6 +38,10 @@ cut(/<script>\s*\/\/ Mudanza a guessthemass\.com[\s\S]*?<\/script>/, 'script de 
 cut(/function api\(action, query = '', body\) \{/, 'función api',
     "function api(action, query = '', body) {\n                if (window.GTM_CG) return Promise.reject(new Error('off'));");
 
+// El juego arranca cuando el SDK está listo (para leer el progreso guardado en CrazyGames)
+cut(/<script>\n        \(function \(\) \{/, 'inicio del script principal', '<script>\n        window.gtmBoot = function () {');
+cut(/        \}\)\(\);\n    <\/script>\n<\/body>/, 'final del script principal', '        };\n        window.gtmWhenReady(window.gtmBoot);\n    </script>\n</body>');
+
 // Lo que no tiene sentido en el portal se oculta
 const hide = ['#btn-rank-home', '#live-today', '.home-side .side-card:first-child', '#rank-card', '#btn-share', '#btn-challenge', '#rank-dialog', '.nick-row', '#nick-area'];
 const CG_HEAD = `
@@ -50,8 +54,29 @@ const CG_HEAD = `
         (function () {
             var sdk = null, played = 0, playing = false;
             function safe(fn) { try { return fn(); } catch (e) { } }
-            var ready = safe(function () { return window.CrazyGames.SDK.init().then(function () { sdk = window.CrazyGames.SDK; }); });
-            if (ready && ready.catch) ready.catch(function () { });
+            var booted = false, waiting = null;
+            function boot() { if (booted || !waiting) return; booted = true; waiting(); }
+            window.gtmWhenReady = function (fn) { waiting = fn; if (settled) boot(); };
+            var settled = false;
+            function settle() { settled = true; boot(); }
+            var ready = safe(function () {
+                return window.CrazyGames.SDK.init().then(function () {
+                    sdk = window.CrazyGames.SDK;
+                    // Progreso con el módulo de datos del SDK (si está disponible)
+                    if (sdk.data && sdk.data.getItem && sdk.data.setItem) {
+                        // La primera vez, pasa al SDK lo que hubiera en el navegador
+                        safe(function () {
+                            for (var i = 0; i < localStorage.length; i++) {
+                                var k = localStorage.key(i);
+                                if (k.indexOf('cuantoPesa.') === 0 && sdk.data.getItem(k) === null) sdk.data.setItem(k, localStorage.getItem(k));
+                            }
+                        });
+                        window.gtmStorage = sdk.data;
+                    }
+                });
+            });
+            if (ready && ready.then) ready.then(settle, settle); else settle();
+            setTimeout(settle, 5000);  // si el SDK no responde, el juego arranca igual
             window.gtmHook = function (ev, data) {
                 if (!sdk) return;
                 safe(function () {
