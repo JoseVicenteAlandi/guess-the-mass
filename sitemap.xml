@@ -4753,4 +4753,32 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://guessthemass.com/en/which-is-heavier/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://guessthemass.com/en/which-is-heavier/"/>
   </url>
+  <url>
+    <loc>https://guessthemass.com/es/privacidad/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://guessthemass.com/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://guessthemass.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://guessthemass.com/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://guessthemass.com/en/privacy/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://guessthemass.com/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://guessthemass.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://guessthemass.com/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://guessthemass.com/es/aviso-legal/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://guessthemass.com/es/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://guessthemass.com/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://guessthemass.com/en/legal-notice/"/>
+  </url>
+  <url>
+    <loc>https://guessthemass.com/en/legal-notice/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://guessthemass.com/es/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://guessthemass.com/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://guessthemass.com/en/legal-notice/"/>
+  </url>
 </urlset>

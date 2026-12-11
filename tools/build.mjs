@@ -18,7 +18,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 // ---------- Titular de la web (aviso legal y privacidad) ----------
 // Mientras falte el nombre o el email, no se crean las páginas legales ni sus enlaces.
-const OWNER = { name: '', nif: '', email: '', place: '' };
+const OWNER = { name: 'Jose Vicente Alandi Belenguer', nif: '03152322B', email: 'contacto@guessthemass.com', place: 'Valencia, España' };
 const LEGAL_DATE = { es: '11 de diciembre de 2026', en: 'December 11, 2026' };
 const HAS_LEGAL = !!(OWNER.name && OWNER.email);
 const LEGAL_URL = { privacy: { es: '/es/privacidad/', en: '/en/privacy/' }, notice: { es: '/es/aviso-legal/', en: '/en/legal-notice/' } };
