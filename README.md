@@ -17,9 +17,10 @@ Minijuego para adivinar el peso de las cosas: animales, comida, objetos y vehíc
 - **Racha de días** jugando seguidos.
 - **Reto del día:** los mismos 10 objetos para todo el mundo ese día (se sacan de la fecha, sin servidor).
 - **Retar a un amigo:** comparte un enlace con tu puntuación; tu amigo juega con los mismos 10 objetos.
+- **Ranking online:** al acabar, pon un apodo y verás tu posición («Top X %»), el ranking de siempre y el del reto de hoy. La API está en `server/` (PHP + MySQL) y recalcula cada puntuación a partir de las respuestas. Si no responde, el juego funciona igual.
 - Sonidos (se pueden quitar) y confeti al acertar y al batir el récord.
 
-Todo se guarda en el navegador.
+El progreso se guarda en el navegador; solo el ranking va al servidor.
 
 ## Modo «¿Cuál pesa más?»
 

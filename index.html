@@ -498,6 +498,49 @@
         .note.challenge { background: rgba(124, 198, 254, .12); border: 1px solid rgba(124, 198, 254, .45); color: #DCEFFF; }
         .note svg { flex-shrink: 0; }
         .end-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        /* ---------- Ranking ---------- */
+        .top-right { display: flex; align-items: center; gap: 8px; }
+        .logo-text, .streak-chip { white-space: nowrap; }
+        @media (max-width: 400px) {
+            .top-right { gap: 6px; }
+            .top-right .icon-btn { width: 40px; height: 40px; }
+            .logo { gap: 8px; }
+            .logo-text { font-size: 14px; }
+            .streak-chip { padding: 5px 9px 5px 7px; font-size: 12px; }
+        }
+        .rank-card { border-radius: 20px; padding: 14px; background: rgba(124, 198, 254, .08); border: 1px solid rgba(124, 198, 254, .35); display: flex; flex-direction: column; gap: 10px; }
+        .rank-card.hidden { display: none; }
+        .rank-head { display: flex; align-items: center; gap: 12px; }
+        .rank-big { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--sky); white-space: nowrap; }
+        .rank-lines { flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; color: #DCEFFF; }
+        .rank-lines b { color: var(--text); }
+        .rank-form { display: flex; gap: 8px; }
+        .rank-form input { flex: 1; min-width: 0; font: 700 15px 'Inter', sans-serif; color: var(--text); background: var(--ink); border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px; min-height: 44px; padding: 0 12px; }
+        .rank-form input:focus { outline: none; border-color: var(--sky); }
+        .rank-form button { flex-shrink: 0; border: 0; border-radius: 12px; background: var(--sky); color: var(--bg); font-weight: 800; padding: 0 14px; min-height: 44px; cursor: pointer; }
+        .rank-form button:disabled { opacity: .6; cursor: default; }
+        .rank-err { font-size: 12px; color: var(--red); min-height: 0; }
+        .rank-links { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .rank-links .text-btn { padding: 4px 0; color: #DCEFFF; }
+        .rank-muted { font-size: 13px; color: var(--muted); }
+
+        dialog.rank-dialog { width: min(440px, calc(100% - 24px)); max-height: min(640px, calc(100dvh - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 24px; background: #17112F; color: var(--text); }
+        dialog.rank-dialog::backdrop { background: rgba(8, 6, 20, .72); }
+        .rd-wrap { display: flex; flex-direction: column; gap: 12px; padding: 16px; max-height: inherit; }
+        .rd-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .rd-top h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 20px; }
+        .rd-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .rd-list { list-style: none; margin: 0; padding: 2px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; min-height: 120px; }
+        .rd-list li { display: grid; grid-template-columns: 2.2em 1fr auto; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); font-size: 14px; }
+        .rd-list li.me { background: rgba(198, 255, 61, .14); outline: 1px solid rgba(198, 255, 61, .5); }
+        .rd-list .pos { font-family: var(--display); font-weight: 800; color: var(--muted); }
+        .rd-list li:nth-child(1) .pos { color: #FFD166; }
+        .rd-list li:nth-child(2) .pos { color: #D9E2F2; }
+        .rd-list li:nth-child(3) .pos { color: #E8A36B; }
+        .rd-list .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+        .rd-list .sc { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; }
+        .rd-msg { text-align: center; color: var(--muted); font-size: 14px; padding: 24px 8px; list-style: none; }
+
         .text-btn { background: none; border: 0; color: var(--muted); font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px; }
 
         details.rounds { border-radius: 18px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
@@ -550,9 +593,14 @@
                     </div>
                     <span class="logo-text">Guess the Mass</span>
                 </div>
-                <div class="streak-chip" id="streak-chip">
-                    <svg class="flame" width="18" height="18" viewBox="0 0 24 24" fill="#FF4FA3" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"></path></svg>
-                    <span id="streak-text"></span>
+                <div class="top-right">
+                    <div class="streak-chip" id="streak-chip">
+                        <svg class="flame" width="18" height="18" viewBox="0 0 24 24" fill="#FF4FA3" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"></path></svg>
+                        <span id="streak-text"></span>
+                    </div>
+                    <button type="button" class="icon-btn" id="btn-rank-home" data-i18n-aria="rankTitle">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path></svg>
+                    </button>
                 </div>
             </div>
 
@@ -840,6 +888,8 @@
 
             <div class="note challenge hidden" id="end-challenge"></div>
 
+            <div class="rank-card hidden" id="rank-card" aria-live="polite"></div>
+
             <div class="level-card">
                 <div class="level-card-top">
                     <div class="trophy">
@@ -886,6 +936,29 @@
             <button type="button" class="text-btn" id="btn-share" data-i18n="share"></button>
         </section>
     </div>
+
+    <dialog class="rank-dialog" id="rank-dialog" aria-labelledby="rd-title">
+        <div class="rd-wrap">
+            <div class="rd-top">
+                <h2 id="rd-title" data-i18n="rankTitle"></h2>
+                <button type="button" class="icon-btn" id="rd-close" data-i18n-aria="close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                </button>
+            </div>
+            <div class="rd-tabs">
+                <div class="seg" role="group" id="rd-mode">
+                    <button type="button" data-rd-mode="classic" data-i18n="modeClassic"></button>
+                    <button type="button" data-rd-mode="duel" data-i18n="modeDuel"></button>
+                </div>
+                <div class="seg" role="group" id="rd-scope">
+                    <button type="button" data-rd-scope="all" data-i18n="tabAll"></button>
+                    <button type="button" data-rd-scope="daily" data-i18n="tabToday"></button>
+                </div>
+            </div>
+            <ol class="rd-list" id="rd-list"></ol>
+            <div class="rank-muted" id="rd-foot"></div>
+        </div>
+    </dialog>
 
     <div class="confetti" id="confetti" aria-hidden="true"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1059,7 +1132,28 @@
                     copied: '¡Copiado!',
                     linkCopied: 'Enlace del reto copiado',
                     copyPrompt: 'Copia tu resultado:',
-                    challengeText: (s, m) => `⚖️ He sacado ${s} puntos en «${m}» de Guess the Mass. ¿Me superas con los mismos 10 objetos?`
+                    challengeText: (s, m) => `⚖️ He sacado ${s} puntos en «${m}» de Guess the Mass. ¿Me superas con los mismos 10 objetos?`,
+                    rankTitle: 'Ranking',
+                    rankAsk: '¿Qué tal lo has hecho comparado con los demás? Ponte un apodo y entra en el ranking.',
+                    nickPlaceholder: 'Tu apodo',
+                    nickSave: 'Entrar',
+                    nickInvalid: 'Usa de 2 a 16 letras o números.',
+                    rankSending: 'Calculando tu posición…',
+                    rankTop: p => `Top ${p} %`,
+                    rankPos: (r, n) => `Puesto <b>${r}</b> de ${n} partidas`,
+                    rankDaily: (r, n) => `Reto de hoy: puesto <b>${r}</b> de ${n}`,
+                    rankAs: n => `Juegas como ${n}`,
+                    rankError: 'El ranking no está disponible ahora mismo.',
+                    rankRetry: 'Reintentar',
+                    seeRank: 'Ver ranking',
+                    changeNick: 'Cambiar apodo',
+                    tabAll: 'Siempre',
+                    tabToday: 'Hoy',
+                    rankLoading: 'Cargando…',
+                    rankEmpty: 'Aún no hay nadie. ¡Sé el primero!',
+                    rankGames: n => `${n} partidas jugadas`,
+                    rankDailyNote: 'El reto diario es del modo clásico.',
+                    close: 'Cerrar'
                 },
                 en: {
                     locale: 'en-US',
@@ -1171,7 +1265,28 @@
                     copied: 'Copied!',
                     linkCopied: 'Challenge link copied',
                     copyPrompt: 'Copy your result:',
-                    challengeText: (s, m) => `⚖️ I scored ${s} in “${m}” on Guess the Mass. Can you beat me with the same 10 items?`
+                    challengeText: (s, m) => `⚖️ I scored ${s} in “${m}” on Guess the Mass. Can you beat me with the same 10 items?`,
+                    rankTitle: 'Leaderboard',
+                    rankAsk: 'How did you do against everyone else? Pick a nickname and join the leaderboard.',
+                    nickPlaceholder: 'Your nickname',
+                    nickSave: 'Join',
+                    nickInvalid: 'Use 2 to 16 letters or numbers.',
+                    rankSending: 'Working out your position…',
+                    rankTop: p => `Top ${p}%`,
+                    rankPos: (r, n) => `<b>#${r}</b> of ${n} games`,
+                    rankDaily: (r, n) => `Today's challenge: <b>#${r}</b> of ${n}`,
+                    rankAs: n => `Playing as ${n}`,
+                    rankError: 'The leaderboard is unavailable right now.',
+                    rankRetry: 'Retry',
+                    seeRank: 'See leaderboard',
+                    changeNick: 'Change nickname',
+                    tabAll: 'All time',
+                    tabToday: 'Today',
+                    rankLoading: 'Loading…',
+                    rankEmpty: 'No one yet. Be the first!',
+                    rankGames: n => `${n} games played`,
+                    rankDailyNote: "The daily challenge uses classic mode.",
+                    close: 'Close'
                 }
             };
 
@@ -1191,7 +1306,7 @@
                 curve: { classic: 'cuantoPesa.curve.classic', duel: 'cuantoPesa.curve.duel' },
                 lang: 'cuantoPesa.lang', units: 'cuantoPesa.units', xp: 'cuantoPesa.xp',
                 streak: 'cuantoPesa.streak', daily: 'cuantoPesa.daily', stats: 'cuantoPesa.stats',
-                sound: 'cuantoPesa.sound', lastMode: 'cuantoPesa.lastMode'
+                sound: 'cuantoPesa.sound', lastMode: 'cuantoPesa.lastMode', nick: 'cuantoPesa.nick'
             };
 
             function load(k, d) {
@@ -2069,8 +2184,10 @@
                 };
                 if (variant === 'challenge' && challenge) challenge.active = false;
 
+                endInfo.rank = null;
                 show('end');
                 renderEnd(true);
+                if (getNick()) submitScore();
             }
 
             function renderEnd(animate) {
@@ -2096,6 +2213,8 @@
                     ch.classList.remove('hidden');
                     ch.innerHTML = score > e.challenge ? t.challengeWon(fmtNum(score), fmtNum(e.challenge)) : t.challengeLost(fmtNum(score), fmtNum(e.challenge));
                 } else ch.classList.add('hidden');
+
+                renderRank();
 
                 const lvB = levelOf(e.xpBefore), lvA = levelOf(e.xpAfter);
                 const into = e.xpAfter % XP_PER_LEVEL;
@@ -2147,6 +2266,126 @@
                     else sfx.good();
                 }
             }
+
+            // ================= Ranking online =================
+            // Si la API no responde, el juego sigue funcionando igual (el ranking simplemente no aparece).
+            const API = 'https://zonadepicada.es/gtm-api/index.php';
+            const NICK_RE = /^[\p{L}\p{N} _.\-]{2,16}$/u;
+            const getNick = () => { const n = load(K.nick, ''); return typeof n === 'string' && NICK_RE.test(n) ? n : ''; };
+            const ymdDash = today;  // ya viene como AAAA-MM-DD
+
+            function api(action, query = '', body) {
+                const ctrl = new AbortController();
+                const tm = setTimeout(() => ctrl.abort(), 8000);
+                // text/plain evita la petición previa (preflight) de CORS
+                const opts = body ? { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) } : {};
+                return fetch(`${API}?action=${action}${query}`, { ...opts, signal: ctrl.signal, cache: 'no-store' })
+                    .then(r => r.json().catch(() => ({ ok: false })))
+                    .then(d => { if (!d || !d.ok) throw new Error((d && d.error) || 'api'); return d; })
+                    .finally(() => clearTimeout(tm));
+            }
+
+            function submitScore() {
+                const e = endInfo;
+                if (!e || e.rank === 'sending' || (e.rank && e.rank.ok)) return;
+                const answers = history.map(h => mode === 'duel'
+                    ? { a: ITEMS.indexOf(h.pair.a), b: ITEMS.indexOf(h.pair.b), t: h.t }
+                    : { i: ITEMS.indexOf(h.it), g: h.guess });
+                e.rank = 'sending';
+                renderRank();
+                api('submit', '', { mode, variant, day: variant === 'daily' ? ymdDash() : null, nick: getNick(), answers })
+                    .then(d => { if (endInfo === e) { e.rank = d; renderRank(); } })
+                    .catch(() => { if (endInfo === e) { e.rank = 'error'; renderRank(); } });
+            }
+
+            function renderRank() {
+                const card = $('rank-card');
+                const e = endInfo;
+                if (!e) return;
+                card.classList.remove('hidden');
+                const nick = getNick();
+                const r = e.rank;
+                if (!nick || e.editNick) {
+                    card.innerHTML = `<div class="rank-lines"></div>
+                        <form class="rank-form" novalidate><input type="text" maxlength="16" autocomplete="nickname" enterkeyhint="send"><button type="submit"></button></form>
+                        <div class="rank-err"></div>`;
+                    card.querySelector('.rank-lines').textContent = t.rankAsk;
+                    const inp = card.querySelector('input');
+                    inp.placeholder = t.nickPlaceholder;
+                    inp.setAttribute('aria-label', t.nickPlaceholder);
+                    inp.value = nick;
+                    card.querySelector('button').textContent = t.nickSave;
+                    card.querySelector('form').addEventListener('submit', ev => {
+                        ev.preventDefault();
+                        const v = inp.value.trim().replace(/\s+/g, ' ');
+                        if (!NICK_RE.test(v)) { card.querySelector('.rank-err').textContent = t.nickInvalid; inp.focus(); return; }
+                        save(K.nick, v);
+                        e.editNick = false;
+                        sfx.tap();
+                        if (r && r.ok) renderRank(); else submitScore();
+                    });
+                    return;
+                }
+                let head;
+                if (r === 'sending' || r === null) head = `<div class="rank-lines">${escapeHtml(t.rankSending)}</div>`;
+                else if (r === 'error' || !r.ok) head = `<div class="rank-lines">${escapeHtml(t.rankError)}</div><button type="button" class="ghost-btn" data-rk="retry">${escapeHtml(t.rankRetry)}</button>`;
+                else {
+                    const lines = [t.rankPos(fmtNum(r.rank), fmtNum(r.games))];
+                    if (r.daily_rank) lines.push(t.rankDaily(fmtNum(r.daily_rank), fmtNum(r.daily_games)));
+                    head = `<div class="rank-big">${escapeHtml(t.rankTop(r.top_percent))}</div><div class="rank-lines">${lines.join('<br>')}</div>`;
+                }
+                card.innerHTML = `<div class="rank-head">${head}</div>
+                    <div class="rank-links"><span class="rank-muted"></span><span><button type="button" class="text-btn" data-rk="nick"></button> · <button type="button" class="text-btn" data-rk="see"></button></span></div>`;
+                card.querySelector('.rank-muted').textContent = t.rankAs(nick);
+                card.querySelector('[data-rk=nick]').textContent = t.changeNick;
+                card.querySelector('[data-rk=see]').textContent = t.seeRank;
+                card.querySelectorAll('[data-rk]').forEach(b => b.addEventListener('click', () => {
+                    const k = b.dataset.rk;
+                    if (k === 'retry') { e.rank = null; submitScore(); }
+                    else if (k === 'nick') { e.editNick = true; renderRank(); card.querySelector('input').focus(); }
+                    else openRanking(mode, variant === 'daily' ? 'daily' : 'all');
+                }));
+            }
+
+            let rdMode = 'classic', rdScope = 'all', rdReq = 0;
+            function openRanking(m, sc) {
+                rdMode = m; rdScope = m === 'duel' ? 'all' : sc;
+                const dlg = $('rank-dialog');
+                if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+                loadRanking();
+            }
+            function loadRanking() {
+                $$('[data-rd-mode]').forEach(b => { const on = b.dataset.rdMode === rdMode; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+                $$('[data-rd-scope]').forEach(b => { const on = b.dataset.rdScope === rdScope; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); b.disabled = rdMode === 'duel' && b.dataset.rdScope === 'daily'; });
+                const list = $('rd-list'), foot = $('rd-foot');
+                const msg = txt => { list.innerHTML = '<li class="rd-msg"></li>'; list.firstChild.textContent = txt; };
+                msg(t.rankLoading);
+                foot.textContent = rdMode === 'duel' ? t.rankDailyNote : '';
+                const req = ++rdReq;
+                api('top', `&mode=${rdMode}&scope=${rdScope}` + (rdScope === 'daily' ? `&day=${ymdDash()}` : ''))
+                    .then(d => {
+                        if (req !== rdReq) return;
+                        if (!d.top.length) return msg(t.rankEmpty);
+                        const me = getNick().toLowerCase();
+                        list.innerHTML = '';
+                        d.top.forEach((row, i) => {
+                            const li = document.createElement('li');
+                            if (me && row.nick.toLowerCase() === me) li.className = 'me';
+                            li.innerHTML = '<span class="pos"></span><span class="nm"></span><span class="sc"></span>';
+                            li.querySelector('.pos').textContent = i + 1;
+                            li.querySelector('.nm').textContent = row.nick;
+                            li.querySelector('.sc').textContent = fmtNum(row.score);
+                            list.appendChild(li);
+                        });
+                        foot.textContent = (rdMode === 'duel' ? t.rankDailyNote + ' ' : '') + t.rankGames(fmtNum(d.games));
+                    })
+                    .catch(() => { if (req === rdReq) msg(t.rankError); });
+            }
+            $$('[data-rd-mode]').forEach(b => b.addEventListener('click', () => { rdMode = b.dataset.rdMode; if (rdMode === 'duel') rdScope = 'all'; loadRanking(); }));
+            $$('[data-rd-scope]').forEach(b => b.addEventListener('click', () => { rdScope = b.dataset.rdScope; loadRanking(); }));
+            $('rd-close').addEventListener('click', () => $('rank-dialog').close());
+            $('rank-dialog').addEventListener('click', ev => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
+            $('btn-rank-home').addEventListener('click', () => { sfx.tap(); openRanking(load(K.lastMode, 'classic') === 'duel' ? 'duel' : 'classic', 'all'); });
 
             function baseUrl() { return location.origin + location.pathname; }
 
