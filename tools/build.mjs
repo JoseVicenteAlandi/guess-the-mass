@@ -700,7 +700,7 @@ function gameJsonLd(lang, canonical, desc) {
     return {
         '@context': 'https://schema.org',
         '@graph': [
-            { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Guess the Mass', inLanguage: ['es', 'en'] },
+            { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Guess the Mass', alternateName: ['GuessTheMass', 'guessthemass.com'], inLanguage: ['es', 'en'] },
             {
                 '@type': ['VideoGame', 'WebApplication'], name: 'Guess the Mass', url: SITE + canonical, description: desc,
                 image: `${SITE}/assets/og-${lang}.jpg`, applicationCategory: 'GameApplication', operatingSystem: 'Any',
