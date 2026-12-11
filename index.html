@@ -1607,7 +1607,7 @@
             const ROUNDS = 10;
             const MIN_LOG = -3;               // 1 mg
             const MAX_LOG = Math.log10(5e8);  // 500 t
-            const PX_PER_DECADE = 64;         // regla
+            const PX_PER_DECADE = 96;         // regla (más espacio = más fácil afinar)
             const DUEL_MAX_DEG = 22;
             const DUEL_DECADES = 3;
             const XP_PER_LEVEL = 1000;
@@ -1690,6 +1690,14 @@
             }
 
             const clampG = g => Math.min(5e8, Math.max(0.001, g));
+            // Redondea a un número «bonito» en la unidad que se ve: 1,05 · 1,1 · 2,4 · 5,2 · 180…
+            // Pasos de 2-5 % (1-2: 0,05; 2-5: 0,1; 5-10: 0,2), así que se puede seguir acertando de lleno.
+            function niceSnap(g) {
+                const u = bestUnit(g), v = g / u.f;
+                const p = Math.pow(10, Math.floor(Math.log10(v)));
+                const m = v / p, st = m < 2 ? 0.05 : m < 5 ? 0.1 : 0.2;
+                return clampG(Number((Math.round(m / st) * st * p).toPrecision(4)) * u.f);
+            }
             const name = it => it[lang][0];
             const desc = it => it[lang][1];
             const fact = it => it[lang][2].replace(/\{w:([\d.]+)\}/g, (_, g) => fmtWeight(Number(g)));
@@ -2105,15 +2113,18 @@
                 positionRuler();
             }
 
+            let rulerLog = null; // posición continua mientras se arrastra (null = la del número)
             function positionRuler() {
                 const w = $('ruler').clientWidth || 354;
-                const x = w / 2 - (Math.log10(guessG) - MIN_LOG) * PX_PER_DECADE;
+                const lg = rulerLog === null ? Math.log10(guessG) : rulerLog;
+                const x = w / 2 - (lg - MIN_LOG) * PX_PER_DECADE;
                 $('ruler-strip').style.transform = `translateX(${x}px)`;
             }
             window.addEventListener('resize', positionRuler);
 
             let lastTickBucket = null;
             function setGuess(g, from) {
+                if (from !== 'ruler') rulerLog = null;
                 guessG = clampG(g);
                 $('guess-display').textContent = fmtWeight(guessG);
                 positionRuler();
@@ -2123,7 +2134,10 @@
                 r.setAttribute('aria-valuenow', Math.log10(guessG).toFixed(2));
                 r.setAttribute('aria-valuetext', fmtWeight(guessG));
                 const bucket = Math.floor(Math.log10(guessG) * 4);
-                if (from === 'ruler' && lastTickBucket !== null && bucket !== lastTickBucket) sfx.tick();
+                if (from === 'ruler' && lastTickBucket !== null && bucket !== lastTickBucket) {
+                    sfx.tick();
+                    try { if (navigator.vibrate) navigator.vibrate(4); } catch (e) { }
+                }
                 lastTickBucket = bucket;
                 if (from !== 'manual') {
                     const u = bestUnit(guessG);
@@ -2135,11 +2149,16 @@
             (function () {
                 const r = $('ruler');
                 let drag = null, vel = 0, raf = 0;
-                const setLog = lg => setGuess(Math.pow(10, Math.max(MIN_LOG, Math.min(MAX_LOG, lg))), 'ruler');
+                const setLog = lg => {
+                    rulerLog = Math.max(MIN_LOG, Math.min(MAX_LOG, lg));
+                    setGuess(niceSnap(Math.pow(10, rulerLog)), 'ruler');
+                };
+                // Al terminar, la regla se coloca justo en el número redondeado
+                const settle = () => { rulerLog = null; positionRuler(); };
                 r.addEventListener('pointerdown', e => {
                     if (lastResult) return;
                     cancelAnimationFrame(raf);
-                    drag = { x: e.clientX, lg: Math.log10(guessG), lastX: e.clientX, lastT: performance.now() };
+                    drag = { x: e.clientX, lg: rulerLog === null ? Math.log10(guessG) : rulerLog, lastX: e.clientX, lastT: performance.now() };
                     vel = 0;
                     r.classList.add('dragging');
                     r.setPointerCapture(e.pointerId);
@@ -2158,9 +2177,9 @@
                     // Inercia: la regla sigue un poco al soltarla
                     let v = vel * 16;
                     const glide = () => {
-                        if (Math.abs(v) < 0.4 || lastResult) return;
-                        setLog(Math.log10(guessG) - v / PX_PER_DECADE);
-                        v *= 0.9;
+                        if (Math.abs(v) < 0.4 || lastResult) { settle(); return; }
+                        setLog(rulerLog - v / PX_PER_DECADE);
+                        v *= 0.88;
                         raf = requestAnimationFrame(glide);
                     };
                     raf = requestAnimationFrame(glide);
@@ -2169,8 +2188,8 @@
                 r.addEventListener('pointercancel', end);
                 r.addEventListener('keydown', e => {
                     const step = e.shiftKey ? 0.1 : 0.02;
-                    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setLog(Math.log10(guessG) - step); }
-                    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setLog(Math.log10(guessG) + step); }
+                    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setLog(Math.log10(guessG) - step); settle(); }
+                    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setLog(Math.log10(guessG) + step); settle(); }
                     else if (e.key === 'Enter') { e.preventDefault(); submitGuess(); }
                 });
             })();
