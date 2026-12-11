@@ -1,6 +1,6 @@
 <?php
 // Generado a partir de ITEMS en index.html (mismo orden). Peso en gramos por índice.
-// No editar a mano: si cambias ITEMS en el juego, vuelve a generar este archivo.
+// No editar a mano: si cambias ITEMS en el juego, ejecuta `node tools/build.mjs`.
 return [
     0.003, // 0 Hormiga
     0.1, // 1 Abeja

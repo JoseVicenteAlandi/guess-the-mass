@@ -32,9 +32,22 @@ Dos cosas, una en cada plato de la balanza. Arrastra la balanza (o usa la barra,
 
 ## Ejecutarlo
 
-Es un único `index.html` sin dependencias: ábrelo en el navegador o publícalo con GitHub Pages. Publicado en https://guessthemass.com/.
+El juego es un único `index.html` sin dependencias: ábrelo en el navegador. Publicado en https://guessthemass.com/ (Cloudflare, configurado en `wrangler.jsonc`). La dirección antigua de GitHub Pages lleva a la nueva con el progreso de cada jugador.
 
-Los pesos son valores medios aproximados. Para añadir objetos, edítalos en la lista `ITEMS` del script (siempre al final, para no cambiar el orden) y vuelve a generar `server/gtm-api/items.php`.
+Los pesos son valores medios aproximados. Para añadir objetos, añádelos **al final** de la lista `ITEMS` (para no cambiar el orden que usa el ranking) y ejecuta:
+
+```bash
+node tools/build.mjs
+```
+
+Ese script genera, a partir de `index.html`, todo lo que es para buscadores y para el servidor:
+
+- `es/` y `en/`: el juego con su idioma fijo, título, descripción y texto propios.
+- `es/cuanto-pesa/…` y `en/how-much-does-it-weigh/…`: la tabla de pesos y una página por objeto.
+- `sitemap.xml`, `robots.txt`, `404.html`, `manifest.webmanifest`.
+- `server/gtm-api/items.php`: los pesos que usa la API para comprobar las puntuaciones (hay que volver a subirlo al servidor).
+
+Las imágenes para compartir y los iconos de `assets/` se generan con `node tools/make-images.cjs` (necesita Playwright).
 
 ## Idiomas
 

@@ -1,20 +1,38 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0E0B1F">
-    <title>Guess the Mass · ¿Cuánto pesa?</title>
-    <meta name="description" content="Juego: adivina el peso de animales, objetos y vehículos. 10 rondas, ¿cuánto te acercas?">
+    <!--head:start-->
+    <title>Guess the Weight Game: How Heavy Is It? · Guess the Mass</title>
+    <meta name="description" content="Free online game: guess how much 140 animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.">
     <link rel="canonical" href="https://guessthemass.com/">
+    <link rel="alternate" hreflang="es" href="https://guessthemass.com/es/">
+    <link rel="alternate" hreflang="en" href="https://guessthemass.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://guessthemass.com/">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Guess the Mass">
     <meta property="og:url" content="https://guessthemass.com/">
-    <meta property="og:title" content="Guess the Mass · ¿Cuánto pesa?">
-    <meta property="og:description" content="Guess how much things weigh — from an ant to a blue whale. / Adivina cuánto pesan las cosas: de una hormiga a una ballena azul.">
-    <meta name="twitter:card" content="summary">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%23C6FF3D%22/><path d=%22M50 18v64M28 82h44M18 34h64M28 34l-11 26a11 11 0 0 0 22 0zM72 34l-11 26a11 11 0 0 0 22 0z%22 fill=%22none%22 stroke=%22%230E0B1F%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+    <meta property="og:title" content="Guess the Weight Game: How Heavy Is It? · Guess the Mass">
+    <meta property="og:description" content="Free online game: guess how much 140 animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.">
+    <meta property="og:image" content="https://guessthemass.com/assets/og-en.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Guess the Weight Game: How Heavy Is It? · Guess the Mass">
+    <meta name="twitter:description" content="Free online game: guess how much 140 animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.">
+    <meta name="twitter:image" content="https://guessthemass.com/assets/og-en.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://guessthemass.com/#website","url":"https://guessthemass.com/","name":"Guess the Mass","inLanguage":["es","en"]},{"@type":["VideoGame","WebApplication"],"name":"Guess the Mass","url":"https://guessthemass.com/","description":"Free online game: guess how much 140 animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.","image":"https://guessthemass.com/assets/og-en.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","genre":["Trivia","Quiz","Puzzle"],"inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isPartOf":{"@id":"https://guessthemass.com/#website"}}]}</script>
+    <!--head:end-->
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -498,6 +516,18 @@
         .note.challenge { background: rgba(124, 198, 254, .12); border: 1px solid rgba(124, 198, 254, .45); color: #DCEFFF; }
         .note svg { flex-shrink: 0; }
         .end-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        /* ---------- Texto para buscadores (al final del inicio) ---------- */
+        .seo { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.6; }
+        .seo[hidden] { display: none; }
+        .seo h1 { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.25; color: var(--text); margin: 0 0 8px; letter-spacing: -0.02em; }
+        .seo h2 { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--text); margin: 20px 0 6px; }
+        .seo p { margin: 0 0 10px; }
+        .seo a { color: var(--sky); }
+        .seo details { border-bottom: 1px solid var(--line); padding: 8px 0; }
+        .seo summary { cursor: pointer; color: var(--text); font-weight: 600; }
+        .seo .links { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+        .seo .links a { display: inline-block; padding: 6px 10px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); text-decoration: none; color: var(--text); font-size: 13px; }
+
         /* ---------- Ranking ---------- */
         .live-today { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: #DCEFFF; margin-top: -4px; }
         .live-today.hidden { display: none; }
@@ -617,7 +647,7 @@
 
             <div class="hero">
                 <div class="eyebrow" id="hero-label"></div>
-                <h1 class="hero-score" id="hero-score"></h1>
+                <div class="hero-score" id="hero-score"></div>
                 <div class="hero-sub" id="hero-sub"></div>
                 <div class="level-row">
                     <span class="level-name" id="level-name"></span>
@@ -683,6 +713,37 @@
                     <span data-i18n="sound"></span>
                 </button>
             </div>
+
+            <!--seo:start-->
+            <section class="seo" data-seo="en" lang="en">
+                <h1>How heavy is it? The weight guessing game</h1>
+                <p>In Guess the Mass you guess how much animals, objects and vehicles weigh, from a mosquito to a blue whale. There are 10 rounds worth up to 1,000 points each: the closer you get to the real weight, the more points you score.</p>
+                <h2>How to play</h2>
+                <p>In <strong>How heavy?</strong> you drag the ruler, or type a number, to the weight you think is right. In <strong>Which is heavier?</strong> you tip a balance towards the heavier object and say how many times heavier it is. There is a <strong>daily challenge</strong> with the same items for everyone, and a leaderboard to compare your score.</p>
+                <h2>FAQ</h2>
+                <details><summary>Is it free?</summary><p>Yes. It is free, there is no sign-up, and it works on phones and computers.</p></details>
+                <details><summary>How are points calculated?</summary><p>What counts is how far off you are in proportion: being off by double counts the same for an ant as for an elephant. Get within 2% of the real weight and you score the full 1,000 points.</p></details>
+                <details><summary>Where do the weights come from?</summary><p>They are approximate averages. A particular animal or model may weigh a little more or a little less.</p></details>
+                <details><summary>Can I play in pounds or kilograms?</summary><p>Yes: switch between lb and kg on the home screen. You can also play in Spanish.</p></details>
+                <h2>How much does it weigh?</h2>
+                <p>Look up the weight of all 140 animals and objects in the game in the <a href="/en/how-much-does-it-weigh/">weight chart</a>. Some of the most searched:</p>
+                <ul class="links"><li><a href="/en/how-much-does-it-weigh/african-elephant/">🐘 African elephant</a></li><li><a href="/en/how-much-does-it-weigh/blue-whale/">🐋 Blue whale</a></li><li><a href="/en/how-much-does-it-weigh/human-brain/">🧠 Human brain</a></li><li><a href="/en/how-much-does-it-weigh/human-heart/">🫀 Human heart</a></li><li><a href="/en/how-much-does-it-weigh/car/">🚗 Car</a></li><li><a href="/en/how-much-does-it-weigh/polar-bear/">🐻‍❄️ Polar bear</a></li><li><a href="/en/how-much-does-it-weigh/giraffe/">🦒 Giraffe</a></li><li><a href="/en/how-much-does-it-weigh/tyrannosaurus-rex/">🦖 Tyrannosaurus rex</a></li><li><a href="/en/how-much-does-it-weigh/horse/">🐎 Horse</a></li><li><a href="/en/how-much-does-it-weigh/cow/">🐄 Cow</a></li><li><a href="/en/how-much-does-it-weigh/airbus-a320-plane/">✈️ Airbus A320 plane</a></li><li><a href="/en/how-much-does-it-weigh/statue-of-liberty/">🗽 Statue of Liberty</a></li></ul>
+            </section>
+            <section class="seo" data-seo="es" lang="es" hidden>
+                <h1>¿Cuánto pesa? El juego de adivinar el peso de las cosas</h1>
+                <p>En Guess the Mass tienes que adivinar cuánto pesan animales, objetos y vehículos: desde un mosquito hasta una ballena azul. Son 10 rondas y cada una da hasta 1.000 puntos: cuanto más te acerques al peso real, más puntos.</p>
+                <h2>Cómo se juega</h2>
+                <p>En el modo <strong>¿Cuánto pesa?</strong> arrastras la regla, o escribes el número, hasta el peso que creas. En <strong>¿Cuál pesa más?</strong> inclinas una balanza hacia el objeto más pesado y dices cuántas veces pesa más. Cada día hay un <strong>reto del día</strong> con los mismos objetos para todo el mundo, y un ranking para comparar tu puntuación.</p>
+                <h2>Preguntas frecuentes</h2>
+                <details><summary>¿Es gratis?</summary><p>Sí. Es gratis, no hace falta registrarse y funciona en el móvil y en el ordenador.</p></details>
+                <details><summary>¿Cómo se calculan los puntos?</summary><p>Se mide lo lejos que estás en proporción: fallar por el doble cuenta igual en una hormiga que en un elefante. Si te quedas a menos de un 2 % del peso real, te llevas los 1.000 puntos.</p></details>
+                <details><summary>¿De dónde salen los pesos?</summary><p>Son pesos medios aproximados. Un animal o un modelo concreto puede pesar algo más o algo menos.</p></details>
+                <details><summary>¿Puedo jugar en kilos o en libras?</summary><p>Sí: puedes cambiar entre kg y lb en el inicio, y también jugar en inglés.</p></details>
+                <h2>¿Cuánto pesa…?</h2>
+                <p>Consulta el peso de los 140 animales y objetos del juego en la <a href="/es/cuanto-pesa/">tabla de pesos</a>. Algunos de los más buscados:</p>
+                <ul class="links"><li><a href="/es/cuanto-pesa/elefante-africano/">🐘 Elefante africano</a></li><li><a href="/es/cuanto-pesa/ballena-azul/">🐋 Ballena azul</a></li><li><a href="/es/cuanto-pesa/cerebro-humano/">🧠 Cerebro humano</a></li><li><a href="/es/cuanto-pesa/corazon-humano/">🫀 Corazón humano</a></li><li><a href="/es/cuanto-pesa/coche/">🚗 Coche</a></li><li><a href="/es/cuanto-pesa/oso-polar/">🐻‍❄️ Oso polar</a></li><li><a href="/es/cuanto-pesa/jirafa/">🦒 Jirafa</a></li><li><a href="/es/cuanto-pesa/tiranosaurio-rex/">🦖 Tiranosaurio rex</a></li><li><a href="/es/cuanto-pesa/caballo/">🐎 Caballo</a></li><li><a href="/es/cuanto-pesa/vaca/">🐄 Vaca</a></li><li><a href="/es/cuanto-pesa/avion-airbus-a320/">✈️ Avión Airbus A320</a></li><li><a href="/es/cuanto-pesa/estatua-de-la-libertad/">🗽 Estatua de la Libertad</a></li></ul>
+            </section>
+            <!--seo:end-->
         </section>
 
         <!-- ================= Partida: ¿Cuánto pesa? ================= -->
@@ -985,7 +1046,8 @@
                         var k = localStorage.key(i);
                         if (k.indexOf(P) === 0) { data[k] = localStorage.getItem(k); n++; }
                     }
-                    var target = NEW + location.search + (n ? '#import=' + enc(JSON.stringify(data)) : '');
+                    var sub = location.pathname.replace(/^\/guess-the-mass\/?/, '').replace(/index\.html$/, '');
+                    var target = NEW + sub + location.search + (n ? '#import=' + enc(JSON.stringify(data)) : '');
                     // Solo se cambia de web si la nueva responde; si no, se sigue jugando aquí
                     var ctrl = window.AbortController ? new AbortController() : null;
                     if (ctrl) setTimeout(function () { ctrl.abort(); }, 4000);
@@ -1162,8 +1224,8 @@
             const T = {
                 es: {
                     locale: 'es-ES',
-                    docTitle: 'Guess the Mass · ¿Cuánto pesa?',
-                    docDesc: 'Juego: adivina el peso de animales, objetos y vehículos. 10 rondas, ¿cuánto te acercas?',
+                    docTitle: '¿Cuánto pesa? Juego de adivinar el peso · Guess the Mass',
+                    docDesc: 'Juego gratis online: adivina cuánto pesan 140 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.',
                     yourBest: 'Tu récord',
                     ofMax: n => `de ${n}`,
                     noBest: 'Aún sin récord. ¡Estrena uno!',
@@ -1296,8 +1358,8 @@
                 },
                 en: {
                     locale: 'en-US',
-                    docTitle: 'Guess the Mass · How heavy is it?',
-                    docDesc: 'Game: guess the weight of animals, objects and vehicles. 10 rounds — how close can you get?',
+                    docTitle: 'Guess the Weight Game: How Heavy Is It? · Guess the Mass',
+                    docDesc: 'Free online game: guess how much 140 animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.',
                     yourBest: 'Your best',
                     ofMax: n => `out of ${n}`,
                     noBest: 'No record yet. Set one!',
@@ -1641,6 +1703,7 @@
 
             // ---------- Idioma y unidades ----------
             function detectLang() {
+                if (T[window.GTM_LANG]) return window.GTM_LANG;  // /es/ y /en/ fijan el idioma
                 const q = params.get('lang');
                 if (q && T[q]) return q;
                 const saved = load(K.lang, null);
@@ -1653,6 +1716,7 @@
                 document.title = t.docTitle;
                 document.querySelector('meta[name=description]').content = t.docDesc;
                 $$('[data-i18n]').forEach(el => el.textContent = t[el.dataset.i18n]);
+                $$('[data-seo]').forEach(el => el.hidden = el.dataset.seo !== lang);
                 $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nAria]));
                 $$('[data-lang]').forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
                 $$('[data-units]').forEach(b => { const on = b.dataset.units === units; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
@@ -1682,7 +1746,19 @@
                 refreshAll();
             }
 
-            $$('[data-lang]').forEach(b => b.addEventListener('click', () => { sfx.tap(); setLang(b.dataset.lang, true); }));
+            $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
+                sfx.tap();
+                const l = b.dataset.lang;
+                // En /es/ y /en/ cambiar de idioma es cambiar de página: cada idioma tiene su dirección
+                if (window.GTM_LANG && l !== window.GTM_LANG && window.GTM_ALT && window.GTM_ALT[l]) {
+                    save(K.lang, l);
+                    const q = new URLSearchParams(location.search);
+                    q.delete('lang');
+                    location.href = window.GTM_ALT[l] + (q.toString() ? '?' + q : '');
+                    return;
+                }
+                setLang(l, true);
+            }));
             $$('[data-units]').forEach(b => b.addEventListener('click', () => {
                 sfx.tap();
                 units = b.dataset.units; unitsSaved = true;

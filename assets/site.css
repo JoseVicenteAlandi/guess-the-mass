@@ -1,0 +1,73 @@
+/* Páginas de contenido (tabla de pesos y una página por objeto). Mismo estilo que el juego. */
+:root {
+    --bg: #0E0B1F;
+    --ink: #16112E;
+    --text: #F5F3FF;
+    --muted: #B9B2D9;
+    --line: rgba(255, 255, 255, .12);
+    --lime: #C6FF3D;
+    --pink: #FF4FA3;
+    --sky: #7CC6FE;
+    --display: 'Unbounded', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+
+body {
+    margin: 0;
+    font: 16px/1.6 'Inter', system-ui, sans-serif;
+    color: var(--text);
+    background: radial-gradient(120% 60% at 50% -10%, #3A1F8F 0%, #150F33 45%, var(--bg) 100%) fixed;
+}
+
+a { color: var(--sky); }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+.top, main, footer { width: min(720px, 100% - 32px); margin: 0 auto; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+.mark { width: 34px; height: 34px; border-radius: 10px; background: var(--lime) url('/assets/favicon.svg') center / cover; }
+.lang { color: var(--muted); font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.lang:hover { color: var(--text); }
+
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 18px; padding: 0; font-size: 13px; color: var(--muted); }
+.crumbs li + li::before { content: '›'; margin-right: 6px; }
+.crumbs a { color: var(--muted); }
+
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 6vw, 38px); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 12px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.3; margin: 32px 0 10px; }
+
+.hero-emoji { font-size: 72px; line-height: 1; margin: 8px 0 12px; }
+
+.answer { font-size: 18px; margin: 0 0 14px; color: var(--muted); }
+.answer strong { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(36px, 10vw, 52px); line-height: 1.05; color: var(--lime); letter-spacing: -0.03em; }
+.answer span { font-weight: 600; color: var(--text); }
+
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 18px 0; padding: 16px; border-radius: 18px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); }
+.facts dt { font-weight: 700; color: var(--muted); font-size: 14px; }
+.facts dd { margin: 0; }
+
+.cta { margin: 26px 0; padding: 20px; border-radius: 22px; background: linear-gradient(135deg, rgba(255, 79, 163, .22), rgba(124, 198, 254, .18)); border: 1px solid rgba(255, 79, 163, .45); }
+.cta h2 { margin: 0 0 6px; }
+.cta p { margin: 0 0 14px; color: #DCD6F5; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 16px; background: var(--lime); color: var(--bg); font-family: var(--display); font-weight: 800; font-size: 17px; text-decoration: none; box-shadow: 0 8px 24px rgba(198, 255, 61, .3); }
+.btn:hover { filter: brightness(1.05); }
+
+.cmp { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.cmp li { padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); }
+
+.scale { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.scale li > a, .scale li.me { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, .05); color: var(--text); text-decoration: none; }
+.scale li > a:hover { background: rgba(255, 255, 255, .1); }
+.scale li.me { background: rgba(198, 255, 61, .14); outline: 1px solid rgba(198, 255, 61, .5); }
+.scale b { font-family: var(--display); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.more { margin: 18px 0 0; font-weight: 600; }
+
+footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer a { color: var(--muted); }
+footer p { margin: 8px 0 0; }
+
+.nf { text-align: center; padding: 15vh 0; }
