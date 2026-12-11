@@ -7,9 +7,9 @@
     <meta name="theme-color" content="#0E0B1F">
     <title>Guess the Mass · ¿Cuánto pesa?</title>
     <meta name="description" content="Juego: adivina el peso de animales, objetos y vehículos. 10 rondas, ¿cuánto te acercas?">
-    <link rel="canonical" href="https://josevicentealandi.github.io/guess-the-mass/">
+    <link rel="canonical" href="https://guessthemass.com/">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://josevicentealandi.github.io/guess-the-mass/">
+    <meta property="og:url" content="https://guessthemass.com/">
     <meta property="og:title" content="Guess the Mass · ¿Cuánto pesa?">
     <meta property="og:description" content="Guess how much things weigh — from an ant to a blue whale. / Adivina cuánto pesan las cosas: de una hormiga a una ballena azul.">
     <meta name="twitter:card" content="summary">
@@ -969,6 +969,49 @@
 
     <div class="confetti" id="confetti" aria-hidden="true"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        // Mudanza a guessthemass.com: quien entra por la dirección antigua (github.io) pasa a la nueva
+        // con su progreso (récords, nivel, racha…), que viaja en el enlace porque cada web guarda lo suyo.
+        (function () {
+            var NEW = 'https://guessthemass.com/', P = 'cuantoPesa.';
+            var CURVE = { best: 'curve.classic', bestDuel: 'curve.duel' };
+            function enc(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+            function dec(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+            try {
+                if (/\.github\.io$/.test(location.hostname)) {
+                    var data = {}, n = 0;
+                    for (var i = 0; i < localStorage.length; i++) {
+                        var k = localStorage.key(i);
+                        if (k.indexOf(P) === 0) { data[k] = localStorage.getItem(k); n++; }
+                    }
+                    var target = NEW + location.search + (n ? '#import=' + enc(JSON.stringify(data)) : '');
+                    // Solo se cambia de web si la nueva responde; si no, se sigue jugando aquí
+                    var ctrl = window.AbortController ? new AbortController() : null;
+                    if (ctrl) setTimeout(function () { ctrl.abort(); }, 4000);
+                    fetch(NEW, { mode: 'no-cors', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+                        .then(function () { location.replace(target); }, function () { });
+                    return;
+                }
+                var m = location.hash.match(/^#import=([\w-]+)$/);
+                if (!m) return;
+                history.replaceState(null, '', location.pathname + location.search);
+                var inc = JSON.parse(dec(m[1]));
+                Object.keys(inc).forEach(function (k) {
+                    var v = inc[k];
+                    if (k.indexOf(P) !== 0 || typeof v !== 'string' || v.length > 2000) return;
+                    var cur = localStorage.getItem(k), short = k.slice(P.length);
+                    if (cur === null) localStorage.setItem(k, v);
+                    else if (short === 'best' || short === 'bestDuel' || short === 'xp') {
+                        if (Number(v) > Number(cur)) {
+                            localStorage.setItem(k, v);
+                            if (CURVE[short] && typeof inc[P + CURVE[short]] === 'string') localStorage.setItem(P + CURVE[short], inc[P + CURVE[short]]);
+                        }
+                    }
+                });
+            } catch (e) { }
+        })();
+    </script>
 
     <script>
         (function () {

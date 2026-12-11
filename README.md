@@ -32,7 +32,7 @@ Dos cosas, una en cada plato de la balanza. Arrastra la balanza (o usa la barra,
 
 ## Ejecutarlo
 
-Es un único `index.html` sin dependencias: ábrelo en el navegador o publícalo con GitHub Pages. Publicado en https://josevicentealandi.github.io/guess-the-mass/.
+Es un único `index.html` sin dependencias: ábrelo en el navegador o publícalo con GitHub Pages. Publicado en https://guessthemass.com/.
 
 Los pesos son valores medios aproximados. Para añadir objetos, edítalos en la lista `ITEMS` del script (siempre al final, para no cambiar el orden) y vuelve a generar `server/gtm-api/items.php`.
 
@@ -55,6 +55,6 @@ A little game about guessing how much things weigh — animals, food, objects an
 
 **"Which is heavier?" mode:** two things, one on each pan. Drag the scale (or use the slider, or type which one and how many times heavier) toward the side you think is heavier — the more you tip it, the bigger the difference you're claiming (up to ×1000). Hit "Weigh it!" and the scale swings to its real position, with your guess left as a dashed line. Wrong side = 0 points; right side = 500 to 1,000 depending on how close you got to the real difference. Each mode keeps its own best score.
 
-It's a single `index.html` with no dependencies. Open it in a browser or publish it with GitHub Pages. Live at https://josevicentealandi.github.io/guess-the-mass/. Add `?lang=en` to the URL to force English.
+It's a single `index.html` with no dependencies. Open it in a browser or publish it with GitHub Pages. Live at https://guessthemass.com/. Add `?lang=en` to the URL to force English.
 
 Weights can be shown in imperial (oz, lb, US short tons) or metric (mg, g, kg, t) with the kg/lb toggle. English defaults to imperial.
