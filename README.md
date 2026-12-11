@@ -11,7 +11,7 @@ Minijuego para adivinar el peso de las cosas: animales, comida, objetos y vehíc
 
 ## Ejecutarlo
 
-Es un único `index.html` sin dependencias: ábrelo en el navegador o publícalo con GitHub Pages. Publicado en https://guessthemass.com.
+Es un único `index.html` sin dependencias: ábrelo en el navegador o publícalo con GitHub Pages. Publicado en https://josevicentealandi.github.io/guess-the-mass/.
 
 Los pesos son valores medios aproximados. Para añadir o cambiar objetos, edita la lista `ITEMS` del script.
 
@@ -32,6 +32,6 @@ A little game about guessing how much things weigh — animals, food, objects an
 - Up to **1,000 points per round**. Error is measured on a log scale: guessing double counts the same as guessing half. Within 5% of the real weight you get all 1,000.
 - At the end you get a round-by-round summary and a rank; your best score is saved in the browser and you can copy your result to share it.
 
-It's a single `index.html` with no dependencies. Open it in a browser or publish it with GitHub Pages. Live at https://guessthemass.com. Add `?lang=en` to the URL to force English.
+It's a single `index.html` with no dependencies. Open it in a browser or publish it with GitHub Pages. Live at https://josevicentealandi.github.io/guess-the-mass/. Add `?lang=en` to the URL to force English.
 
 Weights can be shown in imperial (oz, lb, US short tons) or metric (mg, g, kg, t) with the kg/lb toggle. English defaults to imperial.
