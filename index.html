@@ -205,12 +205,16 @@
         input[type=range]:focus-visible { outline: 3px dashed var(--tomato); outline-offset: 4px; }
 
         .scale-labels {
-            display: flex;
-            justify-content: space-between;
+            position: relative;
+            height: 1.1rem;
             font-family: 'Space Mono', monospace;
             font-size: .72rem;
             color: var(--muted);
         }
+
+        .scale-labels span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+        .scale-labels span.first { transform: none; }
+        .scale-labels span.last { transform: translateX(-100%); }
 
         .steps { display: flex; gap: .5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
 
@@ -357,6 +361,10 @@
         footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.25rem 0; font-family: 'Space Mono', monospace; }
 
         @media (max-width: 480px) {
+            .brand { font-size: 1.02rem; padding: .25rem .7rem .3rem; }
+            .lang-switch button { padding: .28rem .5rem; font-size: .78rem; }
+            .header-row { gap: .5rem; flex-wrap: wrap; }
+            .manual input { width: 6.5rem; }
             .card { padding: 1.2rem; box-shadow: 4px 4px 0 var(--ink); }
         }
 
@@ -385,6 +393,9 @@
             cursor: pointer;
         }
 
+        .switches { display: flex; gap: .4rem; flex-shrink: 0; }
+        .brand { white-space: nowrap; }
+
         .lang-switch button + button { border-left: 2px solid var(--ink); }
         .lang-switch button:hover { background: var(--paper-2); }
         .lang-switch button.active { background: var(--ink); color: var(--paper); }
@@ -395,9 +406,15 @@
     <header>
         <div class="wrap header-row">
             <div class="brand">⚖️ <span data-i18n="brand">¿Cuánto pesa?</span></div>
-            <div class="lang-switch" role="group" aria-label="Idioma / Language">
-                <button type="button" data-lang="es" lang="es">ES</button>
-                <button type="button" data-lang="en" lang="en">EN</button>
+            <div class="switches">
+                <div class="lang-switch units-switch" role="group" data-i18n-aria="unitsLabel">
+                    <button type="button" data-units="metric">kg</button>
+                    <button type="button" data-units="imperial">lb</button>
+                </div>
+                <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-lang="es" lang="es">ES</button>
+                    <button type="button" data-lang="en" lang="en">EN</button>
+                </div>
             </div>
         </div>
     </header>
@@ -433,7 +450,7 @@
                 <div id="guess-area">
                     <div class="guess-display" id="guess-display" data-label="PESO">1 kg</div>
                     <input type="range" id="slider" min="0" max="1000" step="1" data-i18n-aria="sliderLabel">
-                    <div class="scale-labels"><span>1 mg</span><span>1 g</span><span>1 kg</span><span>1 t</span><span>500 t</span></div>
+                    <div class="scale-labels" id="scale-labels"></div>
 
                     <div class="steps">
                         <button type="button" data-mult="0.5">÷2</button>
@@ -445,12 +462,7 @@
                     <div class="manual">
                         <label for="manual-num" data-i18n="typeIt"></label>
                         <input type="number" id="manual-num" min="0" step="any" inputmode="decimal">
-                        <select id="manual-unit" data-i18n-aria="unit">
-                            <option value="0.001">mg</option>
-                            <option value="1">g</option>
-                            <option value="1000">kg</option>
-                            <option value="1000000">t</option>
-                        </select>
+                        <select id="manual-unit" data-i18n-aria="unit"></select>
                     </div>
 
                     <button class="btn" id="btn-guess" data-i18n="weigh"></button>
@@ -514,41 +526,41 @@
             // Pesos en gramos (valores medios aproximados). [nombre, descripción, dato curioso]
             const ITEMS = [
                 { e: '🐜', g: 0.003, es: ['Hormiga', 'Una hormiga obrera común', 'Puede cargar entre 10 y 50 veces su propio peso.'], en: ['Ant', 'A common worker ant', 'It can carry 10 to 50 times its own weight.'] },
-                { e: '🐝', g: 0.1, es: ['Abeja', 'Una abeja obrera', 'Necesitarías unas 10.000 abejas para llegar a 1 kg.'], en: ['Bee', 'A worker honeybee', 'You would need about 10,000 bees to reach 1 kg.'] },
+                { e: '🐝', g: 0.1, es: ['Abeja', 'Una abeja obrera', 'Necesitarías unas 10.000 abejas para llegar a {w:1000}.'], en: ['Bee', 'A worker honeybee', 'You would need about 10,000 bees to reach {w:1000}.'] },
                 { e: '📎', g: 1, es: ['Clip', 'Un clip metálico normal', 'Un clip pesa más o menos lo mismo que un billete.'], en: ['Paper clip', 'A regular metal paper clip', 'A paper clip weighs about the same as a banknote.'] },
                 { e: '✏️', g: 6, es: ['Lápiz', 'Un lápiz de madera nuevo', 'Con un solo lápiz se puede trazar una línea de unos 50 km.'], en: ['Pencil', 'A new wooden pencil', 'A single pencil can draw a line about 50 km long.'] },
                 { e: '🪙', g: 7.5, es: ['Moneda de 1 €', 'Una moneda de euro', 'Mide 23,25 mm de diámetro y es bimetálica.'], en: ['1 € coin', 'A one-euro coin', 'It is 23.25 mm across and made of two metals.'] },
                 { e: '🍓', g: 12, es: ['Fresa', 'Una fresa mediana', 'Es la única fruta con las semillas por fuera (unas 200).'], en: ['Strawberry', 'A medium strawberry', 'It wears its seeds on the outside — about 200 of them.'] },
                 { e: '🐁', g: 20, es: ['Ratón', 'Un ratón doméstico adulto', 'Su corazón late unas 600 veces por minuto.'], en: ['Mouse', 'An adult house mouse', 'Its heart beats about 600 times a minute.'] },
-                { e: '🎾', g: 58, es: ['Pelota de tenis', 'Reglamentaria', 'El reglamento exige entre 56 y 59,4 g.'], en: ['Tennis ball', 'Official size', 'The rules require between 56 and 59.4 g.'] },
+                { e: '🎾', g: 58, es: ['Pelota de tenis', 'Reglamentaria', 'El reglamento exige entre {w:56} y {w:59.4}.'], en: ['Tennis ball', 'Official size', 'The rules require between {w:56} and {w:59.4}.'] },
                 { e: '🥚', g: 60, es: ['Huevo', 'Un huevo de gallina talla M', 'La cáscara supone alrededor del 10 % de su peso.'], en: ['Egg', 'A medium hen’s egg', 'The shell is about 10% of its weight.'] },
                 { e: '🍩', g: 60, es: ['Dónut', 'Un dónut glaseado', 'Más o menos lo mismo que un huevo.'], en: ['Doughnut', 'A glazed doughnut', 'About the same as an egg.'] },
                 { e: '🍌', g: 120, es: ['Plátano', 'Un plátano mediano, con piel', 'La piel es alrededor de un tercio del peso.'], en: ['Banana', 'A medium banana, with peel', 'The peel is about a third of the weight.'] },
                 { e: '🍎', g: 180, es: ['Manzana', 'Una manzana mediana', 'Un 25 % de su volumen es aire: por eso flota.'], en: ['Apple', 'A medium apple', 'About 25% of its volume is air — that’s why it floats.'] },
-                { e: '📱', g: 190, es: ['Smartphone', 'Un móvil actual de gama media', 'Los primeros móviles de los 80 pesaban casi 1 kg.'], en: ['Smartphone', 'A current mid-range phone', 'The first mobile phones in the 80s weighed almost 1 kg.'] },
-                { e: '🥖', g: 250, es: ['Barra de pan', 'Una barra de pan normal', 'La barra estándar en España ronda los 250 g.'], en: ['Baguette', 'A regular baguette', 'A standard French baguette weighs about 250 g.'] },
-                { e: '🍔', g: 250, es: ['Hamburguesa', 'Una hamburguesa completa de restaurante', 'La carne sola suele pesar entre 120 y 180 g.'], en: ['Burger', 'A full restaurant burger', 'The patty alone is usually 120 to 180 g.'] },
+                { e: '📱', g: 190, es: ['Smartphone', 'Un móvil actual de gama media', 'Los primeros móviles de los 80 pesaban casi {w:1000}.'], en: ['Smartphone', 'A current mid-range phone', 'The first mobile phones in the 80s weighed almost {w:1000}.'] },
+                { e: '🥖', g: 250, es: ['Barra de pan', 'Una barra de pan normal', 'La barra estándar en España ronda los {w:250}.'], en: ['Baguette', 'A regular baguette', 'A standard French baguette weighs about {w:250}.'] },
+                { e: '🍔', g: 250, es: ['Hamburguesa', 'Una hamburguesa completa de restaurante', 'La carne sola suele pesar entre {w:120} y {w:180}.'], en: ['Burger', 'A full restaurant burger', 'The patty alone is usually {w:120} to {w:180}.'] },
                 { e: '🫀', g: 300, es: ['Corazón humano', 'De un adulto', 'Bombea unos 7.000 litros de sangre al día.'], en: ['Human heart', 'An adult’s', 'It pumps about 7,000 litres of blood a day.'] },
-                { e: '👟', g: 300, es: ['Zapatilla deportiva', 'Una sola zapatilla de running', 'Las de competición pueden bajar de 200 g.'], en: ['Sneaker', 'A single running shoe', 'Racing shoes can weigh under 200 g.'] },
-                { e: '⚽', g: 430, es: ['Balón de fútbol', 'Reglamentario, talla 5', 'La FIFA exige entre 410 y 450 g.'], en: ['Soccer ball', 'Official size 5', 'FIFA requires between 410 and 450 g.'] },
-                { e: '🍕', g: 550, es: ['Pizza', 'Una pizza mediana entera', 'Una porción de 8 ronda los 70 g.'], en: ['Pizza', 'A whole medium pizza', 'One of 8 slices is about 70 g.'] },
+                { e: '👟', g: 300, es: ['Zapatilla deportiva', 'Una sola zapatilla de running', 'Las de competición pueden bajar de {w:200}.'], en: ['Sneaker', 'A single running shoe', 'Racing shoes can weigh under {w:200}.'] },
+                { e: '⚽', g: 430, es: ['Balón de fútbol', 'Reglamentario, talla 5', 'La FIFA exige entre {w:410} y {w:450}.'], en: ['Soccer ball', 'Official size 5', 'FIFA requires between {w:410} and {w:450}.'] },
+                { e: '🍕', g: 550, es: ['Pizza', 'Una pizza mediana entera', 'Una porción de 8 ronda los {w:70}.'], en: ['Pizza', 'A whole medium pizza', 'One of 8 slices is about {w:70}.'] },
                 { e: '🔨', g: 600, es: ['Martillo', 'Un martillo de carpintero', 'La cabeza concentra casi todo el peso.'], en: ['Hammer', 'A claw hammer', 'Almost all the weight is in the head.'] },
                 { e: '🏀', g: 620, es: ['Balón de baloncesto', 'Reglamentario, talla 7', 'Pesa un 45 % más que uno de fútbol.'], en: ['Basketball', 'Official size 7', 'It weighs 45% more than a soccer ball.'] },
                 { e: '🦆', g: 1200, es: ['Pato', 'Un ánade real adulto', 'Pesa más o menos lo mismo que un cerebro humano.'], en: ['Duck', 'An adult mallard', 'It weighs about the same as a human brain.'] },
                 { e: '🧠', g: 1400, es: ['Cerebro humano', 'De un adulto', 'Solo es el 2 % del peso corporal, pero gasta el 20 % de la energía.'], en: ['Human brain', 'An adult’s', 'Just 2% of body weight, but it burns 20% of the energy.'] },
                 { e: '🍍', g: 1500, es: ['Piña', 'Una piña mediana', 'Una planta tarda unos 2 años en dar una sola piña.'], en: ['Pineapple', 'A medium pineapple', 'A plant takes about 2 years to grow a single pineapple.'] },
-                { e: '💻', g: 1800, es: ['Portátil', 'Un portátil de 15 pulgadas', 'Los ultraligeros bajan de 1 kg.'], en: ['Laptop', 'A 15-inch laptop', 'Ultralight models weigh under 1 kg.'] },
+                { e: '💻', g: 1800, es: ['Portátil', 'Un portátil de 15 pulgadas', 'Los ultraligeros bajan de {w:1000}.'], en: ['Laptop', 'A 15-inch laptop', 'Ultralight models weigh under {w:1000}.'] },
                 { e: '🎸', g: 1600, es: ['Guitarra acústica', 'Una guitarra española', 'Casi todo es madera hueca: por eso pesa tan poco.'], en: ['Acoustic guitar', 'A classical guitar', 'It’s mostly hollow wood, which is why it’s so light.'] },
                 { e: '🐔', g: 2200, es: ['Gallina', 'Una gallina ponedora adulta', 'Pone unos 300 huevos al año.'], en: ['Hen', 'An adult laying hen', 'She lays about 300 eggs a year.'] },
                 { e: '🧱', g: 3000, es: ['Ladrillo', 'Un ladrillo macizo', 'Los ladrillos huecos pesan menos de la mitad.'], en: ['Brick', 'A solid brick', 'Hollow bricks weigh less than half as much.'] },
                 { e: '🐈', g: 4500, es: ['Gato', 'Un gato doméstico adulto', 'Duerme entre 12 y 16 horas al día.'], en: ['Cat', 'An adult house cat', 'It sleeps 12 to 16 hours a day.'] },
                 { e: '🍉', g: 6000, es: ['Sandía', 'Una sandía mediana', 'Más del 90 % de su peso es agua.'], en: ['Watermelon', 'A medium watermelon', 'Over 90% of its weight is water.'] },
-                { e: '🚲', g: 14000, es: ['Bicicleta', 'Una bici de paseo', 'Una bici de carretera profesional pesa unos 7 kg.'], en: ['Bicycle', 'A city bike', 'A pro road bike weighs about 7 kg.'] },
+                { e: '🚲', g: 14000, es: ['Bicicleta', 'Una bici de paseo', 'Una bici de carretera profesional pesa unos {w:7000}.'], en: ['Bicycle', 'A city bike', 'A pro road bike weighs about {w:7000}.'] },
                 { e: '🐧', g: 30000, es: ['Pingüino emperador', 'Un adulto', 'Es el pingüino más grande: mide más de 1 m.'], en: ['Emperor penguin', 'An adult', 'The largest penguin: over 1 m tall.'] },
                 { e: '🐕', g: 30000, es: ['Labrador', 'Un labrador retriever adulto', 'Es una de las razas más populares del mundo.'], en: ['Labrador', 'An adult Labrador retriever', 'One of the most popular breeds in the world.'] },
                 { e: '🧍', g: 70000, es: ['Persona adulta', 'Peso medio de un adulto', 'Alrededor del 60 % es agua.'], en: ['Adult human', 'Average adult weight', 'About 60% of it is water.'] },
                 { e: '🦍', g: 160000, es: ['Gorila', 'Un gorila macho adulto', 'Es unas 10 veces más fuerte que una persona.'], en: ['Gorilla', 'An adult male gorilla', 'About 10 times stronger than a person.'] },
-                { e: '🏍️', g: 190000, es: ['Moto', 'Una moto de calle de media cilindrada', 'Las grandes turísticas superan los 400 kg.'], en: ['Motorcycle', 'A mid-size street bike', 'Big touring bikes go over 400 kg.'] },
+                { e: '🏍️', g: 190000, es: ['Moto', 'Una moto de calle de media cilindrada', 'Las grandes turísticas superan los {w:400000}.'], en: ['Motorcycle', 'A mid-size street bike', 'Big touring bikes go over {w:400000}.'] },
                 { e: '🐢', g: 250000, es: ['Tortuga gigante', 'De las Galápagos, adulta', 'Pueden vivir más de 150 años.'], en: ['Giant tortoise', 'An adult Galápagos tortoise', 'They can live more than 150 years.'] },
                 { e: '🎹', g: 450000, es: ['Piano de cola', 'Un piano de cola de concierto', 'Tiene más de 200 cuerdas tensadas.'], en: ['Grand piano', 'A concert grand piano', 'It has more than 200 tensioned strings.'] },
                 { e: '🐻‍❄️', g: 450000, es: ['Oso polar', 'Un macho adulto', 'Bajo su pelo blanco, la piel es negra.'], en: ['Polar bear', 'An adult male', 'Under its white fur, its skin is black.'] },
@@ -557,13 +569,13 @@
                 { e: '🏎️', g: 798000, es: ['Coche de Fórmula 1', 'Con el piloto dentro', 'Es el peso mínimo que fija el reglamento.'], en: ['Formula 1 car', 'With the driver inside', 'That’s the minimum weight set by the rules.'] },
                 { e: '🦈', g: 1100000, es: ['Tiburón blanco', 'Un adulto', 'Puede oler una gota de sangre a 500 m.'], en: ['Great white shark', 'An adult', 'It can smell a drop of blood 500 m away.'] },
                 { e: '🦒', g: 1200000, es: ['Jirafa', 'Un macho adulto', 'Su cuello tiene solo 7 vértebras, como el tuyo.'], en: ['Giraffe', 'An adult male', 'Its neck has just 7 vertebrae — same as yours.'] },
-                { e: '🚗', g: 1300000, es: ['Coche', 'Un utilitario compacto', 'Un coche eléctrico similar pesa unos 300 kg más.'], en: ['Car', 'A compact hatchback', 'A similar electric car weighs about 300 kg more.'] },
+                { e: '🚗', g: 1300000, es: ['Coche', 'Un utilitario compacto', 'Un coche eléctrico similar pesa unos {w:300000} más.'], en: ['Car', 'A compact hatchback', 'A similar electric car weighs about {w:300000} more.'] },
                 { e: '🦛', g: 1500000, es: ['Hipopótamo', 'Un adulto', 'A pesar de su peso, corre a 30 km/h.'], en: ['Hippo', 'An adult', 'Despite its weight, it runs at 30 km/h.'] },
                 { e: '🦏', g: 2300000, es: ['Rinoceronte', 'Un rinoceronte blanco adulto', 'Su cuerno está hecho de queratina, como tus uñas.'], en: ['Rhino', 'An adult white rhino', 'Its horn is made of keratin, like your nails.'] },
-                { e: '🚜', g: 5000000, es: ['Tractor', 'Un tractor agrícola mediano', 'Las ruedas traseras pueden pesar 300 kg cada una.'], en: ['Tractor', 'A mid-size farm tractor', 'Each rear wheel can weigh 300 kg.'] },
+                { e: '🚜', g: 5000000, es: ['Tractor', 'Un tractor agrícola mediano', 'Las ruedas traseras pueden pesar {w:300000} cada una.'], en: ['Tractor', 'A mid-size farm tractor', 'Each rear wheel can weigh {w:300000}.'] },
                 { e: '🐘', g: 6000000, es: ['Elefante africano', 'Un macho adulto', 'Es el animal terrestre más pesado.'], en: ['African elephant', 'An adult male', 'The heaviest land animal.'] },
-                { e: '🚌', g: 12000000, es: ['Autobús', 'Un autobús urbano vacío', 'Lleno de gente puede superar las 18 t.'], en: ['Bus', 'An empty city bus', 'Packed with people it can top 18 t.'] },
-                { e: '✈️', g: 42000000, es: ['Avión Airbus A320', 'Vacío, sin pasajeros ni combustible', 'Al despegar puede llegar a 78 t.'], en: ['Airbus A320 plane', 'Empty, no passengers or fuel', 'At take-off it can reach 78 t.'] },
+                { e: '🚌', g: 12000000, es: ['Autobús', 'Un autobús urbano vacío', 'Lleno de gente puede superar las {w:18000000}.'], en: ['Bus', 'An empty city bus', 'Packed with people it can top {w:18000000}.'] },
+                { e: '✈️', g: 42000000, es: ['Avión Airbus A320', 'Vacío, sin pasajeros ni combustible', 'Al despegar puede llegar a {w:78000000}.'], en: ['Airbus A320 plane', 'Empty, no passengers or fuel', 'At take-off it can reach {w:78000000}.'] },
                 { e: '🐋', g: 150000000, es: ['Ballena azul', 'Una adulta', 'Es el animal más pesado que ha existido nunca.'], en: ['Blue whale', 'An adult', 'The heaviest animal that has ever lived.'] }
             ];
 
@@ -583,6 +595,7 @@
                     sliderLabel: 'Peso estimado',
                     typeIt: 'o escríbelo:',
                     unit: 'Unidad',
+                    unitsLabel: 'Unidades',
                     weigh: '¡Pesar! ⚖️',
                     you: 'Tú',
                     real: 'Real',
@@ -627,6 +640,7 @@
                     sliderLabel: 'Estimated weight',
                     typeIt: 'or type it:',
                     unit: 'Unit',
+                    unitsLabel: 'Units',
                     weigh: 'Weigh it! ⚖️',
                     you: 'You',
                     real: 'Real',
@@ -663,6 +677,21 @@
             const MAX_LOG = Math.log10(5e8);  // 500 t
             const BEST_KEY = 'cuantoPesa.best';
             const LANG_KEY = 'cuantoPesa.lang';
+            const UNITS_KEY = 'cuantoPesa.units';
+
+            // Unidades: factor en gramos. 'ton' = tonelada corta de EE. UU. (2.000 lb)
+            const OZ = 28.349523125, LB = 453.59237, TON = 2000 * LB;
+            const SYSTEMS = {
+                metric: {
+                    units: [{ f: 0.001, s: 'mg' }, { f: 1, s: 'g' }, { f: 1000, s: 'kg' }, { f: 1e6, s: 't' }],
+                    labels: [[0.001, '1 mg'], [1, '1 g'], [1000, '1 kg'], [1e6, '1 t'], [5e8, '500 t']]
+                },
+                imperial: {
+                    units: [{ f: OZ, s: 'oz' }, { f: LB, s: 'lb' }, { f: TON, s: 'ton', pl: 'tons' }],
+                    labels: [[0.001, ''], [OZ, '1 oz'], [100 * LB, '100 lb'], [5e8, '550 tons']]
+                }
+            };
+            let units = 'metric', unitsSaved = false;
 
             const $ = id => document.getElementById(id);
             const screens = { intro: $('screen-intro'), game: $('screen-game'), end: $('screen-end') };
@@ -683,19 +712,22 @@
             function setLang(l, save) {
                 lang = l; t = T[l];
                 if (save) localStorage.setItem(LANG_KEY, l);
+                // Si no se han elegido unidades a mano: libras en inglés, kilos en español
+                if (!unitsSaved) units = l === 'en' ? 'imperial' : 'metric';
                 document.documentElement.lang = l;
                 document.title = t.docTitle;
                 document.querySelector('meta[name=description]').content = t.docDesc;
                 document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t[el.dataset.i18n]);
                 document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = t[el.dataset.i18nHtml]);
                 document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nAria]));
-                document.querySelectorAll('.lang-switch button').forEach(b => {
+                document.querySelectorAll('[data-lang]').forEach(b => {
                     const on = b.dataset.lang === l;
                     b.classList.toggle('active', on);
                     b.setAttribute('aria-pressed', on);
                 });
                 $('guess-display').dataset.label = t.display;
                 $('max-score').textContent = ' / ' + fmtNum(ROUNDS * 1000);
+                renderUnits();
                 // Volver a pintar lo que esté en pantalla
                 showBest();
                 if (!screens.game.classList.contains('hidden') && deck[round]) {
@@ -706,12 +738,41 @@
                 if (!screens.end.classList.contains('hidden')) renderEnd();
             }
 
-            document.querySelectorAll('.lang-switch button').forEach(b =>
+            document.querySelectorAll('[data-lang]').forEach(b =>
                 b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+
+            document.querySelectorAll('[data-units]').forEach(b =>
+                b.addEventListener('click', () => {
+                    units = b.dataset.units; unitsSaved = true;
+                    localStorage.setItem(UNITS_KEY, units);
+                    setLang(lang, false);
+                }));
+
+            function renderUnits() {
+                document.querySelectorAll('[data-units]').forEach(b => {
+                    const on = b.dataset.units === units;
+                    b.classList.toggle('active', on);
+                    b.setAttribute('aria-pressed', on);
+                });
+                const sys = SYSTEMS[units];
+                const sel = $('manual-unit');
+                sel.innerHTML = '';
+                sys.units.forEach(u => sel.add(new Option(u.pl || u.s, String(u.f))));
+                const box = $('scale-labels');
+                box.innerHTML = '';
+                sys.labels.forEach(([g, txt], i) => {
+                    const sp = document.createElement('span');
+                    sp.textContent = txt;
+                    sp.style.left = (gramsToSlider(g) / 10) + '%';
+                    if (i === 0) sp.className = 'first';
+                    if (i === sys.labels.length - 1) sp.className = 'last';
+                    box.appendChild(sp);
+                });
+            }
 
             const name = it => it[lang][0];
             const desc = it => it[lang][1];
-            const fact = it => it[lang][2];
+            const fact = it => it[lang][2].replace(/\{w:([\d.]+)\}/g, (_, g) => fmtWeight(Number(g)));
 
             // ---------- Utilidades ----------
             const fmtNum = (n, max = 2) => n.toLocaleString(t.locale, { maximumFractionDigits: max, useGrouping: 'always' });
@@ -723,18 +784,17 @@
                 return Math.round(n * p) / p;
             }
 
-            function fmtWeight(g) {
-                if (g < 1) return fmtNum(sig(g * 1000)) + ' mg';
-                if (g < 1000) return fmtNum(sig(g)) + ' g';
-                if (g < 1e6) return fmtNum(sig(g / 1000)) + ' kg';
-                return fmtNum(sig(g / 1e6)) + ' t';
+            function bestUnit(g) {
+                const us = SYSTEMS[units].units;
+                let u = us[0];
+                us.forEach(x => { if (g >= x.f) u = x; });
+                return u;
             }
 
-            function bestUnit(g) {
-                if (g < 1) return 0.001;
-                if (g < 1000) return 1;
-                if (g < 1e6) return 1000;
-                return 1e6;
+            function fmtWeight(g) {
+                const u = bestUnit(g);
+                const n = sig(g / u.f);
+                return fmtNum(n, n < 0.01 ? 6 : 2) + ' ' + (u.pl && n !== 1 ? u.pl : u.s);
             }
 
             const sliderToGrams = v => Math.pow(10, MIN_LOG + (v / 1000) * (MAX_LOG - MIN_LOG));
@@ -768,8 +828,8 @@
                 if (from !== 'slider') $('slider').value = gramsToSlider(guess);
                 if (from !== 'manual') {
                     const u = bestUnit(guess);
-                    $('manual-unit').value = String(u);
-                    $('manual-num').value = sig(guess / u);
+                    $('manual-unit').value = String(u.f);
+                    $('manual-num').value = sig(guess / u.f);
                 }
             }
 
@@ -837,7 +897,7 @@
                 renderObject(it);
                 $('guess-area').classList.remove('hidden');
                 $('result-area').classList.add('hidden');
-                setGuess(1000); // empieza en 1 kg
+                setGuess(units === 'imperial' ? LB : 1000); // empieza en 1 lb o 1 kg
                 setBalance(0);
             }
 
@@ -945,6 +1005,8 @@
             $('btn-again').addEventListener('click', start);
             $('btn-share').addEventListener('click', share);
 
+            const savedUnits = localStorage.getItem(UNITS_KEY);
+            if (SYSTEMS[savedUnits]) { units = savedUnits; unitsSaved = true; }
             setLang(detectLang(), false);
         })();
     </script>

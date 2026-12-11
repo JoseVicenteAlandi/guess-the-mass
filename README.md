@@ -19,6 +19,8 @@ Los pesos son valores medios aproximados. Para añadir o cambiar objetos, edita 
 
 El juego está en español e inglés. Elige solo el idioma del navegador, se puede cambiar con el selector ES/EN de arriba (se recuerda la elección) o forzar con `?lang=en` / `?lang=es` en la dirección.
 
+Los pesos se pueden ver en kilos (mg, g, kg, t) o en libras (oz, lb, toneladas cortas de EE. UU.) con el selector kg/lb. Por defecto, kilos en español y libras en inglés.
+
 ---
 
 # ⚖️ Guess the Mass (English)
@@ -26,8 +28,10 @@ El juego está en español e inglés. Elige solo el idioma del navegador, se pue
 A little game about guessing how much things weigh — animals, food, objects and vehicles, from an ant to a blue whale.
 
 - 10 random rounds out of 52 items.
-- Pick a weight with the slider (1 mg to 500 t), by typing it with its unit, or with the ÷2, −10%, +10% and ×2 buttons.
+- Pick a weight with the slider (1 mg to 550 tons), by typing it with its unit, or with the ÷2, −10%, +10% and ×2 buttons.
 - Up to **1,000 points per round**. Error is measured on a log scale: guessing double counts the same as guessing half. Within 5% of the real weight you get all 1,000.
 - At the end you get a round-by-round summary and a rank; your best score is saved in the browser and you can copy your result to share it.
 
 It's a single `index.html` with no dependencies. Open it in a browser or publish it with GitHub Pages. Add `?lang=en` to the URL to force English.
+
+Weights can be shown in imperial (oz, lb, US short tons) or metric (mg, g, kg, t) with the kg/lb toggle. English defaults to imperial.
