@@ -222,7 +222,8 @@ function comparisons(it, lang) {
 const FONTS = `<link rel="preload" href="/assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/fonts/fonts.css">`;
-const ICONS = `<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+const ICONS = `<link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">`;
