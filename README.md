@@ -80,6 +80,7 @@ Weights can be shown in imperial (oz, lb, US short tons) or metric (mg, g, kg, t
 ```
 node tools/build-crazygames.mjs        # crea dist/guess-the-mass-crazygames.zip
 node tools/make-crazygames-images.cjs  # crea las portadas en dist/crazygames-covers/
+node tools/make-crazygames-videos.cjs  # crea los vídeos de vista previa (máx. 20 s) en dist/crazygames-videos/ (necesita ffmpeg)
 ```
 
 La versión del portal no tiene ranking online, enlaces externos ni botones de compartir, y usa el SDK de CrazyGames
