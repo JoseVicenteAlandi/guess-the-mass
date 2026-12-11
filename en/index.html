@@ -366,7 +366,7 @@
             background: var(--ink);
             border: 1px solid var(--line);
             overflow: hidden;
-            touch-action: none;
+            touch-action: pan-y;
             cursor: grab;
             user-select: none;
             -webkit-user-select: none;
@@ -454,7 +454,7 @@
         .duel-title { text-align: center; }
         .duel-title h1 { font-weight: 900; font-size: clamp(26px, 8vw, 30px); }
         .duel-title p { margin: 4px 0 0; font-size: 14px; color: #D9C8E6; }
-        .duel-balance { display: block; width: 100%; max-width: 420px; margin: 0 auto; overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+        .duel-balance { display: block; width: 100%; max-width: 420px; margin: 0 auto; overflow: visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
         .duel-balance.dragging { cursor: grabbing; }
         /* Pantallas bajas (móviles pequeños, ventanas de portales): todo más compacto para que la regla
            o la balanza queden siempre por encima del botón */
@@ -2459,16 +2459,18 @@
             $('duel-num').addEventListener('input', fromDuelManual);
             $('duel-num').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitDuel(); } });
 
-            // Arrastrar la balanza: el ángulo sale de la posición del puntero respecto al eje
+            // Arrastrar la balanza.
+            // Ratón: el ángulo sale de la posición del puntero respecto al eje.
+            // Dedo: deslizar a los lados inclina la balanza; arriba/abajo mueve la página (touch-action: pan-y).
             (function () {
                 const svg = $('duel-svg');
-                let dragging = false;
+                let drag = null;
                 function point(e) {
                     const pt = svg.createSVGPoint();
                     pt.x = e.clientX; pt.y = e.clientY;
                     return pt.matrixTransform(svg.getScreenCTM().inverse());
                 }
-                function move(e) {
+                function moveMouse(e) {
                     const p = point(e);
                     const dx = p.x - 200, dy = p.y - 70;
                     if (Math.abs(dx) < 20) return;
@@ -2476,13 +2478,29 @@
                 }
                 svg.addEventListener('pointerdown', e => {
                     if (duelResult) return;
-                    dragging = true;
-                    svg.classList.add('dragging');
-                    svg.setPointerCapture(e.pointerId);
-                    move(e);
+                    if (e.pointerType === 'mouse') {
+                        drag = { mouse: true };
+                        svg.classList.add('dragging');
+                        svg.setPointerCapture(e.pointerId);
+                        moveMouse(e);
+                    } else {
+                        drag = { x: e.clientX, t0: duelT, on: false };
+                    }
                 });
-                svg.addEventListener('pointermove', e => { if (dragging) move(e); });
-                const end = () => { dragging = false; svg.classList.remove('dragging'); };
+                svg.addEventListener('pointermove', e => {
+                    if (!drag) return;
+                    if (drag.mouse) return moveMouse(e);
+                    const dx = e.clientX - drag.x;
+                    if (!drag.on) {
+                        if (Math.abs(dx) < 6) return;
+                        drag.on = true;
+                        svg.classList.add('dragging');
+                        try { svg.setPointerCapture(e.pointerId); } catch (err) { }
+                    }
+                    // Unos 240 px de dedo = de equilibrio a tope
+                    setDuelGuess(drag.t0 + dx / 240);
+                });
+                const end = () => { drag = null; svg.classList.remove('dragging'); };
                 svg.addEventListener('pointerup', end);
                 svg.addEventListener('pointercancel', end);
             })();
