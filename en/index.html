@@ -123,7 +123,8 @@
 
         .cta:hover { filter: brightness(1.06); }
         .cta:active { transform: scale(.97); }
-        .cta:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; transform: none; }
+        .cta:disabled { opacity: 1; background: #3A2B52; color: rgba(245, 243, 255, .45); cursor: not-allowed; box-shadow: none; transform: none; animation: none; }
+        .cta:disabled svg { opacity: .45; }
         .cta.pink { background: var(--pink); box-shadow: 0 10px 30px rgba(255, 79, 163, .35); }
         .cta.pulse:not(:disabled) { animation: glow 1.8s ease-in-out infinite; }
         .cta svg { flex-shrink: 0; }
@@ -455,6 +456,31 @@
         .duel-title p { margin: 4px 0 0; font-size: 14px; color: #D9C8E6; }
         .duel-balance { display: block; width: 100%; max-width: 420px; margin: 0 auto; overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
         .duel-balance.dragging { cursor: grabbing; }
+        /* Pantallas bajas (móviles pequeños, ventanas de portales): todo más compacto para que la regla
+           o la balanza queden siempre por encima del botón */
+        @media (max-height: 800px) {
+            .strip .pace { padding: 6px 10px; }
+            .strip .pace-bar { margin-top: 5px; }
+            .strip .combo { padding: 4px; }
+            .duel-title p { display: none; }
+            .duel-balance { max-width: min(420px, max(170px, calc((100dvh - 520px) * 1.38))); }
+            .duel-readout { padding: 8px 12px; }
+            .duel-readout big { font-size: 24px; }
+            .stage { height: 150px; }
+            .stage:not(.small) .pedestal { transform: scale(.76); }
+            .stage .ring { width: 140px; height: 140px; }
+            .stage:not(.small) .obj { font-size: 80px; }
+        }
+        @media (max-height: 660px) {
+            .stage { height: 104px; }
+            .stage:not(.small) .pedestal { transform: scale(.54); }
+            .stage .ring { width: 100px; height: 100px; }
+            .stage:not(.small) .obj { font-size: 58px; }
+            .duel-title h1 { font-size: 22px; }
+        }
+        @media (max-height: 620px) {
+            .strip { display: none; }
+        }
         .duel-balance.locked { cursor: default; }
         .d-beam, .d-pan, .d-ghost { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
         .d-beam, .d-ghost { transform-origin: 200px 70px; }
