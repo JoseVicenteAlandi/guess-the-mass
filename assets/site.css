@@ -89,3 +89,12 @@ footer p { margin: 8px 0 0; }
 .pairs a { display: block; padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, .05); color: var(--text); text-decoration: none; }
 .pairs a:hover { background: rgba(255, 255, 255, .1); }
 @media (max-width: 480px) { .vs-grid { grid-template-columns: 1fr; } }
+
+/* Páginas legales */
+.updated { color: var(--muted); font-size: 14px; }
+.legal-page li { margin-bottom: 6px; }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+.legal-table th, .legal-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.legal-table th { color: var(--muted); }
+.legal-table code { font-size: 12px; word-break: break-word; }
+footer p a { color: inherit; }

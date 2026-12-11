@@ -45,6 +45,8 @@ Ese script genera, a partir de `index.html`, todo lo que es para buscadores y pa
 - `es/` y `en/`: el juego con su idioma fijo, título, descripción y texto propios.
 - `es/cuanto-pesa/…` y `en/how-much-does-it-weigh/…`: la tabla de pesos y una página por objeto.
 - `es/que-pesa-mas/…` y `en/which-is-heavier/…`: comparativas «¿qué pesa más?» (las clásicas de la lista `CURATED` en `tools/build.mjs` y los vecinos de peso de cada objeto).
+- Páginas legales (`es/privacidad`, `es/aviso-legal`, `en/privacy`, `en/legal-notice`): se crean al rellenar `OWNER` en `tools/build.mjs`.
+- `assets/fonts/`: las fuentes Inter y Unbounded servidas desde la propia web (sin Google Fonts).
 - `sitemap.xml`, `robots.txt`, `404.html`, `manifest.webmanifest`.
 - `server/gtm-api/items.php`: los pesos que usa la API para comprobar las puntuaciones (hay que volver a subirlo al servidor).
 

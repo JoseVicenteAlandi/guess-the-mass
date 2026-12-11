@@ -16,6 +16,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://guessthemass.com';
 const TODAY = new Date().toISOString().slice(0, 10);
 
+// ---------- Titular de la web (aviso legal y privacidad) ----------
+// Mientras falte el nombre o el email, no se crean las páginas legales ni sus enlaces.
+const OWNER = { name: '', nif: '', email: '', place: '' };
+const LEGAL_DATE = { es: '11 de diciembre de 2026', en: 'December 11, 2026' };
+const HAS_LEGAL = !!(OWNER.name && OWNER.email);
+const LEGAL_URL = { privacy: { es: '/es/privacidad/', en: '/en/privacy/' }, notice: { es: '/es/aviso-legal/', en: '/en/legal-notice/' } };
+
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 function write(f, content) {
     const full = path.join(ROOT, f);
@@ -210,9 +217,9 @@ function comparisons(it, lang) {
 }
 
 // ---------- Plantilla de las páginas de contenido ----------
-const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">`;
+const FONTS = `<link rel="preload" href="/assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">`;
 const ICONS = `<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -269,7 +276,7 @@ ${body}
     </main>
     <footer>
         <a href="${t.game}">${esc(t.play)}</a> · <a href="${t.hub}">${esc(t.crumbHub)}</a> · <a href="${t.pairHub}">${esc(t.crumbPairs)}</a> · <a href="${alt[other]}" hreflang="${other}">${L[lang].other}</a>
-        <p>© ${new Date().getFullYear()} Guess the Mass</p>
+        <p>© ${new Date().getFullYear()} Guess the Mass${HAS_LEGAL ? ` · <a href="${LEGAL_URL.privacy[lang]}">${lang === 'es' ? 'Privacidad y cookies' : 'Privacy and cookies'}</a> · <a href="${LEGAL_URL.notice[lang]}">${lang === 'es' ? 'Aviso legal' : 'Legal notice'}</a>` : ''}</p>
     </footer>
 </body>
 
@@ -463,6 +470,184 @@ ${groups}
 }
 pages.push({ es: L.es.pairHub, en: L.en.pairHub });
 
+// ---------- Páginas legales ----------
+const LEGAL_TEXT = {
+    es: {
+        privacy: {
+            title: 'Política de privacidad y cookies · Guess the Mass', h1: 'Privacidad y cookies',
+            desc: 'Qué datos usa Guess the Mass, para qué, cuánto tiempo y cómo ejercer tus derechos. Información sobre cookies y almacenamiento local.',
+            body: o => `
+            <p class="updated">Última actualización: ${LEGAL_DATE.es}</p>
+            <p>Guess the Mass es un juego gratuito que funciona sin registro. Intentamos usar los mínimos datos posibles. Aquí te explicamos cuáles son y qué hacemos con ellos.</p>
+            <h2>1. Responsable</h2>
+            <p>${esc(o.name)}${o.nif ? ` (NIF ${esc(o.nif)})` : ''}${o.place ? `, ${esc(o.place)}` : ''}. Contacto: <a href="mailto:${esc(o.email)}">${esc(o.email)}</a>.</p>
+            <h2>2. Qué datos tratamos</h2>
+            <ul>
+                <li><strong>En tu navegador.</strong> Tus récords, tu progreso, tus ajustes (idioma, unidades, sonido) y tu apodo se guardan solo en tu dispositivo, en el almacenamiento local del navegador. No los recibimos salvo lo que se indica en el punto siguiente.</li>
+                <li><strong>Ranking.</strong> Al terminar una partida se envían al servidor la puntuación, el modo de juego, la fecha y, si lo escribes, tu apodo. Para evitar trampas y contar cuántas personas juegan cada día, se guarda un código calculado a partir de tu dirección IP con una clave secreta (un «hash»): no se guarda la IP y no se puede recuperar a partir de ese código.</li>
+                <li><strong>Datos técnicos.</strong> Los proveedores que alojan la web y el ranking registran, como cualquier servidor, datos técnicos de las visitas (dirección IP, navegador, página pedida) para servir la web y protegerla de ataques.</li>
+            </ul>
+            <p>No pedimos tu nombre real, tu email ni ningún otro dato personal. Te recomendamos no usar tu nombre real como apodo.</p>
+            <h2>3. Para qué y con qué base legal</h2>
+            <ul>
+                <li>Mostrar el ranking y tu posición: para darte el servicio que usas al jugar.</li>
+                <li>Evitar trampas y abusos, y saber cuántas personas juegan: nuestro interés legítimo en que el ranking sea justo y la web funcione.</li>
+            </ul>
+            <h2>4. Cuánto tiempo</h2>
+            <p>Las puntuaciones del ranking se guardan mientras el ranking exista, salvo que pidas que se borren. Los datos de tu navegador se quedan en tu dispositivo hasta que los borres (por ejemplo, borrando los datos del sitio en tu navegador). Los registros técnicos de los proveedores se borran según sus propios plazos, normalmente en pocos días o semanas.</p>
+            <h2>5. Con quién se comparten</h2>
+            <p>No vendemos ni cedemos tus datos. Solo los tratan, por nuestra cuenta, los proveedores que hacen funcionar la web:</p>
+            <ul>
+                <li><strong>Cloudflare</strong> (alojamiento de la web y seguridad). Puede tratar datos fuera de la Unión Europea, con las garantías del Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo.</li>
+                <li><strong>Hostinger</strong> (servidor y base de datos del ranking), con servidores en la Unión Europea.</li>
+            </ul>
+            <h2>6. Tus derechos</h2>
+            <p>Puedes pedir acceder a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo o llevártelos escribiendo a <a href="mailto:${esc(o.email)}">${esc(o.email)}</a>. Para localizar tus puntuaciones, dinos tu apodo y la fecha aproximada de las partidas. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
+            <h2>7. Cookies y almacenamiento local</h2>
+            <p>Ahora mismo Guess the Mass <strong>no usa cookies de publicidad ni de analítica</strong>, ni propias ni de terceros. Por eso no te mostramos ningún aviso para aceptarlas.</p>
+            <p>Sí usa el almacenamiento local del navegador para que el juego funcione y recuerde tu progreso. Es estrictamente necesario para el servicio que pides, así que no requiere consentimiento:</p>
+            <table class="legal-table">
+                <thead><tr><th>Nombre</th><th>Para qué</th><th>Duración</th></tr></thead>
+                <tbody>
+                    <tr><td><code>cuantoPesa.best</code>, <code>bestDuel</code>, <code>stats</code>, <code>xp</code>, <code>streak</code>, <code>daily</code>, <code>curve</code></td><td>Tus récords, estadísticas, nivel, racha y reto del día</td><td>Hasta que los borres</td></tr>
+                    <tr><td><code>cuantoPesa.lang</code>, <code>units</code>, <code>sound</code>, <code>lastMode</code></td><td>Tus ajustes: idioma, unidades, sonido y último modo jugado</td><td>Hasta que los borres</td></tr>
+                    <tr><td><code>cuantoPesa.nick</code></td><td>El apodo que usas en el ranking</td><td>Hasta que lo borres</td></tr>
+                </tbody>
+            </table>
+            <p>Cloudflare puede colocar alguna cookie técnica de seguridad (por ejemplo, para distinguir personas de robots). Es necesaria para proteger la web.</p>
+            <p>Las fuentes de letra se sirven desde la propia web: no se pide nada a Google ni a otros terceros al cargar la página.</p>
+            <p>Si en el futuro añadimos publicidad o analítica, te pediremos permiso antes con un aviso, podrás rechazarlas o cambiar de opinión cuando quieras, y actualizaremos esta página.</p>
+            <h2>8. Menores</h2>
+            <p>El juego es apto para todas las edades y no pide datos personales. Si eres menor de 14 años, no escribas tu nombre real como apodo.</p>
+            <h2>9. Cambios</h2>
+            <p>Si cambiamos esta política, publicaremos aquí la nueva versión con su fecha.</p>`,
+        },
+        notice: {
+            title: 'Aviso legal · Guess the Mass', h1: 'Aviso legal',
+            desc: 'Datos del titular de Guess the Mass, condiciones de uso, propiedad intelectual y responsabilidad.',
+            body: o => `
+            <p class="updated">Última actualización: ${LEGAL_DATE.es}</p>
+            <h2>1. Titular</h2>
+            <p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI), te informamos de que el titular de guessthemass.com es:</p>
+            <ul>
+                <li>Titular: ${esc(o.name)}</li>
+                ${o.nif ? `<li>NIF: ${esc(o.nif)}</li>` : ''}
+                ${o.place ? `<li>Domicilio: ${esc(o.place)}</li>` : ''}
+                <li>Email: <a href="mailto:${esc(o.email)}">${esc(o.email)}</a></li>
+            </ul>
+            <h2>2. Uso de la web</h2>
+            <p>Guess the Mass es un juego gratuito para adivinar el peso de las cosas. Al usarlo te comprometes a hacerlo de buena fe: no hacer trampas en el ranking, no usar apodos ofensivos o que suplanten a otras personas y no intentar dañar ni sobrecargar la web. Podemos borrar puntuaciones o apodos que no cumplan estas normas.</p>
+            <h2>3. Contenidos</h2>
+            <p>Los pesos son valores medios aproximados que se dan con fines de entretenimiento y divulgación. Un animal o un modelo concreto puede pesar más o menos. No uses estos datos para decisiones en las que el peso exacto importe.</p>
+            <h2>4. Propiedad intelectual</h2>
+            <p>El diseño, los textos y el código de Guess the Mass pertenecen a su titular. Los emojis se muestran con las fuentes de tu propio dispositivo y pertenecen a sus respectivos autores. Las fuentes de letra Inter y Unbounded se usan con la licencia SIL Open Font License.</p>
+            <h2>5. Enlaces</h2>
+            <p>No respondemos del contenido de las webs externas a las que se enlace.</p>
+            <h2>6. Privacidad</h2>
+            <p>Consulta la <a href="${LEGAL_URL.privacy.es}">política de privacidad y cookies</a>.</p>
+            <h2>7. Ley aplicable</h2>
+            <p>Estas condiciones se rigen por la ley española.</p>`,
+        },
+    },
+    en: {
+        privacy: {
+            title: 'Privacy and Cookie Policy · Guess the Mass', h1: 'Privacy and cookies',
+            desc: 'What data Guess the Mass uses, why, for how long, and how to exercise your rights. Information about cookies and local storage.',
+            body: o => `
+            <p class="updated">Last updated: ${LEGAL_DATE.en}</p>
+            <p>Guess the Mass is a free game that works without signing up. We try to use as little data as possible. Here is what it is and what we do with it.</p>
+            <h2>1. Controller</h2>
+            <p>${esc(o.name)}${o.nif ? ` (tax ID ${esc(o.nif)})` : ''}${o.place ? `, ${esc(o.place)}` : ''}. Contact: <a href="mailto:${esc(o.email)}">${esc(o.email)}</a>.</p>
+            <h2>2. What data we process</h2>
+            <ul>
+                <li><strong>In your browser.</strong> Your records, progress, settings (language, units, sound) and nickname are stored only on your device, in the browser's local storage. We don't receive them, except as described below.</li>
+                <li><strong>Leaderboard.</strong> When you finish a game, your score, game mode, date and, if you enter one, your nickname are sent to the server. To prevent cheating and count how many people play each day, we store a code calculated from your IP address with a secret key (a "hash"): your IP address is not stored and cannot be recovered from that code.</li>
+                <li><strong>Technical data.</strong> Like any server, the providers hosting the website and the leaderboard log technical data about visits (IP address, browser, page requested) to serve the site and protect it from attacks.</li>
+            </ul>
+            <p>We don't ask for your real name, email or any other personal data. We recommend not using your real name as your nickname.</p>
+            <h2>3. Purposes and legal basis</h2>
+            <ul>
+                <li>Showing the leaderboard and your position: to provide the service you use when you play.</li>
+                <li>Preventing cheating and abuse, and knowing how many people play: our legitimate interest in a fair leaderboard and a working website.</li>
+            </ul>
+            <h2>4. How long</h2>
+            <p>Leaderboard scores are kept for as long as the leaderboard exists, unless you ask us to delete them. Data in your browser stays on your device until you delete it (for example, by clearing the site's data in your browser). Providers' technical logs are deleted on their own schedules, usually within days or weeks.</p>
+            <h2>5. Who we share it with</h2>
+            <p>We don't sell or give away your data. It is only processed, on our behalf, by the providers that run the website:</p>
+            <ul>
+                <li><strong>Cloudflare</strong> (website hosting and security). It may process data outside the European Union, under the EU-US Data Privacy Framework and standard contractual clauses.</li>
+                <li><strong>Hostinger</strong> (leaderboard server and database), with servers in the European Union.</li>
+            </ul>
+            <h2>6. Your rights</h2>
+            <p>You can ask to access, correct, delete, object to, restrict or take a copy of your data by writing to <a href="mailto:${esc(o.email)}">${esc(o.email)}</a>. To find your scores, tell us your nickname and the approximate date of your games. If you think we haven't handled your request properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>) or to the authority in your country.</p>
+            <h2>7. Cookies and local storage</h2>
+            <p>Right now Guess the Mass <strong>does not use advertising or analytics cookies</strong>, whether its own or third-party. That's why we don't show you a banner to accept them.</p>
+            <p>It does use the browser's local storage so the game works and remembers your progress. This is strictly necessary for the service you request, so it doesn't require consent:</p>
+            <table class="legal-table">
+                <thead><tr><th>Name</th><th>Purpose</th><th>Duration</th></tr></thead>
+                <tbody>
+                    <tr><td><code>cuantoPesa.best</code>, <code>bestDuel</code>, <code>stats</code>, <code>xp</code>, <code>streak</code>, <code>daily</code>, <code>curve</code></td><td>Your records, stats, level, streak and daily challenge</td><td>Until you delete them</td></tr>
+                    <tr><td><code>cuantoPesa.lang</code>, <code>units</code>, <code>sound</code>, <code>lastMode</code></td><td>Your settings: language, units, sound and last mode played</td><td>Until you delete them</td></tr>
+                    <tr><td><code>cuantoPesa.nick</code></td><td>The nickname you use on the leaderboard</td><td>Until you delete it</td></tr>
+                </tbody>
+            </table>
+            <p>Cloudflare may set a technical security cookie (for example, to tell people from bots). It is needed to protect the website.</p>
+            <p>Fonts are served from this website: nothing is requested from Google or other third parties when the page loads.</p>
+            <p>If we add advertising or analytics in the future, we will ask for your permission first with a notice, you will be able to refuse or change your mind at any time, and we will update this page.</p>
+            <h2>8. Children</h2>
+            <p>The game is suitable for all ages and doesn't ask for personal data. If you are under 14, don't use your real name as your nickname.</p>
+            <h2>9. Changes</h2>
+            <p>If we change this policy, we will publish the new version here with its date.</p>`,
+        },
+        notice: {
+            title: 'Legal Notice · Guess the Mass', h1: 'Legal notice',
+            desc: 'Owner details for Guess the Mass, terms of use, intellectual property and liability.',
+            body: o => `
+            <p class="updated">Last updated: ${LEGAL_DATE.en}</p>
+            <h2>1. Owner</h2>
+            <p>In accordance with Spanish Law 34/2002 on information society services (LSSI), the owner of guessthemass.com is:</p>
+            <ul>
+                <li>Owner: ${esc(o.name)}</li>
+                ${o.nif ? `<li>Tax ID: ${esc(o.nif)}</li>` : ''}
+                ${o.place ? `<li>Address: ${esc(o.place)}</li>` : ''}
+                <li>Email: <a href="mailto:${esc(o.email)}">${esc(o.email)}</a></li>
+            </ul>
+            <h2>2. Use of the website</h2>
+            <p>Guess the Mass is a free game about guessing how much things weigh. By using it you agree to do so in good faith: no cheating on the leaderboard, no offensive nicknames or nicknames impersonating others, and no attempts to damage or overload the website. We may delete scores or nicknames that break these rules.</p>
+            <h2>3. Content</h2>
+            <p>Weights are approximate averages given for entertainment and educational purposes. A particular animal or model may weigh more or less. Don't rely on these figures where the exact weight matters.</p>
+            <h2>4. Intellectual property</h2>
+            <p>The design, text and code of Guess the Mass belong to its owner. Emojis are displayed with your own device's fonts and belong to their respective authors. The Inter and Unbounded fonts are used under the SIL Open Font License.</p>
+            <h2>5. Links</h2>
+            <p>We are not responsible for the content of external websites we link to.</p>
+            <h2>6. Privacy</h2>
+            <p>See the <a href="${LEGAL_URL.privacy.en}">privacy and cookie policy</a>.</p>
+            <h2>7. Governing law</h2>
+            <p>These terms are governed by Spanish law.</p>`,
+        },
+    },
+};
+if (HAS_LEGAL) {
+    for (const kind of ['privacy', 'notice']) {
+        const alt = LEGAL_URL[kind];
+        for (const lang of ['es', 'en']) {
+            const t = LEGAL_TEXT[lang][kind];
+            const crumbs = [[L[lang].home, L[lang].game], [t.h1, alt[lang]]];
+            write(alt[lang].slice(1) + 'index.html', contentPage({
+                lang, title: t.title, desc: t.desc, canonical: alt[lang], alt,
+                jsonld: { '@context': 'https://schema.org', '@graph': [crumbsLd(crumbs)] },
+                body: `${crumbsHtml(crumbs)}
+        <article class="legal-page">
+            <h1>${esc(t.h1)}</h1>${t.body(OWNER)}
+        </article>`,
+            }));
+        }
+        pages.push({ es: alt.es, en: alt.en });
+    }
+} else {
+    console.warn('Aviso: faltan los datos de OWNER en tools/build.mjs; no se crean las páginas legales.');
+}
+
 // ---------- Texto del inicio del juego ----------
 const POPULAR = ['🐘', '🐋', '🧠', '🫀', '🚗', '🐻‍❄️', '🦒', '🦖', '🐎', '🐄', '✈️', '🗽'];
 function seoBlock(lang, hidden) {
@@ -483,7 +668,8 @@ function seoBlock(lang, hidden) {
                 <h2>¿Cuánto pesa…?</h2>
                 <p>Consulta el peso de los 140 animales y objetos del juego en la <a href="${L.es.hub}">tabla de pesos</a>. Algunos de los más buscados:</p>
                 <ul class="links">${pop}</ul>
-                <p>¿Y entre dos cosas? Descubre <a href="${L.es.pairHub}">qué pesa más</a>: un león o un tigre, un elefante o un coche, un oso polar o un piano de cola…</p>
+                <p>¿Y entre dos cosas? Descubre <a href="${L.es.pairHub}">qué pesa más</a>: un león o un tigre, un elefante o un coche, un oso polar o un piano de cola…</p>${HAS_LEGAL ? `
+                <p class="legal"><a href="${LEGAL_URL.privacy.es}">Privacidad y cookies</a> · <a href="${LEGAL_URL.notice.es}">Aviso legal</a></p>` : ''}
             </section>`;
     const en = `
             <section class="seo" data-seo="en" lang="en"${hidden ? ' hidden' : ''}>
@@ -499,7 +685,8 @@ function seoBlock(lang, hidden) {
                 <h2>How much does it weigh?</h2>
                 <p>Look up the weight of all 140 animals and objects in the game in the <a href="${L.en.hub}">weight chart</a>. Some of the most searched:</p>
                 <ul class="links">${pop}</ul>
-                <p>What about two things at once? Find out <a href="${L.en.pairHub}">which is heavier</a>: a lion or a tiger, an elephant or a car, a polar bear or a grand piano…</p>
+                <p>What about two things at once? Find out <a href="${L.en.pairHub}">which is heavier</a>: a lion or a tiger, an elephant or a car, a polar bear or a grand piano…</p>${HAS_LEGAL ? `
+                <p class="legal"><a href="${LEGAL_URL.privacy.en}">Privacy and cookies</a> · <a href="${LEGAL_URL.notice.en}">Legal notice</a></p>` : ''}
             </section>`;
     return lang === 'es' ? es : en;
 }
