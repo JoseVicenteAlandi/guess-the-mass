@@ -1,6 +1,7 @@
 // Genera la versión del juego para CrazyGames a partir de index.html.
 //
-//   node tools/build-crazygames.mjs
+//   node tools/build-crazygames.mjs          → versión para CrazyGames
+//   node tools/build-crazygames.mjs --itch   → versión para itch.io (igual, pero sin el SDK de CrazyGames)
 //
 // Crea dist/crazygames/ (index.html + fuentes) y dist/guess-the-mass-crazygames.zip, listo para subir.
 // Diferencias con la web:
@@ -14,8 +15,9 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, 'dist', 'crazygames');
-const ZIP = path.join(ROOT, 'dist', 'guess-the-mass-crazygames.zip');
+const ITCH = process.argv.includes('--itch');
+const OUT = path.join(ROOT, 'dist', ITCH ? 'itch' : 'crazygames');
+const ZIP = path.join(ROOT, 'dist', ITCH ? 'guess-the-mass-itch.zip' : 'guess-the-mass-crazygames.zip');
 
 let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const cut = (re, label, by = '') => {
@@ -96,7 +98,15 @@ const CG_HEAD = `
             };
         })();
     </script>`;
-cut(/<\/head>/, 'fin de head', CG_HEAD + '\n</head>');
+// itch.io: sin SDK, el juego arranca enseguida y guarda en el navegador
+const ITCH_HEAD = `
+    <style>${hide.map(s => `.cg ${s}`).join(', ')} { display: none !important; } .cg .end-actions { grid-template-columns: 1fr !important; }</style>
+    <script>
+        window.GTM_CG = true;
+        document.documentElement.classList.add('cg');
+        window.gtmWhenReady = function (fn) { fn(); };
+    </script>`;
+cut(/<\/head>/, 'fin de head', (ITCH ? ITCH_HEAD : CG_HEAD) + '\n</head>');
 
 // Comprobación: ni un enlace externo ni rutas absolutas
 if (/<a\s[^>]*href=/.test(html)) throw new Error('Quedan enlaces <a href> en la versión de CrazyGames');

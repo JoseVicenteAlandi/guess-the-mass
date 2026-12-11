@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0E0B1F">
+    <title>Guess the Mass</title>
+    <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <style>
+        :root {
+            --bg: #0E0B1F;
+            --card: #1A1533;
+            --card-2: #241C47;
+            --ink: #120D2A;
+            --line: rgba(255, 255, 255, .12);
+            --text: #F5F3FF;
+            --soft: #D9D4F5;
+            --muted: #A49CC9;
+            --lime: #C6FF3D;
+            --pink: #FF4FA3;
+            --pink-soft: #FF8CC6;
+            --amber: #FFB020;
+            --orange: #FF7A59;
+            --red: #FF4F6D;
+            --sky: #7CC6FE;
+            --display: 'Unbounded', system-ui, sans-serif;
+            --radius: 22px;
+        }
+
+        * { box-sizing: border-box; }
+        html { background: var(--bg); }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background: radial-gradient(120% 70% at 50% -10%, #3A1F8F 0%, #150F33 45%, var(--bg) 100%) fixed;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body[data-screen="duel"] { background: radial-gradient(110% 60% at 50% 30%, #5A1648 0%, #1E1036 50%, var(--bg) 100%) fixed; }
+        body[data-screen="game"] { background: radial-gradient(110% 60% at 50% 30%, #2B1A6E 0%, #140F31 55%, var(--bg) 100%) fixed; }
+        body[data-screen="end"] { background: radial-gradient(120% 60% at 50% 10%, #6B2A7A 0%, #251248 45%, var(--bg) 100%) fixed; }
+
+        .app {
+            width: min(460px, 100%);
+            margin: 0 auto;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: max(16px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
+        }
+
+        .screen { display: flex; flex-direction: column; gap: 14px; min-height: calc(100dvh - 40px); }
+        .hidden { display: none !important; }
+        .grow { flex: 1; }
+
+        h1, h2, h3 { margin: 0; font-family: var(--display); letter-spacing: -0.03em; }
+        button { font: inherit; color: inherit; }
+        a { color: var(--lime); }
+
+        .display { font-family: var(--display); }
+        .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+        .card {
+            border-radius: var(--radius);
+            background: var(--card);
+            border: 1px solid var(--line);
+        }
+
+        /* ---------- Botones ---------- */
+        .cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 64px;
+            border: 0;
+            border-radius: 20px;
+            background: var(--lime);
+            color: var(--bg);
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: 19px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(198, 255, 61, .3);
+            transition: transform .1s, filter .15s, opacity .2s;
+        }
+
+        .cta:hover { filter: brightness(1.06); }
+        .cta:active { transform: scale(.97); }
+        .cta:disabled { opacity: 1; background: #3A2B52; color: rgba(245, 243, 255, .45); cursor: not-allowed; box-shadow: none; transform: none; animation: none; }
+        .cta:disabled svg { opacity: .45; }
+        .cta.pink { background: var(--pink); box-shadow: 0 10px 30px rgba(255, 79, 163, .35); }
+        .cta.pulse:not(:disabled) { animation: glow 1.8s ease-in-out infinite; }
+        .cta svg { flex-shrink: 0; }
+        /* En partida, el botón principal se queda siempre a la vista */
+        #btn-guess, #btn-next, #duel-guess, #duel-next { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5; }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(198, 255, 61, .55); }
+            50% { box-shadow: 0 0 0 14px rgba(198, 255, 61, 0); }
+        }
+
+        .ghost-btn {
+            min-height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .16);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 0 12px;
+        }
+
+        .ghost-btn:hover { background: rgba(255, 255, 255, .13); }
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            border: 0;
+            background: rgba(255, 255, 255, .07);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .icon-btn:hover { background: rgba(255, 255, 255, .13); }
+        :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+        /* ---------- Inicio ---------- */
+        .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-mark { width: 36px; height: 36px; border-radius: 11px; background: var(--lime); display: grid; place-items: center; }
+        .logo-text { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+
+        .streak-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 79, 163, .14);
+            border: 1px solid rgba(255, 79, 163, .45);
+            border-radius: 999px;
+            padding: 6px 11px 6px 8px;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 13px;
+            color: #FFC2DF;
+        }
+
+        .streak-chip.off { background: rgba(255, 255, 255, .06); border-color: var(--line); color: var(--muted); }
+        .streak-chip.off svg { fill: var(--muted); animation: none; }
+        .flame { animation: flick 1.2s ease-in-out infinite; transform-origin: 50% 90%; }
+
+        @keyframes flick {
+            0%, 100% { transform: scale(1) rotate(-3deg); }
+            50% { transform: scale(1.12) rotate(3deg); }
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 26px;
+            padding: 20px 20px 18px;
+            background: linear-gradient(160deg, #2A1E5C 0%, #1A1438 100%);
+            border: 1px solid var(--line);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(198, 255, 61, .35), rgba(198, 255, 61, 0) 70%);
+            pointer-events: none;
+        }
+
+        .hero-score { margin: 4px 0 2px; font-family: var(--display); font-weight: 900; font-size: clamp(44px, 14vw, 56px); line-height: 1; letter-spacing: -0.04em; color: var(--lime); }
+        .hero-score.empty { font-size: 22px; line-height: 1.25; color: var(--text); letter-spacing: -0.02em; }
+        .hero-sub { font-size: 14px; color: var(--soft); }
+        .level-row { margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+        .level-name { font-family: var(--display); font-weight: 700; font-size: 13px; }
+        .small-muted { font-size: 12px; color: var(--muted); }
+        .xp-bar { margin-top: 8px; height: 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+        .xp-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #8CFF3D, var(--lime)); transition: width 1.2s cubic-bezier(.2, .8, .2, 1); }
+        .hero .small-muted b { color: var(--text); }
+
+        .daily {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            text-align: left;
+            border: 0;
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            background: linear-gradient(120deg, var(--pink) 0%, var(--orange) 100%);
+            color: #fff;
+            cursor: pointer;
+            transition: transform .1s;
+        }
+
+        .daily:active { transform: scale(.98); }
+        .daily-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(14, 11, 31, .22); display: grid; place-items: center; flex-shrink: 0; }
+        .daily-title { font-family: var(--display); font-weight: 800; font-size: 15px; }
+        .daily-desc { font-size: 13px; color: #FFF0F7; }
+        .daily-time { text-align: right; flex-shrink: 0; }
+        .daily-time small { display: block; font-size: 11px; font-weight: 600; color: #FFF0F7; }
+        .daily-time b { font-family: var(--display); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+        .challenge-banner {
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            background: rgba(124, 198, 254, .12);
+            border: 1px solid rgba(124, 198, 254, .45);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .challenge-banner p { margin: 0; flex: 1; font-size: 14px; line-height: 1.4; color: #DCEFFF; }
+        .challenge-banner button { flex-shrink: 0; border: 0; border-radius: 14px; background: var(--sky); color: var(--bg); font-weight: 800; padding: 0 14px; min-height: 44px; cursor: pointer; }
+
+        .section-label { font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--muted); margin-top: 2px; }
+        .modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+        .mode {
+            text-align: left;
+            border-radius: var(--radius);
+            padding: 16px 14px;
+            background: var(--card);
+            border: 1px solid rgba(198, 255, 61, .35);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            transition: transform .1s, background .15s;
+        }
+
+        .mode:hover { background: #211A40; }
+        .mode:active { transform: scale(.97); }
+        .mode.duel { border-color: rgba(255, 79, 163, .4); }
+        .mode-icon { width: 44px; height: 44px; border-radius: 13px; background: rgba(198, 255, 61, .14); display: grid; place-items: center; }
+        .mode.duel .mode-icon { background: rgba(255, 79, 163, .16); }
+        .mode-title { font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1.15; }
+        .mode-desc { font-size: 12px; color: var(--muted); line-height: 1.35; }
+        .mode-best { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--lime); }
+        .mode.duel .mode-best { color: var(--pink-soft); }
+
+        .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+        .chip { display: flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); font-size: 12px; font-weight: 600; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex-shrink: 0; }
+        .caption { text-align: center; font-size: 12px; color: var(--muted); margin-top: -4px; }
+
+        .settings { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding-top: 6px; }
+        .seg { display: inline-flex; border-radius: 999px; background: rgba(255, 255, 255, .07); padding: 3px; border: 1px solid var(--line); }
+        .seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; min-height: 32px; }
+        .seg button.active { background: var(--text); color: var(--bg); }
+        .sound-btn { border: 1px solid var(--line); background: rgba(255, 255, 255, .07); border-radius: 999px; padding: 0 12px; min-height: 38px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+        .sound-btn[aria-pressed="true"] { color: var(--text); }
+
+        /* ---------- Cabecera de partida ---------- */
+        .hud { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+        .segments { flex: 1; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+        .segments span { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .14); transition: background .3s; }
+        .segments .s-great { background: var(--lime); }
+        .segments .s-ok { background: var(--amber); }
+        .segments .s-low { background: var(--orange); }
+        .segments .s-zero { background: var(--red); }
+        .segments .s-now { background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, .8); }
+        .hud-score { text-align: right; flex-shrink: 0; }
+        .hud-score b { display: block; font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1; font-variant-numeric: tabular-nums; }
+        .hud-score small { font-size: 11px; color: var(--muted); }
+
+        .strip { display: flex; gap: 8px; }
+        .pace { flex: 1; min-width: 0; border-radius: 16px; padding: 10px 12px; background: rgba(198, 255, 61, .1); border: 1px solid rgba(198, 255, 61, .35); }
+        .pace.behind { background: rgba(255, 176, 32, .1); border-color: rgba(255, 176, 32, .4); }
+        .pace .eyebrow { font-size: 11px; color: var(--lime); letter-spacing: .1em; }
+        .pace.behind .eyebrow { color: var(--amber); }
+        .pace-text { font-family: var(--display); font-weight: 800; font-size: 14px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pace-bar { position: relative; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .12); margin-top: 8px; }
+        .pace-bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--lime); transition: width .6s; }
+        .pace.behind .pace-bar .fill { background: var(--amber); }
+        .pace-bar .mark { position: absolute; top: -4px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: var(--pink); transition: left .6s; }
+
+        .combo { width: 88px; flex-shrink: 0; border-radius: 16px; padding: 8px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); transition: background .3s, border-color .3s; }
+        .combo b { font-family: var(--display); font-weight: 900; font-size: 18px; line-height: 1.1; }
+        .combo small { font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+        .combo svg { fill: var(--muted); }
+        .combo.on { background: rgba(255, 79, 163, .14); border-color: rgba(255, 79, 163, .45); color: #FFC2DF; }
+        .combo.on svg { fill: var(--pink); animation: flick 1.2s ease-in-out infinite; transform-origin: 50% 90%; }
+        .combo.bump { animation: bump .5s cubic-bezier(.2, 1.8, .4, 1); }
+
+        @keyframes bump { 0% { transform: scale(.8); } 100% { transform: scale(1); } }
+
+        /* ---------- Objeto ---------- */
+        .stage { position: relative; height: 200px; display: grid; place-items: center; transition: height .35s; }
+        .stage.small { height: 112px; }
+        .stage.small + .obj-name p { display: none; }
+        .pedestal { position: absolute; width: 184px; height: 184px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3D2A8F 0%, #221A52 70%); box-shadow: 0 30px 60px rgba(0, 0, 0, .45), inset 0 2px 0 rgba(255, 255, 255, .12); transition: transform .35s; }
+        .ring { position: absolute; width: 184px; height: 184px; border-radius: 50%; border: 2px solid rgba(198, 255, 61, .5); animation: ring 2.2s ease-out infinite; transition: transform .35s; }
+        .stage.small .pedestal { transform: scale(.58); }
+        .stage.small .ring { display: none; }
+        .stage.small .ring { border-width: 3px; border-color: var(--lime); }
+        .obj { position: relative; font-size: 104px; line-height: 1; animation: bob 2.6s ease-in-out infinite; transition: font-size .35s; }
+        .stage.small .obj { font-size: 62px; }
+        .obj.enter { animation: enter .5s cubic-bezier(.2, 1.6, .4, 1), bob 2.6s ease-in-out .5s infinite; }
+
+        @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes ring { 0% { transform: scale(.85); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+        @keyframes enter { from { transform: scale(.3) rotate(-15deg); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .obj-name { text-align: center; }
+        .obj-name h2 { font-weight: 800; font-size: 24px; letter-spacing: -0.02em; line-height: 1.15; }
+        .obj-name p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+
+        /* ---------- Respuesta: báscula ---------- */
+        .readout-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .readout { font-family: var(--display); font-weight: 900; font-size: clamp(36px, 11vw, 46px); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+        .ruler {
+            position: relative;
+            height: 64px;
+            border-radius: 18px;
+            background: var(--ink);
+            border: 1px solid var(--line);
+            overflow: hidden;
+            touch-action: pan-y;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .ruler.dragging { cursor: grabbing; }
+        .ruler-strip { position: absolute; left: 0; top: 0; bottom: 0; will-change: transform; }
+        .tick { position: absolute; top: 18px; width: 1px; height: 14px; background: rgba(245, 243, 255, .35); }
+        .tick.major { top: 8px; width: 2px; height: 26px; background: var(--text); }
+        .tick-label { position: absolute; bottom: 6px; width: 70px; margin-left: -35px; text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+        .tick-label::before { content: ''; position: absolute; left: 50%; top: -12px; width: 2px; height: 8px; margin-left: -1px; background: var(--muted); }
+        .ruler-needle { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--lime); box-shadow: 0 0 14px var(--lime); pointer-events: none; }
+        .ruler-fade-l, .ruler-fade-r { position: absolute; top: 0; bottom: 0; width: 56px; pointer-events: none; }
+        .ruler-fade-l { left: 0; background: linear-gradient(90deg, var(--ink), rgba(18, 13, 42, 0)); }
+        .ruler-fade-r { right: 0; background: linear-gradient(270deg, var(--ink), rgba(18, 13, 42, 0)); }
+        .ruler-hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: -6px; }
+
+        .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+        .steps button { min-height: 44px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .06); font-family: var(--display); font-weight: 700; font-size: 14px; cursor: pointer; transition: transform .08s, background .15s; }
+        .steps button:hover { background: rgba(255, 255, 255, .12); }
+        .steps button:active { transform: scale(.93); }
+
+        .manual { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .manual label { font-size: 13px; font-weight: 600; color: var(--muted); }
+        .manual input, .manual select {
+            font: 700 15px 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--ink);
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 12px;
+            min-height: 44px;
+            padding: 0 10px;
+        }
+
+        .manual input { width: 7.5rem; text-align: right; }
+        .manual select { max-width: 100%; }
+        .manual input:focus, .manual select:focus { outline: none; border-color: var(--lime); }
+        .manual-amount { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .manual-amount b { font-family: var(--display); }
+        .manual-amount span { font-size: 13px; color: var(--muted); font-weight: 600; }
+        .manual input#duel-num { width: 5.5rem; }
+
+        /* ---------- Resultado de ronda ---------- */
+        .result { display: flex; flex-direction: column; gap: 12px; }
+        .verdict-wrap { text-align: center; }
+        .verdict { margin-top: 2px; font-family: var(--display); font-weight: 900; font-size: clamp(28px, 9vw, 38px); line-height: 1.05; letter-spacing: -0.03em; }
+        .pop { animation: pop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+
+        @keyframes pop {
+            0% { transform: scale(.4) rotate(-8deg); opacity: 0; }
+            60% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-1deg); }
+        }
+
+        .gain-row { display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .gain { font-family: var(--display); font-weight: 900; font-size: clamp(48px, 15vw, 62px); line-height: 1; letter-spacing: -0.04em; color: var(--lime); text-shadow: 0 0 28px rgba(198, 255, 61, .5); font-variant-numeric: tabular-nums; }
+        .gain.zero { color: var(--red); text-shadow: none; }
+        .gain.mid { color: var(--amber); text-shadow: none; }
+        .badges { display: flex; flex-direction: column; gap: 4px; }
+        .badge { padding: 4px 9px; border-radius: 999px; font-family: var(--display); font-weight: 800; font-size: 12px; white-space: nowrap; }
+        .badge.combo-b { background: var(--pink); color: var(--bg); }
+        .badge.xp { background: rgba(255, 255, 255, .12); font-family: 'Inter', sans-serif; font-weight: 700; }
+
+        .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .compare > div { border-radius: 18px; padding: 12px 14px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); min-width: 0; }
+        .compare .real-c { background: rgba(198, 255, 61, .12); border-color: rgba(198, 255, 61, .45); }
+        .compare .eyebrow { font-size: 11px; letter-spacing: .1em; }
+        .compare .real-c .eyebrow { color: var(--lime); }
+        .compare b { display: block; font-family: var(--display); font-weight: 800; font-size: 20px; margin-top: 2px; overflow-wrap: anywhere; }
+
+        .accuracy { border-radius: 18px; padding: 12px 14px; background: rgba(255, 255, 255, .05); }
+        .accuracy-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-weight: 600; }
+        .accuracy-top b { color: var(--text); }
+        .accuracy-bar { position: relative; height: 10px; border-radius: 5px; margin-top: 8px; background: linear-gradient(90deg, var(--red) 0%, var(--amber) 45%, var(--lime) 85%); }
+        .accuracy-bar i { position: absolute; top: -5px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--lime); left: 0; transition: left 1s cubic-bezier(.2, .8, .2, 1); }
+
+        .fact { display: flex; gap: 10px; align-items: flex-start; border-radius: 18px; padding: 12px 14px; background: rgba(124, 198, 254, .1); border: 1px solid rgba(124, 198, 254, .3); font-size: 14px; line-height: 1.45; color: #DCEFFF; }
+        .fact svg { flex-shrink: 0; margin-top: 1px; }
+        .pace-line { text-align: center; font-size: 13px; color: var(--soft); }
+        .pace-line b { color: var(--lime); }
+        .pace-line.behind b { color: var(--amber); }
+        .ratio-text { text-align: center; font-size: 14px; color: var(--soft); line-height: 1.45; }
+
+        /* ---------- Duelo ---------- */
+        .duel-title { text-align: center; }
+        .duel-title h1 { font-weight: 900; font-size: clamp(26px, 8vw, 30px); }
+        .duel-title p { margin: 4px 0 0; font-size: 14px; color: #D9C8E6; }
+        .duel-balance { display: block; width: 100%; max-width: 420px; margin: 0 auto; overflow: visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+        .duel-balance.dragging { cursor: grabbing; }
+        /* Pantallas bajas (móviles pequeños, ventanas de portales): todo más compacto para que la regla
+           o la balanza queden siempre por encima del botón */
+        @media (max-height: 800px) {
+            .strip .pace { padding: 6px 10px; }
+            .strip .pace-bar { margin-top: 5px; }
+            .strip .combo { padding: 4px; }
+            .duel-title p { display: none; }
+            .duel-balance { max-width: min(420px, max(170px, calc((100dvh - 520px) * 1.38))); }
+            .duel-readout { padding: 8px 12px; }
+            .duel-readout big { font-size: 24px; }
+            .stage { height: 150px; }
+            .stage:not(.small) .pedestal { transform: scale(.76); }
+            .stage .ring { width: 140px; height: 140px; }
+            .stage:not(.small) .obj { font-size: 80px; }
+        }
+        @media (max-height: 660px) {
+            .stage { height: 104px; }
+            .stage:not(.small) .pedestal { transform: scale(.54); }
+            .stage .ring { width: 100px; height: 100px; }
+            .stage:not(.small) .obj { font-size: 58px; }
+            .duel-title h1 { font-size: 22px; }
+        }
+        @media (max-height: 620px) {
+            .strip { display: none; }
+        }
+        .duel-balance.locked { cursor: default; }
+        .d-beam, .d-pan, .d-ghost { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+        .d-beam, .d-ghost { transform-origin: 200px 70px; }
+        #d-pan-left { transform-origin: 60px 70px; }
+        #d-pan-right { transform-origin: 340px 70px; }
+        .duel-balance.dragging .d-beam, .duel-balance.dragging .d-pan { transition: none; }
+        .duel-balance.revealing .d-beam, .duel-balance.revealing .d-pan { transition: transform 1.6s cubic-bezier(.25, 1.55, .45, 1); }
+        .d-ghost { opacity: 0; }
+        .duel-balance.locked .d-ghost { opacity: .95; }
+        .d-pan text { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+        .d-grip { fill: var(--lime); stroke: var(--bg); stroke-width: 3; }
+        .duel-balance.locked .d-grip { fill: #fff; }
+
+        .duel-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: center; }
+        .duel-names > div { border-radius: 16px; padding: 10px 8px; background: rgba(255, 255, 255, .05); border: 2px solid rgba(255, 255, 255, .12); transition: background .3s, border-color .3s; min-width: 0; }
+        .duel-names b { display: block; font-family: var(--display); font-weight: 800; font-size: 14px; line-height: 1.2; color: #D9C8E6; }
+        .duel-names .d-w { display: block; font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--lime); min-height: 1.3em; margin-top: 2px; }
+        .duel-names .d-w:empty { display: none; }
+        .duel-names .pick { background: rgba(255, 79, 163, .2); border-color: var(--pink); }
+        .duel-names .pick b, .duel-names .heavy b { color: #fff; }
+        .duel-names .heavy { background: rgba(198, 255, 61, .14); border-color: var(--lime); }
+
+        .duel-readout { border-radius: 20px; padding: 12px 14px; background: var(--ink); border: 1px solid rgba(255, 79, 163, .35); text-align: center; }
+        .duel-readout big { display: block; font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1.05; color: var(--pink-soft); }
+        .duel-readout span { display: block; font-size: 14px; font-weight: 600; margin-top: 4px; }
+        input[type=range].tilt { width: 100%; height: 28px; accent-color: var(--pink); cursor: pointer; margin: 0; }
+        .tilt-row { display: flex; align-items: flex-start; gap: 8px; }
+        .tilt-mid { flex: 1; min-width: 0; }
+        .tilt-step { flex: none; width: 44px; height: 44px; margin-top: -8px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .06); color: var(--text); font-size: 16px; cursor: pointer; transition: transform .08s, background .15s; }
+        .tilt-step:hover { background: rgba(255, 255, 255, .12); }
+        .tilt-step:active { transform: scale(.9); }
+        .tilt-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--muted); }
+        .duel-legend { display: flex; justify-content: center; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+        .ghost-key { width: 2rem; border-top: 4px dashed var(--orange); }
+
+        /* ---------- Fin de partida ---------- */
+        .end-top { text-align: center; margin-top: 8px; }
+        .end-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid var(--line); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--soft); }
+        .end-badge.gold { background: rgba(255, 176, 32, .16); border-color: rgba(255, 176, 32, .5); color: #FFD27A; }
+        .end-score { margin: 12px 0 0; font-family: var(--display); font-weight: 900; font-size: clamp(60px, 20vw, 78px); line-height: .95; letter-spacing: -0.05em; color: var(--text); font-variant-numeric: tabular-nums; }
+        .end-score.shine { background: linear-gradient(100deg, var(--amber) 20%, #FFF3C4 40%, var(--pink) 60%, var(--amber) 80%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 3s linear infinite; }
+
+        @keyframes shine { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+        .end-sub { margin-top: 8px; font-size: 15px; color: #D9C8E6; }
+        .end-sub b { color: var(--lime); }
+        .end-sub s { color: var(--muted); }
+        .squares { display: flex; justify-content: center; gap: 5px; }
+        .squares span { width: 24px; height: 24px; border-radius: 7px; background: rgba(255, 255, 255, .14); }
+        .squares .s-great { background: var(--lime); }
+        .squares .s-ok { background: var(--amber); }
+        .squares .s-low { background: var(--orange); }
+        .squares .s-zero { background: var(--red); }
+
+        .level-card { border-radius: 24px; padding: 16px; background: linear-gradient(150deg, #2E1F63, #1A1438); border: 1px solid rgba(198, 255, 61, .4); }
+        .level-card-top { display: flex; align-items: center; gap: 12px; }
+        .trophy { width: 52px; height: 52px; border-radius: 16px; background: var(--lime); display: grid; place-items: center; flex-shrink: 0; }
+        .level-card .eyebrow { color: var(--lime); font-size: 12px; letter-spacing: .1em; }
+        .level-card h3 { font-weight: 800; font-size: 19px; margin-top: 2px; }
+
+        .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .stats > div { border-radius: 16px; padding: 10px 6px; background: rgba(255, 255, 255, .06); text-align: center; }
+        .stats b { display: block; font-family: var(--display); font-weight: 900; font-size: 22px; }
+        .stats small { font-size: 11px; color: #D9C8E6; font-weight: 600; }
+
+        .note { display: flex; align-items: center; gap: 10px; border-radius: 16px; padding: 10px 12px; font-size: 13px; line-height: 1.35; }
+        .note.streak { background: rgba(255, 79, 163, .12); border: 1px solid rgba(255, 79, 163, .4); }
+        .note.challenge { background: rgba(124, 198, 254, .12); border: 1px solid rgba(124, 198, 254, .45); color: #DCEFFF; }
+        .note svg { flex-shrink: 0; }
+        .end-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        /* ---------- Escritorio: objetos flotando a los lados y panel en el inicio ---------- */
+        .floaters { display: none; }
+        .home-side { display: none; }
+        .app { position: relative; z-index: 1; }
+
+        @media (min-width: 900px) {
+            .floaters { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+            .floaters { --half: 260px; }
+            .floaters span.l { left: calc((50vw - var(--half)) * var(--f)); }
+            .floaters span.r { right: calc((50vw - var(--half)) * var(--f)); }
+            .floaters span { position: absolute; line-height: 1; opacity: .3; filter: saturate(.85) drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); animation: floaty var(--d, 18s) ease-in-out var(--delay, 0s) infinite alternate; }
+            body[data-screen="home"] .floaters span { opacity: .22; }
+        }
+        @keyframes floaty {
+            from { transform: translate(0, 0) rotate(var(--r0, -8deg)); }
+            to { transform: translate(var(--dx, 12px), var(--dy, -40px)) rotate(var(--r1, 8deg)); }
+        }
+
+        @media (min-width: 1100px) {
+            body[data-screen="home"] .app { width: min(1080px, 100% - 48px); }
+            body[data-screen="home"] .floaters { --half: 570px; }
+            #screen-home { display: grid; grid-template-columns: 460px minmax(0, 1fr); column-gap: 48px; row-gap: 14px; align-content: start; }
+            #screen-home > * { grid-column: 1; }
+            #screen-home > .grow { display: none; }
+            #screen-home > .home-side { display: flex; grid-column: 2; grid-row: 1 / span 12; align-self: start; }
+            #screen-home > .seo { grid-column: 1 / -1; grid-row: 13; max-width: 860px; }
+        }
+
+        .home-side { flex-direction: column; gap: 16px; }
+        .side-card { border-radius: 24px; padding: 18px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); }
+        .side-card h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+        .side-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+        .side-head .text-btn { padding: 4px 0; color: var(--sky); }
+        .side-top { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+        .side-top li { display: grid; grid-template-columns: 2em 1fr auto; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); }
+        .side-top .pos { font-family: var(--display); font-weight: 800; color: var(--muted); }
+        .side-top li:nth-child(1) .pos { color: #FFD166; }
+        .side-top li:nth-child(2) .pos { color: #D9E2F2; }
+        .side-top li:nth-child(3) .pos { color: #E8A36B; }
+        .side-top .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+        .side-top .sc { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; }
+        .side-top .msg { display: block; text-align: center; color: var(--muted); font-size: 14px; background: none; }
+        .fact-card { position: relative; overflow: hidden; background: linear-gradient(150deg, #2E1F63, #1A1438); border-color: rgba(124, 198, 254, .35); }
+        .fact-card .eyebrow { color: var(--sky); }
+        .fact-body { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; margin-top: 12px; transition: opacity .35s; }
+        .fact-body.fade { opacity: 0; }
+        .fact-emoji { grid-row: span 2; font-size: 64px; line-height: 1; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .4)); }
+        .fact-name { font-family: var(--display); font-weight: 800; font-size: 18px; }
+        .fact-weight { font-family: var(--display); font-weight: 900; font-size: 26px; color: var(--lime); letter-spacing: -0.02em; }
+        .fact-card p { margin: 12px 0 0; color: #DCD6F5; font-size: 14px; line-height: 1.5; min-height: 3em; transition: opacity .35s; }
+        .fact-card p.fade { opacity: 0; }
+        .side-steps { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 10px; }
+        .side-steps li { counter-increment: st; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; font-size: 14px; line-height: 1.45; color: #DCD6F5; }
+        .side-steps li::before { content: counter(st); width: 30px; height: 30px; border-radius: 10px; background: var(--lime); color: var(--bg); font-family: var(--display); font-weight: 800; display: grid; place-items: center; }
+
+        /* En el inicio ancho solo caben si sobra hueco a los lados */
+        @media (min-width: 1100px) and (max-width: 1399px) {
+            body[data-screen="home"] .floaters { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .floaters span { animation: none; }
+        }
+
+        /* ---------- Texto para buscadores (al final del inicio) ---------- */
+        .seo { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.6; }
+        .seo[hidden] { display: none; }
+        .seo h1 { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.25; color: var(--text); margin: 0 0 8px; letter-spacing: -0.02em; }
+        .seo h2 { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--text); margin: 20px 0 6px; }
+        .seo p { margin: 0 0 10px; }
+        .seo a { color: var(--sky); }
+        .seo details { border-bottom: 1px solid var(--line); padding: 8px 0; }
+        .seo summary { cursor: pointer; color: var(--text); font-weight: 600; }
+        .seo .links { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; padding: 0; list-style: none; }
+        .seo .legal { margin-top: 18px; font-size: 13px; }
+        .seo .links a { display: inline-block; padding: 6px 10px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); text-decoration: none; color: var(--text); font-size: 13px; }
+
+        /* ---------- Ranking ---------- */
+        .live-today { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: #DCEFFF; margin-top: -4px; }
+        .live-today.hidden { display: none; }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(198, 255, 61, .6); animation: live 1.8s ease-out infinite; flex-shrink: 0; }
+        @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(198, 255, 61, .6); } 100% { box-shadow: 0 0 0 9px rgba(198, 255, 61, 0); } }
+        @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+        .top-right { display: flex; align-items: center; gap: 8px; }
+        .logo-text, .streak-chip { white-space: nowrap; }
+        @media (max-width: 400px) {
+            .top-right { gap: 6px; }
+            .top-right .icon-btn { width: 40px; height: 40px; }
+            .logo { gap: 8px; }
+            .logo-text { font-size: 14px; }
+            .streak-chip { padding: 5px 9px 5px 7px; font-size: 12px; }
+        }
+        .rank-card { border-radius: 20px; padding: 14px; background: rgba(124, 198, 254, .08); border: 1px solid rgba(124, 198, 254, .35); display: flex; flex-direction: column; gap: 10px; }
+        .rank-card.hidden { display: none; }
+        .rank-head { display: flex; align-items: center; gap: 12px; }
+        .rank-big { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--sky); white-space: nowrap; }
+        .rank-lines { flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; color: #DCEFFF; }
+        .rank-lines b { color: var(--text); }
+        .rank-form { display: flex; gap: 8px; }
+        .rank-form input { flex: 1; min-width: 0; font: 700 15px 'Inter', sans-serif; color: var(--text); background: var(--ink); border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px; min-height: 44px; padding: 0 12px; }
+        .rank-form input:focus { outline: none; border-color: var(--sky); }
+        .rank-form button { flex-shrink: 0; border: 0; border-radius: 12px; background: var(--sky); color: var(--bg); font-weight: 800; padding: 0 14px; min-height: 44px; cursor: pointer; }
+        .rank-form button:disabled { opacity: .6; cursor: default; }
+        .rank-err { font-size: 12px; color: var(--red); min-height: 0; }
+        .rank-links { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .rank-links .text-btn { padding: 4px 0; color: #DCEFFF; }
+        .rank-muted { font-size: 13px; color: var(--muted); }
+
+        dialog.rank-dialog { width: min(440px, calc(100% - 24px)); max-height: min(640px, calc(100dvh - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 24px; background: #17112F; color: var(--text); }
+        dialog.rank-dialog::backdrop { background: rgba(8, 6, 20, .72); }
+        .rd-wrap { display: flex; flex-direction: column; gap: 12px; padding: 16px; max-height: inherit; }
+        .rd-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .rd-top h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 20px; }
+        .rd-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .rd-list { list-style: none; margin: 0; padding: 2px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; min-height: 120px; }
+        .rd-list li { display: grid; grid-template-columns: 2.2em 1fr auto; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); font-size: 14px; }
+        .rd-list li.me { background: rgba(198, 255, 61, .14); outline: 1px solid rgba(198, 255, 61, .5); }
+        .rd-list .pos { font-family: var(--display); font-weight: 800; color: var(--muted); }
+        .rd-list li:nth-child(1) .pos { color: #FFD166; }
+        .rd-list li:nth-child(2) .pos { color: #D9E2F2; }
+        .rd-list li:nth-child(3) .pos { color: #E8A36B; }
+        .rd-list .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+        .rd-list .sc { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; }
+        .rd-msg { text-align: center; color: var(--muted); font-size: 14px; padding: 24px 8px; list-style: none; }
+
+        .text-btn { background: none; border: 0; color: var(--muted); font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px; }
+
+        details.rounds { border-radius: 18px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+        details.rounds summary { cursor: pointer; padding: 12px 14px; font-weight: 700; font-size: 14px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        details.rounds summary::-webkit-details-marker { display: none; }
+        details.rounds summary::after { content: '+'; font-family: var(--display); font-size: 18px; color: var(--muted); }
+        details.rounds[open] summary::after { content: '−'; }
+        .history { list-style: none; margin: 0; padding: 0 14px 8px; }
+        .history li { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+        .history .e { font-size: 1.5rem; }
+        .history .e.pair { font-size: 1.1rem; letter-spacing: -0.1em; white-space: nowrap; }
+        .history.duel li { grid-template-columns: 3.2rem 1fr auto; }
+        .history .d { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+        .history .p { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+        /* ---------- Confeti ---------- */
+        .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+        .confetti i { position: absolute; top: -20px; display: block; border-radius: 2px; animation: fall linear forwards; }
+
+        @keyframes fall {
+            0% { transform: translate3d(0, 0, 0) rotate(0); opacity: 1; }
+            100% { transform: translate3d(var(--dx), 105vh, 0) rotate(var(--rot)); opacity: .9; }
+        }
+
+        .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--bg); font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; z-index: 60; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 370px) {
+            .app { padding-left: 14px; padding-right: 14px; }
+            .logo-text { font-size: 15px; }
+            .modes { gap: 8px; }
+            .mode { padding: 14px 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
+
+    <style>.cg #btn-rank-home, .cg #live-today, .cg .home-side .side-card:first-child, .cg #rank-card, .cg #btn-share, .cg #btn-challenge, .cg #rank-dialog, .cg .nick-row, .cg #nick-area { display: none !important; } .cg .end-actions { grid-template-columns: 1fr !important; }</style>
+    <script>
+        window.GTM_CG = true;
+        document.documentElement.classList.add('cg');
+        window.gtmWhenReady = function (fn) { fn(); };
+    </script>
+</head>
+
+<body data-screen="home">
+    <div class="app">
+
+        <!-- ================= Inicio ================= -->
+        <section id="screen-home" class="screen">
+            <div class="topbar">
+                <div class="logo">
+                    <div class="logo-mark">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 0 0 6 0L7 7M17 7l-3 7a3 3 0 0 0 6 0l-3-7"></path></svg>
+                    </div>
+                    <span class="logo-text">Guess the Mass</span>
+                </div>
+                <div class="top-right">
+                    <div class="streak-chip" id="streak-chip">
+                        <svg class="flame" width="18" height="18" viewBox="0 0 24 24" fill="#FF4FA3" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"></path></svg>
+                        <span id="streak-text"></span>
+                    </div>
+                    <button type="button" class="icon-btn" id="btn-rank-home" data-i18n-aria="rankTitle">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="challenge-banner hidden" id="challenge-banner">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC6FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"></path></svg>
+                <p id="challenge-text"></p>
+                <button type="button" id="btn-accept" data-i18n="acceptChallenge"></button>
+            </div>
+
+            <div class="hero">
+                <div class="eyebrow" id="hero-label"></div>
+                <div class="hero-score" id="hero-score"></div>
+                <div class="hero-sub" id="hero-sub"></div>
+                <div class="level-row">
+                    <span class="level-name" id="level-name"></span>
+                    <span class="small-muted" id="level-xp"></span>
+                </div>
+                <div class="xp-bar"><span id="xp-fill" style="width:0%"></span></div>
+                <div class="small-muted" id="level-next" style="margin-top:8px"></div>
+            </div>
+
+            <button type="button" class="daily" id="btn-daily">
+                <span class="daily-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+                </span>
+                <span style="flex:1;min-width:0">
+                    <span class="daily-title" data-i18n="daily" style="display:block"></span>
+                    <span class="daily-desc" id="daily-desc" style="display:block"></span>
+                </span>
+                <span class="daily-time">
+                    <small data-i18n="endsIn"></small>
+                    <b id="daily-countdown">--:--:--</b>
+                </span>
+            </button>
+
+            <div class="live-today hidden" id="live-today"><span class="live-dot" aria-hidden="true"></span><span id="live-text"></span></div>
+
+            <div class="section-label" data-i18n="pickMode"></div>
+            <div class="modes">
+                <button type="button" class="mode" id="btn-classic">
+                    <span class="mode-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C6FF3D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="#C6FF3D"></circle></svg></span>
+                    <span class="mode-title" data-i18n="modeClassic"></span>
+                    <span class="mode-desc" data-i18n="modeClassicDesc"></span>
+                    <span class="mode-best" id="best-classic"></span>
+                </button>
+                <button type="button" class="mode duel" id="btn-duel">
+                    <span class="mode-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M3 9l18-3M6 8.5l-3 6a3 3 0 0 0 6 0l-3-6M18 6.5l-3 6a3 3 0 0 0 6 0l-3-6"></path></svg></span>
+                    <span class="mode-title" data-i18n="modeDuel"></span>
+                    <span class="mode-desc" data-i18n="modeDuelDesc"></span>
+                    <span class="mode-best" id="best-duel"></span>
+                </button>
+            </div>
+
+            <div class="chips" id="home-chips"></div>
+
+            <div class="grow"></div>
+
+            <button type="button" class="cta pulse" id="btn-play">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#0E0B1F" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"></path></svg>
+                <span id="play-text"></span>
+            </button>
+            <div class="caption" data-i18n="ctaCaption"></div>
+
+            <div class="settings">
+                <div class="seg" role="group" data-i18n-aria="unitsLabel">
+                    <button type="button" data-units="metric">kg</button>
+                    <button type="button" data-units="imperial">lb</button>
+                </div>
+                <div class="seg" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-lang="es" lang="es">ES</button>
+                    <button type="button" data-lang="en" lang="en">EN</button>
+                </div>
+                <button type="button" class="sound-btn" id="btn-sound" aria-pressed="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path id="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path></svg>
+                    <span data-i18n="sound"></span>
+                </button>
+            </div>
+
+            <aside class="home-side" aria-label="Guess the Mass">
+                <div class="side-card">
+                    <div class="side-head">
+                        <h2 data-i18n="sideTop"></h2>
+                        <button type="button" class="text-btn" id="side-rank-more" data-i18n="seeRank"></button>
+                    </div>
+                    <ol class="side-top" id="side-top"></ol>
+                </div>
+                <div class="side-card fact-card">
+                    <div class="eyebrow" data-i18n="sideFact"></div>
+                    <div class="fact-body" id="fact-body">
+                        <div class="fact-emoji" id="fact-emoji" aria-hidden="true"></div>
+                        <div class="fact-name" id="fact-name"></div>
+                        <div class="fact-weight" id="fact-weight"></div>
+                    </div>
+                    <p id="fact-text"></p>
+                </div>
+                <div class="side-card">
+                    <h2 data-i18n="sideHow"></h2>
+                    <ol class="side-steps">
+                        <li data-i18n="how1"></li>
+                        <li data-i18n="how2"></li>
+                        <li data-i18n="how3"></li>
+                    </ol>
+                </div>
+            </aside>
+
+            
+        </section>
+
+        <!-- ================= Partida: ¿Cuánto pesa? ================= -->
+        <section id="screen-game" class="screen hidden">
+            <div class="hud">
+                <button type="button" class="icon-btn" data-home data-i18n-aria="exit">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                </button>
+                <div class="segments" data-segments></div>
+                <div class="hud-score"><b data-score>0</b><small data-round></small></div>
+            </div>
+
+            <div class="strip">
+                <div class="pace" data-pace>
+                    <div class="eyebrow" data-i18n="pace"></div>
+                    <div class="pace-text" data-pace-text></div>
+                    <div class="pace-bar"><span class="fill" data-pace-fill style="width:0%"></span><span class="mark" data-pace-mark style="left:0%"></span></div>
+                </div>
+                <div class="combo" data-combo>
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"></path></svg>
+                    <b data-combo-n>×0</b>
+                    <small>COMBO</small>
+                </div>
+            </div>
+
+            <div class="stage" id="stage">
+                <div class="ring"></div>
+                <div class="pedestal"></div>
+                <div class="obj" id="obj-emoji"></div>
+            </div>
+            <div class="obj-name">
+                <h2 id="obj-name"></h2>
+                <p id="obj-desc"></p>
+            </div>
+
+            <!-- Fase: responder -->
+            <div id="guess-area" style="display:flex;flex-direction:column;gap:14px;flex:1">
+                <div class="readout-row">
+                    <div class="readout" id="guess-display">1 kg</div>
+                    <div class="seg" role="group" data-i18n-aria="unitsLabel">
+                        <button type="button" data-units="metric">kg</button>
+                        <button type="button" data-units="imperial">lb</button>
+                    </div>
+                </div>
+                <div class="ruler" id="ruler" tabindex="0" role="slider" data-i18n-aria="sliderLabel">
+                    <div class="ruler-strip" id="ruler-strip"></div>
+                    <div class="ruler-needle"></div>
+                    <div class="ruler-fade-l"></div>
+                    <div class="ruler-fade-r"></div>
+                </div>
+                <div class="ruler-hint" data-i18n="rulerHint"></div>
+                <div class="steps">
+                    <button type="button" data-mult="0.5">÷2</button>
+                    <button type="button" data-mult="0.9">−10%</button>
+                    <button type="button" data-mult="1.1">+10%</button>
+                    <button type="button" data-mult="2">×2</button>
+                </div>
+                <div class="manual">
+                    <label for="manual-num" data-i18n="typeIt"></label>
+                    <input type="number" id="manual-num" min="0" step="any" inputmode="decimal">
+                    <select id="manual-unit" data-i18n-aria="unit"></select>
+                </div>
+                <div class="grow"></div>
+                <button type="button" class="cta" id="btn-guess">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 0 0 6 0L7 7M17 7l-3 7a3 3 0 0 0 6 0l-3-7"></path></svg>
+                    <span data-i18n="weigh"></span>
+                </button>
+            </div>
+
+            <!-- Fase: resultado -->
+            <div id="result-area" class="result hidden" style="flex:1">
+                <div class="verdict-wrap"><div class="verdict" id="verdict"></div></div>
+                <div class="gain-row">
+                    <div class="gain" id="gain">+0</div>
+                    <div class="badges" id="gain-badges"></div>
+                </div>
+                <div class="compare">
+                    <div><div class="eyebrow" data-i18n="youSaid"></div><b id="cmp-guess"></b></div>
+                    <div class="real-c"><div class="eyebrow" data-i18n="realWeight"></div><b id="cmp-real"></b></div>
+                </div>
+                <div class="accuracy">
+                    <div class="accuracy-top"><span data-i18n="precision"></span><b id="acc-text"></b></div>
+                    <div class="accuracy-bar"><i id="acc-dot"></i></div>
+                </div>
+                <div class="ratio-text" id="ratio"></div>
+                <div class="fact">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7CC6FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"></path></svg>
+                    <span id="fact"></span>
+                </div>
+                <div class="grow"></div>
+                <div class="pace-line" data-pace-line></div>
+                <button type="button" class="cta" id="btn-next">
+                    <span data-next-text></span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= Partida: ¿Cuál pesa más? ================= -->
+        <section id="screen-duel" class="screen hidden">
+            <div class="hud">
+                <button type="button" class="icon-btn" data-home data-i18n-aria="exit">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                </button>
+                <div class="segments" data-segments></div>
+                <div class="hud-score"><b data-score>0</b><small data-round></small></div>
+            </div>
+
+            <div class="strip">
+                <div class="pace" data-pace>
+                    <div class="eyebrow" data-i18n="pace"></div>
+                    <div class="pace-text" data-pace-text></div>
+                    <div class="pace-bar"><span class="fill" data-pace-fill style="width:0%"></span><span class="mark" data-pace-mark style="left:0%"></span></div>
+                </div>
+                <div class="combo" data-combo>
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"></path></svg>
+                    <b data-combo-n>×0</b>
+                    <small>COMBO</small>
+                </div>
+            </div>
+
+            <div class="duel-title" id="duel-title">
+                <h1 data-i18n="modeDuel"></h1>
+                <p data-i18n="duelHint"></p>
+            </div>
+
+            <svg id="duel-svg" class="duel-balance" viewBox="0 0 400 290" role="img" data-i18n-aria="duelSvgLabel">
+                <ellipse cx="200" cy="276" rx="130" ry="10" fill="rgba(0,0,0,.35)"></ellipse>
+                <rect x="191" y="70" width="18" height="192" rx="7" fill="#FF4FA3"></rect>
+                <rect x="135" y="258" width="130" height="14" rx="7" fill="#F5F3FF"></rect>
+                <g id="d-ghost" class="d-ghost">
+                    <line x1="34" y1="70" x2="366" y2="70" stroke="#FF7A59" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"></line>
+                </g>
+                <g id="d-beam" class="d-beam">
+                    <rect x="28" y="65" width="344" height="10" rx="5" fill="#F5F3FF"></rect>
+                    <g id="d-pan-left" class="d-pan">
+                        <line x1="60" y1="70" x2="22" y2="176" stroke="#D9C8E6" stroke-width="2"></line>
+                        <line x1="60" y1="70" x2="98" y2="176" stroke="#D9C8E6" stroke-width="2"></line>
+                        <text id="d-emoji-left" x="60" y="170" text-anchor="middle" font-size="54"></text>
+                        <path d="M12 176 h96 a48 20 0 0 1 -96 0z" fill="#7CC6FE"></path>
+                    </g>
+                    <g id="d-pan-right" class="d-pan">
+                        <line x1="340" y1="70" x2="302" y2="176" stroke="#D9C8E6" stroke-width="2"></line>
+                        <line x1="340" y1="70" x2="378" y2="176" stroke="#D9C8E6" stroke-width="2"></line>
+                        <text id="d-emoji-right" x="340" y="170" text-anchor="middle" font-size="54"></text>
+                        <path d="M292 176 h96 a48 20 0 0 1 -96 0z" fill="#7CC6FE"></path>
+                    </g>
+                    <circle class="d-grip" cx="28" cy="70" r="11"></circle>
+                    <circle class="d-grip" cx="372" cy="70" r="11"></circle>
+                </g>
+                <circle cx="200" cy="70" r="13" fill="#C6FF3D" stroke="#0E0B1F" stroke-width="3"></circle>
+            </svg>
+
+            <div class="duel-names">
+                <div id="d-side-left"><b id="d-name-left"></b><span id="d-w-left" class="d-w"></span></div>
+                <div id="d-side-right"><b id="d-name-right"></b><span id="d-w-right" class="d-w"></span></div>
+            </div>
+
+            <div id="duel-guess-area" style="display:flex;flex-direction:column;gap:12px;flex:1">
+                <div class="duel-readout" id="duel-readout"></div>
+                <div class="tilt-row">
+                    <button type="button" class="tilt-step" id="duel-step-left" data-i18n-aria="duelStepLeft">◀</button>
+                    <div class="tilt-mid">
+                        <input type="range" class="tilt" id="duel-range" min="-100" max="100" step="1" value="0" data-i18n-aria="duelRangeLabel">
+                        <div class="tilt-labels"><span>×1000</span><span>×10</span><span>=</span><span>×10</span><span>×1000</span></div>
+                    </div>
+                    <button type="button" class="tilt-step" id="duel-step-right" data-i18n-aria="duelStepRight">▶</button>
+                </div>
+                <div class="manual">
+                    <label for="duel-num" data-i18n="typeIt"></label>
+                    <select id="duel-side" data-i18n-aria="duelSideLabel">
+                        <option value="0" id="duel-opt-none"></option>
+                        <option value="-1" id="duel-opt-left"></option>
+                        <option value="1" id="duel-opt-right"></option>
+                    </select>
+                    <span class="manual-amount">
+                        <b>×</b>
+                        <input type="number" id="duel-num" min="1" max="1000" step="any" inputmode="decimal" data-i18n-aria="duelNumLabel">
+                        <span data-i18n="duelSuffix"></span>
+                    </span>
+                </div>
+                <div class="grow"></div>
+                <button type="button" class="cta pink" id="duel-guess" disabled>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 0 0 6 0L7 7M17 7l-3 7a3 3 0 0 0 6 0l-3-7"></path></svg>
+                    <span data-i18n="weigh"></span>
+                </button>
+            </div>
+
+            <div id="duel-result" class="result hidden" style="flex:1">
+                <div class="verdict-wrap"><div class="verdict" id="duel-verdict"></div></div>
+                <div class="gain-row">
+                    <div class="gain" id="duel-gain">+0</div>
+                    <div class="badges" id="duel-badges"></div>
+                </div>
+                <div class="ratio-text" id="duel-ratio"></div>
+                <div class="duel-legend"><span class="ghost-key"></span><span data-i18n="duelGhost"></span></div>
+                <div class="grow"></div>
+                <div class="pace-line" data-pace-line></div>
+                <button type="button" class="cta pink" id="duel-next">
+                    <span data-next-text></span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= Fin de partida ================= -->
+        <section id="screen-end" class="screen hidden">
+            <div class="end-top">
+                <div class="end-badge" id="end-badge"></div>
+                <h1 class="end-score" id="end-score">0</h1>
+                <div class="end-sub" id="end-sub"></div>
+            </div>
+            <div class="squares" id="end-squares"></div>
+
+            <div class="note challenge hidden" id="end-challenge"></div>
+
+            <div class="rank-card hidden" id="rank-card" aria-live="polite"></div>
+
+            <div class="level-card">
+                <div class="level-card-top">
+                    <div class="trophy">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path></svg>
+                    </div>
+                    <div style="flex:1;min-width:0">
+                        <div class="eyebrow" id="end-level-eyebrow"></div>
+                        <h3 id="end-level-name"></h3>
+                    </div>
+                </div>
+                <div class="xp-bar" style="margin-top:12px"><span id="end-xp-fill" style="width:0%"></span></div>
+                <div class="small-muted" id="end-xp-text" style="margin-top:6px"></div>
+            </div>
+
+            <div class="stats">
+                <div><b id="st-nailed" style="color:var(--lime)">0</b><small data-i18n="stNailed"></small></div>
+                <div><b id="st-combo" style="color:var(--pink-soft)">×0</b><small data-i18n="stCombo"></small></div>
+                <div><b id="st-acc" style="color:var(--sky)">0 %</b><small data-i18n="stAcc"></small></div>
+            </div>
+
+            <div class="note streak" id="end-streak">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF4FA3" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"></path></svg>
+                <span id="end-streak-text"></span>
+            </div>
+
+            <details class="rounds">
+                <summary data-i18n="seeRounds"></summary>
+                <ul class="history" id="history"></ul>
+            </details>
+
+            <div class="grow"></div>
+
+            <button type="button" class="cta pulse" id="btn-again">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0B1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg>
+                <span data-i18n="again"></span>
+            </button>
+            <div class="end-actions">
+                <button type="button" class="ghost-btn" data-home><span data-i18n="home"></span></button>
+                <button type="button" class="ghost-btn" id="btn-challenge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"></path></svg>
+                    <span data-i18n="challengeFriend"></span>
+                </button>
+            </div>
+            <button type="button" class="text-btn" id="btn-share" data-i18n="share"></button>
+        </section>
+    </div>
+
+    <dialog class="rank-dialog" id="rank-dialog" aria-labelledby="rd-title">
+        <div class="rd-wrap">
+            <div class="rd-top">
+                <h2 id="rd-title" data-i18n="rankTitle"></h2>
+                <button type="button" class="icon-btn" id="rd-close" data-i18n-aria="close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                </button>
+            </div>
+            <div class="rd-tabs">
+                <div class="seg" role="group" id="rd-mode">
+                    <button type="button" data-rd-mode="classic" data-i18n="modeClassic"></button>
+                    <button type="button" data-rd-mode="duel" data-i18n="modeDuel"></button>
+                </div>
+                <div class="seg" role="group" id="rd-scope">
+                    <button type="button" data-rd-scope="all" data-i18n="tabAll"></button>
+                    <button type="button" data-rd-scope="daily" data-i18n="tabToday"></button>
+                </div>
+            </div>
+            <ol class="rd-list" id="rd-list"></ol>
+            <div class="rank-muted" id="rd-foot"></div>
+        </div>
+    </dialog>
+
+    <div class="floaters" id="floaters" aria-hidden="true"></div>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    
+
+    <script>
+        window.gtmBoot = function () {
+            // Pesos en gramos (valores medios aproximados). [nombre, descripción, dato curioso]
+            const ITEMS = [
+                { e: '🐜', g: 0.003, es: ['Hormiga', 'Una hormiga obrera común', 'Puede cargar entre 10 y 50 veces su propio peso.'], en: ['Ant', 'A common worker ant', 'It can carry 10 to 50 times its own weight.'] },
+                { e: '🐝', g: 0.1, es: ['Abeja', 'Una abeja obrera', 'Necesitarías unas 10.000 abejas para llegar a {w:1000}.'], en: ['Bee', 'A worker honeybee', 'You would need about 10,000 bees to reach {w:1000}.'] },
+                { e: '📎', g: 1, es: ['Clip', 'Un clip metálico normal', 'Un clip pesa más o menos lo mismo que un billete.'], en: ['Paper clip', 'A regular metal paper clip', 'A paper clip weighs about the same as a banknote.'] },
+                { e: '✏️', g: 6, es: ['Lápiz', 'Un lápiz de madera nuevo', 'Con un solo lápiz se puede trazar una línea de unos 50 km.'], en: ['Pencil', 'A new wooden pencil', 'A single pencil can draw a line about 50 km long.'] },
+                { e: '🪙', g: 7.5, es: ['Moneda de 1 €', 'Una moneda de euro', 'Mide 23,25 mm de diámetro y es bimetálica.'], en: ['1 € coin', 'A one-euro coin', 'It is 23.25 mm across and made of two metals.'] },
+                { e: '🍓', g: 12, es: ['Fresa', 'Una fresa mediana', 'Es la única fruta con las semillas por fuera (unas 200).'], en: ['Strawberry', 'A medium strawberry', 'It wears its seeds on the outside — about 200 of them.'] },
+                { e: '🐁', g: 20, es: ['Ratón', 'Un ratón doméstico adulto', 'Su corazón late unas 600 veces por minuto.'], en: ['Mouse', 'An adult house mouse', 'Its heart beats about 600 times a minute.'] },
+                { e: '🎾', g: 58, es: ['Pelota de tenis', 'Reglamentaria', 'El reglamento exige entre {w:56} y {w:59.4}.'], en: ['Tennis ball', 'Official size', 'The rules require between {w:56} and {w:59.4}.'] },
+                { e: '🥚', g: 60, es: ['Huevo', 'Un huevo de gallina talla M', 'La cáscara supone alrededor del 10 % de su peso.'], en: ['Egg', 'A medium hen’s egg', 'The shell is about 10% of its weight.'] },
+                { e: '🍩', g: 60, es: ['Dónut', 'Un dónut glaseado', 'Más o menos lo mismo que un huevo.'], en: ['Doughnut', 'A glazed doughnut', 'About the same as an egg.'] },
+                { e: '🍌', g: 120, es: ['Plátano', 'Un plátano mediano, con piel', 'La piel es alrededor de un tercio del peso.'], en: ['Banana', 'A medium banana, with peel', 'The peel is about a third of the weight.'] },
+                { e: '🍎', g: 180, es: ['Manzana', 'Una manzana mediana', 'Un 25 % de su volumen es aire: por eso flota.'], en: ['Apple', 'A medium apple', 'About 25% of its volume is air — that’s why it floats.'] },
+                { e: '📱', g: 190, es: ['Smartphone', 'Un móvil actual de gama media', 'Los primeros móviles de los 80 pesaban casi {w:1000}.'], en: ['Smartphone', 'A current mid-range phone', 'The first mobile phones in the 80s weighed almost {w:1000}.'] },
+                { e: '🥖', g: 250, es: ['Barra de pan', 'Una barra de pan normal', 'La barra estándar en España ronda los {w:250}.'], en: ['Baguette', 'A regular baguette', 'A standard French baguette weighs about {w:250}.'] },
+                { e: '🍔', g: 250, es: ['Hamburguesa', 'Una hamburguesa completa de restaurante', 'La carne sola suele pesar entre {w:120} y {w:180}.'], en: ['Burger', 'A full restaurant burger', 'The patty alone is usually {w:120} to {w:180}.'] },
+                { e: '🫀', g: 300, es: ['Corazón humano', 'De un adulto', 'Bombea unos 7.000 litros de sangre al día.'], en: ['Human heart', 'An adult’s', 'It pumps about 7,000 litres of blood a day.'] },
+                { e: '👟', g: 300, es: ['Zapatilla deportiva', 'Una sola zapatilla de running', 'Las de competición pueden bajar de {w:200}.'], en: ['Sneaker', 'A single running shoe', 'Racing shoes can weigh under {w:200}.'] },
+                { e: '⚽', g: 430, es: ['Balón de fútbol', 'Reglamentario, talla 5', 'La FIFA exige entre {w:410} y {w:450}.'], en: ['Soccer ball', 'Official size 5', 'FIFA requires between {w:410} and {w:450}.'] },
+                { e: '🍕', g: 550, es: ['Pizza', 'Una pizza mediana entera', 'Una porción de 8 ronda los {w:70}.'], en: ['Pizza', 'A whole medium pizza', 'One of 8 slices is about {w:70}.'] },
+                { e: '🔨', g: 600, es: ['Martillo', 'Un martillo de carpintero', 'La cabeza concentra casi todo el peso.'], en: ['Hammer', 'A claw hammer', 'Almost all the weight is in the head.'] },
+                { e: '🏀', g: 620, es: ['Balón de baloncesto', 'Reglamentario, talla 7', 'Pesa un 45 % más que uno de fútbol.'], en: ['Basketball', 'Official size 7', 'It weighs 45% more than a soccer ball.'] },
+                { e: '🦆', g: 1200, es: ['Pato', 'Un ánade real adulto', 'Pesa más o menos lo mismo que un cerebro humano.'], en: ['Duck', 'An adult mallard', 'It weighs about the same as a human brain.'] },
+                { e: '🧠', g: 1400, es: ['Cerebro humano', 'De un adulto', 'Solo es el 2 % del peso corporal, pero gasta el 20 % de la energía.'], en: ['Human brain', 'An adult’s', 'Just 2% of body weight, but it burns 20% of the energy.'] },
+                { e: '🍍', g: 1500, es: ['Piña', 'Una piña mediana', 'Una planta tarda unos 2 años en dar una sola piña.'], en: ['Pineapple', 'A medium pineapple', 'A plant takes about 2 years to grow a single pineapple.'] },
+                { e: '💻', g: 1800, es: ['Portátil', 'Un portátil de 15 pulgadas', 'Los ultraligeros bajan de {w:1000}.'], en: ['Laptop', 'A 15-inch laptop', 'Ultralight models weigh under {w:1000}.'] },
+                { e: '🎸', g: 1600, es: ['Guitarra acústica', 'Una guitarra española', 'Casi todo es madera hueca: por eso pesa tan poco.'], en: ['Acoustic guitar', 'A classical guitar', 'It’s mostly hollow wood, which is why it’s so light.'] },
+                { e: '🐔', g: 2200, es: ['Gallina', 'Una gallina ponedora adulta', 'Pone unos 300 huevos al año.'], en: ['Hen', 'An adult laying hen', 'She lays about 300 eggs a year.'] },
+                { e: '🧱', g: 3000, es: ['Ladrillo', 'Un ladrillo macizo', 'Los ladrillos huecos pesan menos de la mitad.'], en: ['Brick', 'A solid brick', 'Hollow bricks weigh less than half as much.'] },
+                { e: '🐈', g: 4500, es: ['Gato', 'Un gato doméstico adulto', 'Duerme entre 12 y 16 horas al día.'], en: ['Cat', 'An adult house cat', 'It sleeps 12 to 16 hours a day.'] },
+                { e: '🍉', g: 6000, es: ['Sandía', 'Una sandía mediana', 'Más del 90 % de su peso es agua.'], en: ['Watermelon', 'A medium watermelon', 'Over 90% of its weight is water.'] },
+                { e: '🚲', g: 14000, es: ['Bicicleta', 'Una bici de paseo', 'Una bici de carretera profesional pesa unos {w:7000}.'], en: ['Bicycle', 'A city bike', 'A pro road bike weighs about {w:7000}.'] },
+                { e: '🐧', g: 30000, es: ['Pingüino emperador', 'Un adulto', 'Es el pingüino más grande: mide más de 1 m.'], en: ['Emperor penguin', 'An adult', 'The largest penguin: over 1 m tall.'] },
+                { e: '🐕', g: 30000, es: ['Labrador', 'Un labrador retriever adulto', 'Es una de las razas más populares del mundo.'], en: ['Labrador', 'An adult Labrador retriever', 'One of the most popular breeds in the world.'] },
+                { e: '🧍', g: 70000, es: ['Persona adulta', 'Peso medio de un adulto', 'Alrededor del 60 % es agua.'], en: ['Adult human', 'Average adult weight', 'About 60% of it is water.'] },
+                { e: '🦍', g: 160000, es: ['Gorila', 'Un gorila macho adulto', 'Es unas 10 veces más fuerte que una persona.'], en: ['Gorilla', 'An adult male gorilla', 'About 10 times stronger than a person.'] },
+                { e: '🏍️', g: 190000, es: ['Moto', 'Una moto de calle de media cilindrada', 'Las grandes turísticas superan los {w:400000}.'], en: ['Motorcycle', 'A mid-size street bike', 'Big touring bikes go over {w:400000}.'] },
+                { e: '🐢', g: 250000, es: ['Tortuga gigante', 'De las Galápagos, adulta', 'Pueden vivir más de 150 años.'], en: ['Giant tortoise', 'An adult Galápagos tortoise', 'They can live more than 150 years.'] },
+                { e: '🎹', g: 450000, es: ['Piano de cola', 'Un piano de cola de concierto', 'Tiene más de 200 cuerdas tensadas.'], en: ['Grand piano', 'A concert grand piano', 'It has more than 200 tensioned strings.'] },
+                { e: '🐻‍❄️', g: 450000, es: ['Oso polar', 'Un macho adulto', 'Bajo su pelo blanco, la piel es negra.'], en: ['Polar bear', 'An adult male', 'Under its white fur, its skin is black.'] },
+                { e: '🐎', g: 500000, es: ['Caballo', 'Un caballo adulto', 'Puede dormir de pie gracias a un "bloqueo" de las patas.'], en: ['Horse', 'An adult horse', 'It can sleep standing up by “locking” its legs.'] },
+                { e: '🐄', g: 650000, es: ['Vaca', 'Una vaca lechera adulta', 'Bebe unos 100 litros de agua al día.'], en: ['Cow', 'An adult dairy cow', 'She drinks about 100 litres of water a day.'] },
+                { e: '🏎️', g: 798000, es: ['Coche de Fórmula 1', 'Con el piloto dentro', 'Es el peso mínimo que fija el reglamento.'], en: ['Formula 1 car', 'With the driver inside', 'That’s the minimum weight set by the rules.'] },
+                { e: '🦈', g: 1100000, es: ['Tiburón blanco', 'Un adulto', 'Puede oler una gota de sangre a 500 m.'], en: ['Great white shark', 'An adult', 'It can smell a drop of blood 500 m away.'] },
+                { e: '🦒', g: 1200000, es: ['Jirafa', 'Un macho adulto', 'Su cuello tiene solo 7 vértebras, como el tuyo.'], en: ['Giraffe', 'An adult male', 'Its neck has just 7 vertebrae — same as yours.'] },
+                { e: '🚗', g: 1300000, es: ['Coche', 'Un utilitario compacto', 'Un coche eléctrico similar pesa unos {w:300000} más.'], en: ['Car', 'A compact hatchback', 'A similar electric car weighs about {w:300000} more.'] },
+                { e: '🦛', g: 1500000, es: ['Hipopótamo', 'Un adulto', 'A pesar de su peso, corre a 30 km/h.'], en: ['Hippo', 'An adult', 'Despite its weight, it runs at 30 km/h.'] },
+                { e: '🦏', g: 2300000, es: ['Rinoceronte', 'Un rinoceronte blanco adulto', 'Su cuerno está hecho de queratina, como tus uñas.'], en: ['Rhino', 'An adult white rhino', 'Its horn is made of keratin, like your nails.'] },
+                { e: '🚜', g: 5000000, es: ['Tractor', 'Un tractor agrícola mediano', 'Las ruedas traseras pueden pesar {w:300000} cada una.'], en: ['Tractor', 'A mid-size farm tractor', 'Each rear wheel can weigh {w:300000}.'] },
+                { e: '🐘', g: 6000000, es: ['Elefante africano', 'Un macho adulto', 'Es el animal terrestre más pesado.'], en: ['African elephant', 'An adult male', 'The heaviest land animal.'] },
+                { e: '🚌', g: 12000000, es: ['Autobús', 'Un autobús urbano vacío', 'Lleno de gente puede superar las {w:18000000}.'], en: ['Bus', 'An empty city bus', 'Packed with people it can top {w:18000000}.'] },
+                { e: '✈️', g: 42000000, es: ['Avión Airbus A320', 'Vacío, sin pasajeros ni combustible', 'Al despegar puede llegar a {w:78000000}.'], en: ['Airbus A320 plane', 'Empty, no passengers or fuel', 'At take-off it can reach {w:78000000}.'] },
+                { e: '🐋', g: 150000000, es: ['Ballena azul', 'Una adulta', 'Es el animal más pesado que ha existido nunca.'], en: ['Blue whale', 'An adult', 'The heaviest animal that has ever lived.'] },
+                { e: '🦟', g: 0.0025, es: ['Mosquito', 'Un mosquito hembra en ayunas', 'Puede beber hasta el triple de su peso en sangre.'], en: ['Mosquito', 'A female mosquito before feeding', 'It can drink up to three times its own weight in blood.'] },
+                { e: '🐞', g: 0.02, es: ['Mariquita', 'Una mariquita de siete puntos', 'Puede comerse unos 5.000 pulgones a lo largo de su vida.'], en: ['Ladybird', 'A seven-spot ladybird', 'It can eat around 5,000 aphids in its lifetime.'] },
+                { e: '🍚', g: 0.025, es: ['Grano de arroz', 'Un solo grano de arroz crudo', 'En {w:1000} de arroz hay unos 40.000 granos.'], en: ['Grain of rice', 'A single uncooked grain of rice', 'There are about 40,000 grains in {w:1000} of rice.'] },
+                { e: '💎', g: 0.2, es: ['Diamante de 1 quilate', 'Un diamante tallado de un quilate', 'El quilate viene de las semillas de algarrobo que se usaban como pesa.'], en: ['1-carat diamond', 'A cut one-carat diamond', 'The carat comes from carob seeds once used as weights.'] },
+                { e: '🦋', g: 0.5, es: ['Mariposa monarca', 'Una mariposa monarca adulta', 'Migra hasta 4.000 km entre Canadá y México.'], en: ['Monarch butterfly', 'An adult monarch butterfly', 'It migrates up to 4,000 km between Canada and Mexico.'] },
+                { e: '🏓', g: 2.7, es: ['Pelota de ping-pong', 'Una pelota reglamentaria', 'Desde el año 2000 mide 40 mm; antes medía 38 mm.'], en: ['Ping-pong ball', 'An official ball', 'Since 2000 it has been 40 mm across; before that it was 38 mm.'] },
+                { e: '🎈', g: 3, es: ['Globo de fiesta', 'Un globo de látex inflado', 'El helio pesa unas 7 veces menos que el aire.'], en: ['Party balloon', 'An inflated latex balloon', 'Helium is about 7 times lighter than air.'] },
+                { e: '💍', g: 4, es: ['Anillo de oro', 'Una alianza de oro sencilla', 'Todo el oro extraído en la historia cabría en un cubo de unos 22 m de lado.'], en: ['Gold ring', 'A plain gold wedding band', 'All the gold ever mined would fit in a cube about 22 m on each side.'] },
+                { e: '🎲', g: 4.5, es: ['Dado', 'Un dado de seis caras normal', 'Las caras opuestas siempre suman 7.'], en: ['Die', 'A regular six-sided die', 'Opposite faces always add up to 7.'] },
+                { e: '🦇', g: 5, es: ['Murciélago enano', 'Un murciélago común de ciudad', 'Puede comerse unos 3.000 mosquitos en una sola noche.'], en: ['Pipistrelle bat', 'A common town bat', 'It can eat about 3,000 mosquitoes in a single night.'] },
+                { e: '💳', g: 5.5, es: ['Tarjeta de crédito', 'Una tarjeta de plástico', 'Mide 85,6 × 54 mm en todo el mundo.'], en: ['Credit card', 'A plastic card', 'It measures 85.6 × 54 mm all over the world.'] },
+                { e: '🦎', g: 7, es: ['Lagartija', 'Una lagartija de pared adulta', 'Puede soltar la cola para escapar, y le vuelve a crecer.'], en: ['Wall lizard', 'An adult wall lizard', 'It can drop its tail to escape, and the tail grows back.'] },
+                { e: '🌰', g: 9, es: ['Castaña', 'Una castaña asada', 'Fue un alimento básico en Europa antes de que llegara la patata.'], en: ['Chestnut', 'A roasted chestnut', 'It was a staple food in Europe before the potato arrived.'] },
+                { e: '🐌', g: 10, es: ['Caracol', 'Un caracol de jardín', 'Tiene miles de dientes diminutos.'], en: ['Snail', 'A garden snail', 'It has thousands of tiny teeth.'] },
+                { e: '🔑', g: 11, es: ['Llave de casa', 'Una llave de puerta de latón', 'El latón es una mezcla de cobre y zinc.'], en: ['House key', 'A brass door key', 'Brass is a mix of copper and zinc.'] },
+                { e: '🪥', g: 18, es: ['Cepillo de dientes', 'Un cepillo manual', 'Los dentistas recomiendan cambiarlo cada tres meses.'], en: ['Toothbrush', 'A manual toothbrush', 'Dentists recommend replacing it every three months.'] },
+                { e: '🔋', g: 23, es: ['Pila AA', 'Una pila alcalina normal', 'Da 1,5 voltios, como las AAA, que son más pequeñas.'], en: ['AA battery', 'A regular alkaline battery', 'It gives 1.5 volts, the same as the smaller AAA.'] },
+                { e: '👓', g: 25, es: ['Gafas', 'Unas gafas graduadas', 'Las primeras gafas aparecieron en Italia hacia el año 1290.'], en: ['Glasses', 'A pair of prescription glasses', 'The first eyeglasses appeared in Italy around 1290.'] },
+                { e: '🐸', g: 25, es: ['Rana', 'Una rana común adulta', 'Absorbe agua por la piel: no necesita beber.'], en: ['Frog', 'An adult common frog', 'It absorbs water through its skin, so it never needs to drink.'] },
+                { e: '🐦', g: 30, es: ['Gorrión', 'Un gorrión común', 'Lleva miles de años viviendo cerca de las personas.'], en: ['Sparrow', 'A house sparrow', 'It has lived alongside people for thousands of years.'] },
+                { e: '⌚', g: 40, es: ['Reloj inteligente', 'Un smartwatch de pulsera', 'Mide el pulso con luz verde, que la sangre absorbe.'], en: ['Smartwatch', 'A wrist smartwatch', 'It measures your pulse with green light, which blood absorbs.'] },
+                { e: '⛳', g: 45.9, es: ['Pelota de golf', 'Una pelota reglamentaria', 'Tiene entre 300 y 500 hoyuelos para volar más lejos.'], en: ['Golf ball', 'An official ball', 'It has 300 to 500 dimples to help it fly further.'] },
+                { e: '🕷️', g: 50, es: ['Tarántula', 'Una tarántula adulta', 'Las hembras pueden vivir más de 20 años.'], en: ['Tarantula', 'An adult tarantula', 'Females can live for more than 20 years.'] },
+                { e: '🥐', g: 55, es: ['Cruasán', 'Un cruasán de panadería', 'Su antepasado es el kipferl austriaco.'], en: ['Croissant', 'A bakery croissant', 'Its ancestor is the Austrian kipferl.'] },
+                { e: '🥕', g: 70, es: ['Zanahoria', 'Una zanahoria mediana', 'Las primeras zanahorias cultivadas eran moradas o amarillas.'], en: ['Carrot', 'A medium carrot', 'The first cultivated carrots were purple or yellow.'] },
+                { e: '🥝', g: 75, es: ['Kiwi', 'Un kiwi mediano', 'Tiene más vitamina C que una naranja del mismo peso.'], en: ['Kiwi fruit', 'A medium kiwi', 'It has more vitamin C than the same weight of orange.'] },
+                { e: '🍋', g: 100, es: ['Limón', 'Un limón mediano', 'Un limonero puede dar fruta durante todo el año.'], en: ['Lemon', 'A medium lemon', 'A lemon tree can bear fruit all year round.'] },
+                { e: '🍫', g: 100, es: ['Tableta de chocolate', 'Una tableta normal', 'Los aztecas usaban los granos de cacao como moneda.'], en: ['Chocolate bar', 'A standard bar', 'The Aztecs used cocoa beans as money.'] },
+                { e: '🧻', g: 110, es: ['Rollo de papel higiénico', 'Un rollo normal', 'El papel higiénico en rollo se empezó a vender hacia 1890.'], en: ['Toilet roll', 'A regular roll', 'Toilet paper on a roll went on sale around 1890.'] },
+                { e: '🐹', g: 130, es: ['Hámster', 'Un hámster sirio adulto', 'Puede correr varios kilómetros cada noche en su rueda.'], en: ['Hamster', 'An adult Syrian hamster', 'It can run several kilometres a night on its wheel.'] },
+                { e: '🥔', g: 150, es: ['Patata', 'Una patata mediana', 'Llegó a Europa desde los Andes en el siglo XVI.'], en: ['Potato', 'A medium potato', 'It reached Europe from the Andes in the 16th century.'] },
+                { e: '🥑', g: 170, es: ['Aguacate', 'Un aguacate Hass', 'Para los botánicos es una baya.'], en: ['Avocado', 'A Hass avocado', 'Botanically, it is a berry.'] },
+                { e: '🍊', g: 200, es: ['Naranja', 'Una naranja de zumo grande', 'España es el mayor exportador de naranjas del mundo.'], en: ['Orange', 'A large juicing orange', 'Spain is the world\'s largest orange exporter.'] },
+                { e: '🧸', g: 250, es: ['Osito de peluche', 'Un peluche mediano', 'Se llama «Teddy» por el presidente Theodore Roosevelt.'], en: ['Teddy bear', 'A medium soft toy', 'It is named after President Theodore Roosevelt.'] },
+                { e: '🎧', g: 250, es: ['Auriculares de diadema', 'Unos auriculares grandes', 'Los primeros auriculares los usaban las telefonistas.'], en: ['Headphones', 'A pair of over-ear headphones', 'The first headphones were used by telephone operators.'] },
+                { e: '🎮', g: 280, es: ['Mando de consola', 'Un mando inalámbrico', 'Vibra gracias a pequeños motores con un peso descentrado.'], en: ['Game controller', 'A wireless controller', 'It vibrates thanks to small motors with off-centre weights.'] },
+                { e: '🐿️', g: 300, es: ['Ardilla roja', 'Una ardilla adulta', 'Olvida dónde entierra muchas bellotas, y así planta árboles.'], en: ['Red squirrel', 'An adult squirrel', 'It forgets where it buries many acorns, and so plants trees.'] },
+                { e: '☂️', g: 400, es: ['Paraguas', 'Un paraguas largo', 'En el siglo XVIII, en Inglaterra, se consideraba cosa de mujeres.'], en: ['Umbrella', 'A full-length umbrella', 'In 18th-century England it was seen as something only women carried.'] },
+                { e: '🎻', g: 450, es: ['Violín', 'Un violín sin estuche', 'Un Stradivarius puede costar más de 10 millones de euros.'], en: ['Violin', 'A violin without its case', 'A Stradivarius can sell for more than 10 million euros.'] },
+                { e: '🍇', g: 500, es: ['Racimo de uvas', 'Un racimo grande', 'Con algo más de {w:1000} de uva se hace una botella de vino.'], en: ['Bunch of grapes', 'A large bunch', 'A bottle of wine takes just over {w:1000} of grapes.'] },
+                { e: '🥇', g: 529, es: ['Medalla de oro olímpica', 'Una medalla de París 2024', 'Casi toda es de plata: solo lleva unos {w:6} de oro.'], en: ['Olympic gold medal', 'A Paris 2024 medal', 'It is almost all silver: there is only about {w:6} of gold.'] },
+                { e: '📕', g: 600, es: ['Novela de tapa dura', 'Un libro de unas 400 páginas', 'El papel de un libro suele pesar unos {w:80} por metro cuadrado.'], en: ['Hardback novel', 'A book of about 400 pages', 'Book paper usually weighs about {w:80} per square metre.'] },
+                { e: '🦞', g: 700, es: ['Bogavante', 'Un bogavante europeo', 'Su sangre es azulada porque lleva cobre.'], en: ['Lobster', 'A European lobster', 'Its blood is bluish because it contains copper.'] },
+                { e: '🥥', g: 700, es: ['Coco', 'Un coco sin la fibra exterior', 'Puede flotar en el mar y cruzar océanos antes de germinar.'], en: ['Coconut', 'A coconut without its outer husk', 'It can float across oceans before sprouting.'] },
+                { e: '📷', g: 800, es: ['Cámara réflex', 'Una réflex con su objetivo', '«Réflex» viene del espejo que refleja la imagen hacia el visor.'], en: ['DSLR camera', 'A DSLR with its lens', '"Reflex" comes from the mirror that reflects the image into the viewfinder.'] },
+                { e: '🦔', g: 800, es: ['Erizo', 'Un erizo europeo adulto', 'Tiene entre 5.000 y 7.000 púas.'], en: ['Hedgehog', 'An adult European hedgehog', 'It has between 5,000 and 7,000 spines.'] },
+                { e: '🎺', g: 1000, es: ['Trompeta', 'Una trompeta sin estuche', 'Si estiraras su tubo, mediría unos 1,4 m.'], en: ['Trumpet', 'A trumpet without its case', 'If you straightened its tubing, it would be about 1.4 m long.'] },
+                { e: '🥛', g: 1030, es: ['Litro de leche', 'Un brik de un litro, solo el contenido', 'Pesa algo más que un litro de agua por las proteínas y minerales disueltos.'], en: ['Litre of milk', 'One litre of milk, contents only', 'It weighs a bit more than a litre of water because of its dissolved proteins and minerals.'] },
+                { e: '🐇', g: 2000, es: ['Conejo', 'Un conejo doméstico', 'Sus dientes no paran de crecer en toda su vida.'], en: ['Rabbit', 'A pet rabbit', 'Its teeth never stop growing.'] },
+                { e: '🛹', g: 2300, es: ['Monopatín', 'Un skate completo', 'Lo inventaron surfistas de California en los años 50.'], en: ['Skateboard', 'A complete skateboard', 'It was invented by Californian surfers in the 1950s.'] },
+                { e: '🦉', g: 2500, es: ['Búho real', 'Un búho real adulto', 'Puede girar la cabeza unos 270 grados.'], en: ['Eagle owl', 'An adult eagle owl', 'It can turn its head about 270 degrees.'] },
+                { e: '🐙', g: 3000, es: ['Pulpo', 'Un pulpo común', 'Tiene tres corazones y la sangre azul.'], en: ['Octopus', 'A common octopus', 'It has three hearts and blue blood.'] },
+                { e: '🧀', g: 3000, es: ['Queso manchego', 'Un queso entero curado', 'Solo puede hacerse con leche de oveja manchega.'], en: ['Manchego cheese', 'A whole cured wheel', 'It can only be made with milk from Manchega sheep.'] },
+                { e: '🦩', g: 3500, es: ['Flamenco', 'Un flamenco común adulto', 'Es rosa por los pigmentos de lo que come.'], en: ['Flamingo', 'An adult greater flamingo', 'It is pink because of pigments in its food.'] },
+                { e: '🎃', g: 4000, es: ['Calabaza', 'Una calabaza de Halloween', 'La más pesada del mundo superó los {w:1247000}.'], en: ['Pumpkin', 'A Halloween pumpkin', 'The heaviest ever topped {w:1247000}.'] },
+                { e: '🦅', g: 4000, es: ['Águila real', 'Un águila real adulta', 'Puede ver una liebre a más de 3 km.'], en: ['Golden eagle', 'An adult golden eagle', 'It can spot a hare more than 3 km away.'] },
+                { e: '🪑', g: 5000, es: ['Silla de comedor', 'Una silla de madera', 'Los egipcios ya usaban sillas hace más de 4.000 años.'], en: ['Dining chair', 'A wooden chair', 'Egyptians were using chairs more than 4,000 years ago.'] },
+                { e: '🏆', g: 6175, es: ['Copa del Mundo', 'El trofeo del Mundial de fútbol', 'Es de oro de 18 quilates y mide 36,8 cm.'], en: ['World Cup trophy', 'The FIFA World Cup trophy', 'It is made of 18-carat gold and stands 36.8 cm tall.'] },
+                { e: '🎳', g: 6500, es: ['Bola de bolos', 'Una bola de bolera', 'Las más pesadas permitidas son de {w:7257}.'], en: ['Bowling ball', 'A bowling alley ball', 'The heaviest allowed is {w:7257}.'] },
+                { e: '🦊', g: 6500, es: ['Zorro', 'Un zorro rojo adulto', 'Usa más de 20 sonidos distintos para comunicarse.'], en: ['Fox', 'An adult red fox', 'It uses more than 20 different sounds to communicate.'] },
+                { e: '🦃', g: 9000, es: ['Pavo', 'Un pavo de granja', 'Los pavos salvajes sí pueden volar.'], en: ['Turkey', 'A farm turkey', 'Wild turkeys can actually fly.'] },
+                { e: '🧳', g: 10000, es: ['Maleta de cabina', 'Una maleta de mano bien llena', 'La maleta con ruedas no se inventó hasta 1970.'], en: ['Cabin suitcase', 'A well-packed carry-on', 'The wheeled suitcase was not invented until 1970.'] },
+                { e: '🦢', g: 10000, es: ['Cisne', 'Un cisne vulgar adulto', 'Es una de las aves voladoras más pesadas.'], en: ['Swan', 'An adult mute swan', 'It is one of the heaviest flying birds.'] },
+                { e: '🛴', g: 12000, es: ['Patinete eléctrico', 'Un patinete de ciudad', 'En ciudad suelen estar limitados a 25 km/h.'], en: ['E-scooter', 'A city e-scooter', 'In cities they are usually limited to 25 km/h.'] },
+                { e: '📺', g: 17000, es: ['Televisor de 55"', 'Una tele plana con su pie', 'Una tele de tubo de 32" pesaba más de {w:50000}.'], en: ['55" TV', 'A flat-screen TV with its stand', 'A 32" tube TV weighed more than {w:50000}.'] },
+                { e: '🛞', g: 20000, es: ['Rueda de coche', 'Llanta y neumático', 'John Dunlop patentó el neumático con aire en 1888 para la bici de su hijo.'], en: ['Car wheel', 'Rim and tyre', 'John Dunlop patented the air-filled tyre in 1888 for his son\'s bike.'] },
+                { e: '🏋️', g: 20000, es: ['Barra olímpica', 'La barra de halterofilia masculina, sin discos', 'La de mujeres pesa {w:15000}.'], en: ['Olympic barbell', 'The men\'s weightlifting bar, no plates', 'The women\'s bar weighs {w:15000}.'] },
+                { e: '🛏️', g: 25000, es: ['Colchón', 'Un colchón de matrimonio', 'Pasamos casi un tercio de la vida durmiendo.'], en: ['Mattress', 'A double mattress', 'We spend almost a third of our lives asleep.'] },
+                { e: '🐺', g: 35000, es: ['Lobo ibérico', 'Un lobo macho adulto', 'Su aullido se oye a 10 km de distancia.'], en: ['Iberian wolf', 'An adult male wolf', 'Its howl can be heard 10 km away.'] },
+                { e: '🐍', g: 40000, es: ['Pitón birmana', 'Una pitón adulta', 'Se traga a sus presas enteras.'], en: ['Burmese python', 'An adult python', 'It swallows its prey whole.'] },
+                { e: '🐐', g: 55000, es: ['Cabra', 'Una cabra doméstica adulta', 'Tiene las pupilas rectangulares.'], en: ['Goat', 'An adult domestic goat', 'It has rectangular pupils.'] },
+                { e: '🐑', g: 60000, es: ['Oveja', 'Una oveja adulta', 'Da unos {w:4000} de lana al año.'], en: ['Sheep', 'An adult sheep', 'It gives about {w:4000} of wool a year.'] },
+                { e: '🐗', g: 80000, es: ['Jabalí', 'Un jabalí macho', 'Todos los cerdos domésticos descienden de él.'], en: ['Wild boar', 'An adult male boar', 'All domestic pigs descend from it.'] },
+                { e: '🦘', g: 85000, es: ['Canguro rojo', 'Un canguro macho', 'Puede saltar casi 9 metros de un brinco.'], en: ['Red kangaroo', 'An adult male kangaroo', 'It can cover almost 9 metres in a single bound.'] },
+                { e: '🐼', g: 100000, es: ['Panda gigante', 'Un panda adulto', 'Pasa hasta 14 horas al día comiendo bambú.'], en: ['Giant panda', 'An adult panda', 'It spends up to 14 hours a day eating bamboo.'] },
+                { e: '🐖', g: 110000, es: ['Cerdo', 'Un cerdo de granja adulto', 'No puede sudar: se revuelca en el barro para refrescarse.'], en: ['Pig', 'An adult farm pig', 'It cannot sweat, so it rolls in mud to cool down.'] },
+                { e: '🦌', g: 150000, es: ['Ciervo', 'Un ciervo macho adulto', 'Las cuernas se le caen y le vuelven a crecer cada año.'], en: ['Red deer', 'An adult stag', 'It sheds its antlers and grows new ones every year.'] },
+                { e: '🦁', g: 180000, es: ['León', 'Un león macho adulto', 'Su rugido se oye a unos 8 km.'], en: ['Lion', 'An adult male lion', 'Its roar can be heard about 8 km away.'] },
+                { e: '🐬', g: 200000, es: ['Delfín mular', 'Un delfín adulto', 'Duerme con medio cerebro despierto.'], en: ['Bottlenose dolphin', 'An adult dolphin', 'It sleeps with half of its brain awake.'] },
+                { e: '🐅', g: 220000, es: ['Tigre de Bengala', 'Un tigre macho adulto', 'No hay dos tigres con las mismas rayas.'], en: ['Bengal tiger', 'An adult male tiger', 'No two tigers have the same stripes.'] },
+                { e: '🛢️', g: 136000, es: ['Barril de petróleo', 'Un barril lleno de crudo', 'Un barril son 159 litros.'], en: ['Barrel of oil', 'A full barrel of crude', 'A barrel holds 159 litres.'] },
+                { e: '🐊', g: 400000, es: ['Cocodrilo del Nilo', 'Un cocodrilo adulto', 'Puede pasar meses sin comer.'], en: ['Nile crocodile', 'An adult crocodile', 'It can go months without eating.'] },
+                { e: '🐪', g: 550000, es: ['Camello', 'Un camello adulto', 'La joroba guarda grasa, no agua.'], en: ['Camel', 'An adult camel', 'Its hump stores fat, not water.'] },
+                { e: '🚁', g: 3000000, es: ['Helicóptero', 'Un helicóptero de rescate', 'Leonardo da Vinci ya dibujó un «tornillo aéreo» hacia 1490.'], en: ['Helicopter', 'A rescue helicopter', 'Leonardo da Vinci sketched an "aerial screw" around 1490.'] },
+                { e: '🦖', g: 8000000, es: ['Tiranosaurio rex', 'Un T. rex adulto', 'Tenía uno de los mordiscos más fuertes de cualquier animal terrestre.'], en: ['Tyrannosaurus rex', 'An adult T. rex', 'It had one of the strongest bites of any land animal.'] },
+                { e: '🚛', g: 40000000, es: ['Camión cargado', 'Un tráiler lleno', 'En gran parte de Europa el límite es de 40 o 44 toneladas.'], en: ['Loaded lorry', 'A fully loaded articulated lorry', 'Across much of Europe the limit is 40 or 44 tonnes.'] },
+                { e: '🚂', g: 120000000, es: ['Locomotora', 'Una locomotora diésel de mercancías', 'Las de vapor gastaban toneladas de carbón y agua en cada viaje.'], en: ['Locomotive', 'A diesel freight locomotive', 'Steam engines burned through tonnes of coal and water on every trip.'] },
+                { e: '🗽', g: 225000000, es: ['Estatua de la Libertad', 'La estatua de Nueva York, sin el pedestal', 'Fue un regalo de Francia y llegó por mar en 350 piezas.'], en: ['Statue of Liberty', 'The New York statue, without its pedestal', 'It was a gift from France and arrived by sea in 350 pieces.'] },
+            ];
+
+            const T = {
+                es: {
+                    locale: 'es-ES',
+                    docTitle: '¿Cuánto pesa? Juego de adivinar el peso · Guess the Mass',
+                    docDesc: 'Juego gratis online: adivina cuánto pesan 140 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.',
+                    yourBest: 'Tu récord',
+                    ofMax: n => `de ${n}`,
+                    noBest: 'Aún sin récord. ¡Estrena uno!',
+                    noBestSub: '10 rondas, hasta 1.000 puntos cada una.',
+                    level: (n, name) => `Nivel ${n} · ${name}`,
+                    xpOf: (a, b) => `${a} / ${b} XP`,
+                    toNext: (n, name) => `Te faltan ${n} XP para <b>${name}</b>`,
+                    levels: ['Novato', 'Aprendiz', 'Tanteador', 'Buen pulso', 'Afinado', 'Ojo fino', 'Ojo clínico', 'Báscula humana', 'Balanza de precisión', 'Leyenda del peso'],
+                    streakDays: n => n === 1 ? '1 día' : `${n} días`,
+                    daily: 'Reto del día',
+                    dailyDesc: 'Los mismos 10 objetos para todos',
+                    dailyDone: n => `Hecho hoy: ${n} puntos`,
+                    endsIn: 'Termina en',
+                    pickMode: 'Elige modo',
+                    modeClassic: '¿Cuánto pesa?',
+                    modeClassicDesc: 'Adivina el peso exacto',
+                    modeDuel: '¿Cuál pesa más?',
+                    modeDuelDesc: 'Inclina la balanza',
+                    recordShort: n => `Récord ${n}`,
+                    noRecordShort: 'Sin récord aún',
+                    chipGames: n => n === 1 ? '1 partida' : `${n.toLocaleString('es-ES')} partidas`,
+                    chipNailed: n => `${n} clavados`,
+                    chipCombo: n => `Mejor combo ×${n}`,
+                    cta: 'Batir mi récord',
+                    ctaFirst: 'Jugar',
+                    ctaCaption: 'Partida de 10 rondas · unos 2 minutos',
+                    challenged: (s, m) => `Te han retado: <b>${s} puntos</b> en «${m}». ¿Lo superas con los mismos objetos?`,
+                    acceptChallenge: 'Aceptar',
+                    unitsLabel: 'Unidades',
+                    sound: 'Sonido',
+                    exit: 'Salir al inicio',
+                    roundOf: (a, b) => `Ronda ${a}/${b}`,
+                    pace: 'Ritmo de récord',
+                    paceAhead: n => `+${n} sobre tu récord`,
+                    paceBehind: n => `−${n} bajo tu récord`,
+                    paceEven: 'Igual que tu récord',
+                    paceTarget: n => `A batir: ${n}`,
+                    paceNone: 'Marca tu primer récord',
+                    paceLineAhead: n => `Vas <b>+${n}</b> por encima de tu récord. ¡No pares!`,
+                    paceLineBehind: n => `Estás a <b>${n}</b> de tu récord. ¡Remonta!`,
+                    paceLineEven: 'Vas <b>igualado</b> con tu récord.',
+                    sliderLabel: 'Peso estimado',
+                    rulerHint: 'Desliza la regla o usa los botones',
+                    typeIt: 'o escríbelo:',
+                    unit: 'Unidad',
+                    weigh: '¡Pesar!',
+                    youSaid: 'Tú dijiste',
+                    realWeight: 'Peso real',
+                    precision: 'Precisión',
+                    next: 'Siguiente',
+                    seeResult: 'Ver resultado',
+                    plusXp: n => `+${n} XP`,
+                    combo: n => `COMBO ×${n}`,
+                    exact: 'Prácticamente exacto.',
+                    over: n => `Tu respuesta es ${n} veces el peso real.`,
+                    under: n => `El peso real es ${n} veces tu respuesta.`,
+                    verdicts: {
+                        perfect: '¡Clavado!', almost: '¡Casi clavado!', close: '¡Muy cerca!',
+                        overA: 'Te has pasado un poco', underA: 'Te has quedado corto',
+                        overB: 'Te has pasado bastante', underB: 'Pesa mucho más',
+                        overC: '¡Ni de lejos! Pesa mucho menos', underC: '¡Ni de lejos! Pesa muchísimo más'
+                    },
+                    duelHint: 'Inclina la balanza. Cuanto más, más diferencia.',
+                    duelSvgLabel: 'Balanza con dos objetos',
+                    duelRangeLabel: 'Inclinación de la balanza',
+                    duelStepLeft: 'Inclinar un poco hacia la izquierda',
+                    duelStepRight: 'Inclinar un poco hacia la derecha',
+                    duelMove: '<big>=</big><span>Mueve la balanza</span>',
+                    duelPick: (n, r) => `<big>×${r}</big><span>${n} pesa más</span>`,
+                    duelGhost: 'tu respuesta',
+                    duelWhich: '¿Cuál?',
+                    duelSuffix: 'veces más',
+                    duelSideLabel: 'Qué pesa más',
+                    duelNumLabel: 'Cuántas veces más pesa',
+                    duelVerdicts: {
+                        wrong: '¡Al revés!', perfect: '¡Clavado!', great: '¡Muy bien!',
+                        more: 'Bien, pero la diferencia es mayor', less: 'Bien, pero la diferencia es menor'
+                    },
+                    duelReal: (a, b, r) => `<b>${a}</b> pesa ${r} veces más que ${b}.`,
+                    duelYou: (n, r) => `Tú dijiste: ${n} ×${r}.`,
+                    duelHistory: (n, r, n2, r2) => `Tú: ${n} ×${r} · Real: ${n2} ×${r2}`,
+                    vs: 'vs',
+                    historyLine: (g, r) => `Tú: ${g} · Real: ${r}`,
+                    newRecord: 'NUEVO RÉCORD',
+                    firstRecord: 'TU PRIMER RÉCORD',
+                    gameOver: 'PARTIDA TERMINADA',
+                    dailyOver: 'RETO DEL DÍA',
+                    beforeRec: (a, d) => `Antes <s>${a}</s> · <b>+${d}</b>`,
+                    missed: (b, d) => `Tu récord: ${b} · te faltaron <b>${d}</b>`,
+                    firstSub: 'Ahora, a superarlo',
+                    levelUp: n => `¡Subes a nivel ${n}!`,
+                    levelNow: n => `Nivel ${n}`,
+                    xpTo: (a, n) => `${a} / 1.000 XP para el nivel ${n}`,
+                    gainedXp: n => `+${n} XP en esta partida`,
+                    stNailed: 'clavados',
+                    stCombo: 'mejor combo',
+                    stAcc: 'precisión',
+                    streakMsg: n => `Racha de <b>${n === 1 ? '1 día' : n + ' días'}</b>. Vuelve mañana para no perderla.`,
+                    challengeWon: (a, b) => `<b>¡Reto superado!</b> ${a} contra ${b}.`,
+                    challengeLost: (a, b) => `<b>Reto perdido:</b> ${a} contra ${b}. ¡Otra vez!`,
+                    seeRounds: 'Ver las 10 rondas',
+                    again: 'Una más',
+                    home: 'Inicio',
+                    challengeFriend: 'Retar a un amigo',
+                    share: 'Copiar resultado',
+                    copied: '¡Copiado!',
+                    linkCopied: 'Enlace del reto copiado',
+                    copyPrompt: 'Copia tu resultado:',
+                    challengeText: (s, m) => `⚖️ He sacado ${s} puntos en «${m}» de Guess the Mass. ¿Me superas con los mismos 10 objetos?`,
+                    rankTitle: 'Ranking',
+                    sideTop: 'Mejores jugadores',
+                    sideFact: '¿Sabías que…?',
+                    sideHow: 'Cómo se juega',
+                    how1: 'Elige un modo: adivinar el peso exacto o decidir cuál pesa más.',
+                    how2: 'Arrastra la regla o inclina la balanza. También puedes escribir el número.',
+                    how3: 'Cuanto más te acerques al peso real, más puntos: hasta 1.000 por ronda.',
+                    rankAsk: '¿Quieres salir en el ranking? Ponte un apodo.',
+                    liveToday: (n, g) => (n === 1 ? '1 persona ha jugado hoy' : `${n} personas han jugado hoy`) + ` · ${g} ${g === '1' ? 'partida' : 'partidas'}`,
+                    nickPlaceholder: 'Tu apodo',
+                    nickSave: 'Entrar',
+                    nickInvalid: 'Usa de 2 a 16 letras o números.',
+                    rankSending: 'Calculando tu posición…',
+                    rankTop: p => `Top ${p} %`,
+                    rankPos: (r, n) => `Puesto <b>${r}</b> de ${n} partidas`,
+                    rankDaily: (r, n) => `Reto de hoy: puesto <b>${r}</b> de ${n}`,
+                    rankAs: n => `Juegas como ${n}`,
+                    rankError: 'El ranking no está disponible ahora mismo.',
+                    rankRetry: 'Reintentar',
+                    seeRank: 'Ver ranking',
+                    changeNick: 'Cambiar apodo',
+                    tabAll: 'Siempre',
+                    tabToday: 'Hoy',
+                    rankLoading: 'Cargando…',
+                    rankEmpty: 'Aún no hay nadie. ¡Sé el primero!',
+                    rankGames: n => `${n} partidas jugadas`,
+                    rankDailyNote: 'El reto diario es del modo clásico.',
+                    close: 'Cerrar'
+                },
+                en: {
+                    locale: 'en-US',
+                    docTitle: 'Guess the Weight Game: How Heavy Is It? · Guess the Mass',
+                    docDesc: 'Free online game: guess how much 140 animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.',
+                    yourBest: 'Your best',
+                    ofMax: n => `out of ${n}`,
+                    noBest: 'No record yet. Set one!',
+                    noBestSub: '10 rounds, up to 1,000 points each.',
+                    level: (n, name) => `Level ${n} · ${name}`,
+                    xpOf: (a, b) => `${a} / ${b} XP`,
+                    toNext: (n, name) => `${n} XP to <b>${name}</b>`,
+                    levels: ['Rookie', 'Apprentice', 'Guesser', 'Steady hand', 'Fine-tuned', 'Sharp eye', 'Expert eye', 'Human scale', 'Precision balance', 'Weight legend'],
+                    streakDays: n => n === 1 ? '1 day' : `${n} days`,
+                    daily: 'Daily challenge',
+                    dailyDesc: 'Same 10 items for everyone',
+                    dailyDone: n => `Done today: ${n} points`,
+                    endsIn: 'Ends in',
+                    pickMode: 'Pick a mode',
+                    modeClassic: 'How heavy?',
+                    modeClassicDesc: 'Guess the exact weight',
+                    modeDuel: 'Which is heavier?',
+                    modeDuelDesc: 'Tip the scale',
+                    recordShort: n => `Best ${n}`,
+                    noRecordShort: 'No best yet',
+                    chipGames: n => n === 1 ? '1 game' : `${n.toLocaleString('en-US')} games`,
+                    chipNailed: n => `${n} nailed`,
+                    chipCombo: n => `Best combo ×${n}`,
+                    cta: 'Beat my record',
+                    ctaFirst: 'Play',
+                    ctaCaption: '10 rounds · about 2 minutes',
+                    challenged: (s, m) => `You've been challenged: <b>${s} points</b> in “${m}”. Can you beat it with the same items?`,
+                    acceptChallenge: 'Accept',
+                    unitsLabel: 'Units',
+                    sound: 'Sound',
+                    exit: 'Back to home',
+                    roundOf: (a, b) => `Round ${a}/${b}`,
+                    pace: 'Record pace',
+                    paceAhead: n => `+${n} ahead of your best`,
+                    paceBehind: n => `${n} behind your best`,
+                    paceEven: 'Level with your best',
+                    paceTarget: n => `To beat: ${n}`,
+                    paceNone: 'Set your first record',
+                    paceLineAhead: n => `You're <b>+${n}</b> ahead of your best. Keep going!`,
+                    paceLineBehind: n => `You're <b>${n}</b> behind your best. Catch up!`,
+                    paceLineEven: 'You’re <b>level</b> with your best.',
+                    sliderLabel: 'Estimated weight',
+                    rulerHint: 'Slide the ruler or use the buttons',
+                    typeIt: 'or type it:',
+                    unit: 'Unit',
+                    weigh: 'Weigh it!',
+                    youSaid: 'You said',
+                    realWeight: 'Real weight',
+                    precision: 'Accuracy',
+                    next: 'Next',
+                    seeResult: 'See results',
+                    plusXp: n => `+${n} XP`,
+                    combo: n => `COMBO ×${n}`,
+                    exact: 'Practically spot on.',
+                    over: n => `Your guess is ${n} times the real weight.`,
+                    under: n => `The real weight is ${n} times your guess.`,
+                    verdicts: {
+                        perfect: 'Nailed it!', almost: 'So close!', close: 'Very close!',
+                        overA: 'A bit too heavy', underA: 'A bit too light',
+                        overB: 'Way too heavy', underB: 'It weighs a lot more',
+                        overC: 'Not even close! Much lighter', underC: 'Not even close! Way heavier'
+                    },
+                    duelHint: 'Tip the scale. The more you tip it, the bigger the gap.',
+                    duelSvgLabel: 'Balance scale with two objects',
+                    duelRangeLabel: 'Scale tilt',
+                    duelStepLeft: 'Tip slightly to the left',
+                    duelStepRight: 'Tip slightly to the right',
+                    duelMove: '<big>=</big><span>Tip the scale</span>',
+                    duelPick: (n, r) => `<big>×${r}</big><span>${n} is heavier</span>`,
+                    duelGhost: 'your guess',
+                    duelWhich: 'Which?',
+                    duelSuffix: 'times heavier',
+                    duelSideLabel: 'Which one is heavier',
+                    duelNumLabel: 'How many times heavier',
+                    duelVerdicts: {
+                        wrong: 'Other way round!', perfect: 'Nailed it!', great: 'Great!',
+                        more: 'Right side, but the gap is bigger', less: 'Right side, but the gap is smaller'
+                    },
+                    duelReal: (a, b, r) => `<b>${a}</b> weighs ${r} times more than ${b}.`,
+                    duelYou: (n, r) => `You said: ${n} ×${r}.`,
+                    duelHistory: (n, r, n2, r2) => `You: ${n} ×${r} · Real: ${n2} ×${r2}`,
+                    vs: 'vs',
+                    historyLine: (g, r) => `You: ${g} · Real: ${r}`,
+                    newRecord: 'NEW RECORD',
+                    firstRecord: 'YOUR FIRST RECORD',
+                    gameOver: 'GAME OVER',
+                    dailyOver: 'DAILY CHALLENGE',
+                    beforeRec: (a, d) => `Before <s>${a}</s> · <b>+${d}</b>`,
+                    missed: (b, d) => `Your best: ${b} · <b>${d}</b> short`,
+                    firstSub: 'Now go beat it',
+                    levelUp: n => `Level ${n} reached!`,
+                    levelNow: n => `Level ${n}`,
+                    xpTo: (a, n) => `${a} / 1,000 XP to level ${n}`,
+                    gainedXp: n => `+${n} XP this game`,
+                    stNailed: 'nailed',
+                    stCombo: 'best combo',
+                    stAcc: 'accuracy',
+                    streakMsg: n => `<b>${n}-day</b> streak. Come back tomorrow to keep it.`,
+                    challengeWon: (a, b) => `<b>Challenge won!</b> ${a} vs ${b}.`,
+                    challengeLost: (a, b) => `<b>Challenge lost:</b> ${a} vs ${b}. Try again!`,
+                    seeRounds: 'See all 10 rounds',
+                    again: 'One more',
+                    home: 'Home',
+                    challengeFriend: 'Challenge a friend',
+                    share: 'Copy result',
+                    copied: 'Copied!',
+                    linkCopied: 'Challenge link copied',
+                    copyPrompt: 'Copy your result:',
+                    challengeText: (s, m) => `⚖️ I scored ${s} in “${m}” on Guess the Mass. Can you beat me with the same 10 items?`,
+                    rankTitle: 'Leaderboard',
+                    sideTop: 'Top players',
+                    sideFact: 'Did you know?',
+                    sideHow: 'How to play',
+                    how1: 'Pick a mode: guess the exact weight, or decide which one is heavier.',
+                    how2: 'Drag the ruler or tip the balance. You can also type the number.',
+                    how3: 'The closer you get to the real weight, the more points: up to 1,000 per round.',
+                    rankAsk: 'Want to be on the leaderboard? Pick a nickname.',
+                    liveToday: (n, g) => (n === 1 ? '1 person has played today' : `${n} people have played today`) + ` · ${g} ${g === '1' ? 'game' : 'games'}`,
+                    nickPlaceholder: 'Your nickname',
+                    nickSave: 'Join',
+                    nickInvalid: 'Use 2 to 16 letters or numbers.',
+                    rankSending: 'Working out your position…',
+                    rankTop: p => `Top ${p}%`,
+                    rankPos: (r, n) => `<b>#${r}</b> of ${n} games`,
+                    rankDaily: (r, n) => `Today's challenge: <b>#${r}</b> of ${n}`,
+                    rankAs: n => `Playing as ${n}`,
+                    rankError: 'The leaderboard is unavailable right now.',
+                    rankRetry: 'Retry',
+                    seeRank: 'See leaderboard',
+                    changeNick: 'Change nickname',
+                    tabAll: 'All time',
+                    tabToday: 'Today',
+                    rankLoading: 'Loading…',
+                    rankEmpty: 'No one yet. Be the first!',
+                    rankGames: n => `${n} games played`,
+                    rankDailyNote: "The daily challenge uses classic mode.",
+                    close: 'Close'
+                }
+            };
+
+            // ---------- Constantes y almacenamiento ----------
+            const ROUNDS = 10;
+            const MIN_LOG = -3;               // 1 mg
+            const MAX_LOG = Math.log10(5e8);  // 500 t
+            const PX_PER_DECADE = 96;         // regla (más espacio = más fácil afinar)
+            const DUEL_MAX_DEG = 22;
+            const DUEL_DECADES = 3;
+            const XP_PER_LEVEL = 1000;
+            const GREAT = 850;                // a partir de aquí suma combo
+            const NAILED = 950;               // cuenta como «clavado»
+
+            const K = {
+                best: { classic: 'cuantoPesa.best', duel: 'cuantoPesa.bestDuel' },
+                curve: { classic: 'cuantoPesa.curve.classic', duel: 'cuantoPesa.curve.duel' },
+                lang: 'cuantoPesa.lang', units: 'cuantoPesa.units', xp: 'cuantoPesa.xp',
+                streak: 'cuantoPesa.streak', daily: 'cuantoPesa.daily', stats: 'cuantoPesa.stats',
+                sound: 'cuantoPesa.sound', lastMode: 'cuantoPesa.lastMode', nick: 'cuantoPesa.nick'
+            };
+
+            function load(k, d) {
+                let v = null;
+                try { v = (window.gtmStorage || localStorage).getItem(k); } catch (e) { return d; }
+                if (v === null) return d;
+                try { return JSON.parse(v); } catch (e) { return v; }  // valores antiguos guardados como texto
+            }
+            // En CrazyGames se guarda con su SDK (gtmStorage), que conserva el progreso entre dispositivos
+            const save = (k, v) => { try { (window.gtmStorage || localStorage).setItem(k, JSON.stringify(v)); } catch (e) { } };
+
+            const OZ = 28.349523125, LB = 453.59237, TON = 2000 * LB;
+            const SYSTEMS = {
+                metric: {
+                    units: [{ f: 0.001, s: 'mg' }, { f: 1, s: 'g' }, { f: 1000, s: 'kg' }, { f: 1e6, s: 't' }],
+                    labels: [[0.001, '1 mg'], [0.01, '10 mg'], [0.1, '100 mg'], [1, '1 g'], [10, '10 g'], [100, '100 g'], [1000, '1 kg'], [1e4, '10 kg'], [1e5, '100 kg'], [1e6, '1 t'], [1e7, '10 t'], [1e8, '100 t']]
+                },
+                imperial: {
+                    units: [{ f: OZ, s: 'oz' }, { f: LB, s: 'lb' }, { f: TON, s: 'ton', pl: 'tons' }],
+                    labels: [[OZ / 100, '0.01 oz'], [OZ / 10, '0.1 oz'], [OZ, '1 oz'], [LB, '1 lb'], [10 * LB, '10 lb'], [100 * LB, '100 lb'], [TON, '1 ton'], [10 * TON, '10 tons'], [100 * TON, '100 tons']]
+                }
+            };
+
+            const $ = id => document.getElementById(id);
+            const $$ = sel => document.querySelectorAll(sel);
+            const screens = { home: $('screen-home'), game: $('screen-game'), duel: $('screen-duel'), end: $('screen-end') };
+
+            let lang = 'es', t = T.es;
+            let units = 'metric', unitsSaved = false;
+            let soundOn = load(K.sound, true);
+
+            // Estado de la partida
+            let mode = 'classic', variant = 'normal', seed = 0, rng = Math.random;
+            let deck = [], pairs = [], round = 0, score = 0, history = [];
+            let combo = 0, comboMax = 0, gameXp = 0;
+            let guessG = 1000, lastResult = null;
+            let duelT = 0, duelResult = null;
+            let endInfo = null;
+
+            // Reto recibido por enlace: ?reto=<semilla>&m=c|d&p=<puntos>
+            const params = new URLSearchParams(location.search);
+            let challenge = null;
+            if (params.get('reto')) {
+                const cs = parseInt(params.get('reto'), 10);
+                if (cs >= 0) challenge = { seed: cs >>> 0, mode: params.get('m') === 'd' ? 'duel' : 'classic', score: Math.max(0, Math.min(10000, parseInt(params.get('p'), 10) || 0)), active: true };
+            }
+
+            // ---------- Utilidades ----------
+            const fmtNum = (n, max = 2) => n.toLocaleString(t.locale, { maximumFractionDigits: max, useGrouping: 'always' });
+            const escapeHtml = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+            function sig(n) {
+                if (n === 0) return 0;
+                const p = Math.pow(10, 2 - Math.floor(Math.log10(Math.abs(n))));
+                return Math.round(n * p) / p;
+            }
+
+            function bestUnit(g) {
+                const us = SYSTEMS[units].units;
+                let u = us[0];
+                us.forEach(x => { if (g >= x.f) u = x; });
+                return u;
+            }
+
+            function fmtWeight(g) {
+                const u = bestUnit(g);
+                const n = sig(g / u.f);
+                return fmtNum(n, n < 0.01 ? 6 : 2) + ' ' + (u.pl && n !== 1 ? u.pl : u.s);
+            }
+
+            const clampG = g => Math.min(5e8, Math.max(0.001, g));
+            // Redondea a un número «bonito» en la unidad que se ve: 1,05 · 1,1 · 2,4 · 5,2 · 180…
+            // Pasos de 2-5 % (1-2: 0,05; 2-5: 0,1; 5-10: 0,2), así que se puede seguir acertando de lleno.
+            function niceSnap(g) {
+                const u = bestUnit(g), v = g / u.f;
+                const p = Math.pow(10, Math.floor(Math.log10(v)));
+                const m = v / p, st = m < 2 ? 0.05 : m < 5 ? 0.1 : 0.2;
+                return clampG(Number((Math.round(m / st) * st * p).toPrecision(4)) * u.f);
+            }
+            const name = it => it[lang][0];
+            const desc = it => it[lang][1];
+            const fact = it => it[lang][2].replace(/\{w:([\d.]+)\}/g, (_, g) => fmtWeight(Number(g)));
+
+            function mulberry32(a) {
+                return function () {
+                    a |= 0; a = a + 0x6D2B79F5 | 0;
+                    let x = Math.imul(a ^ a >>> 15, 1 | a);
+                    x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x;
+                    return ((x ^ x >>> 14) >>> 0) / 4294967296;
+                };
+            }
+
+            function shuffle(a, r = rng) {
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(r() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+
+            const pad = n => String(n).padStart(2, '0');
+            const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+            const today = () => ymd(new Date());
+            const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return ymd(d); };
+            const dailySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+
+            const modeName = m => m === 'duel' ? t.modeDuel : t.modeClassic;
+            const getBest = m => Number(load(K.best[m], 0)) || 0;
+            const getXp = () => Number(load(K.xp, 0)) || 0;
+            const levelOf = xp => Math.floor(xp / XP_PER_LEVEL) + 1;
+            const levelName = lv => t.levels[Math.min(lv, t.levels.length) - 1];
+            function streakNow() {
+                const s = load(K.streak, { n: 0, last: '' });
+                return (s.last === today() || s.last === yesterday()) ? s.n : 0;
+            }
+
+            function segClass(pts) {
+                if (pts >= GREAT) return 's-great';
+                if (pts >= 500) return 's-ok';
+                if (pts > 0) return 's-low';
+                return 's-zero';
+            }
+
+            function show(nameS) {
+                Object.entries(screens).forEach(([k, el]) => el.classList.toggle('hidden', k !== nameS));
+                document.body.dataset.screen = nameS;
+                window.scrollTo(0, 0);
+                if (window.gtmHook && nameS !== 'game' && nameS !== 'duel') window.gtmHook('stop');
+                if (nameS === 'home') renderHome();
+            }
+
+            function toast(msg) {
+                const el = $('toast');
+                el.textContent = msg;
+                el.classList.add('show');
+                clearTimeout(toast.tm);
+                toast.tm = setTimeout(() => el.classList.remove('show'), 2000);
+            }
+
+            function countUp(el, to, prefix = '', ms = 700) {
+                const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reduce || to === 0) { el.textContent = prefix + fmtNum(to); return; }
+                const t0 = performance.now();
+                const step = now => {
+                    const k = Math.min(1, (now - t0) / ms);
+                    const e = 1 - Math.pow(1 - k, 3);
+                    el.textContent = prefix + fmtNum(Math.round(to * e));
+                    if (k < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            }
+
+            // ---------- Sonido y vibración ----------
+            let actx = null;
+            function tone(freq, dur, type = 'sine', vol = 0.12, delay = 0) {
+                if (!soundOn) return;
+                try {
+                    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+                    const t0 = actx.currentTime + delay;
+                    const o = actx.createOscillator(), g = actx.createGain();
+                    o.type = type; o.frequency.setValueAtTime(freq, t0);
+                    g.gain.setValueAtTime(0.0001, t0);
+                    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+                    o.connect(g); g.connect(actx.destination);
+                    o.start(t0); o.stop(t0 + dur + 0.02);
+                } catch (e) { }
+            }
+
+            const sfx = {
+                tick: () => tone(1800, 0.03, 'square', 0.025),
+                tap: () => tone(660, 0.06, 'triangle', 0.06),
+                good: () => { tone(660, 0.12, 'triangle'); tone(990, 0.18, 'triangle', 0.12, 0.09); },
+                perfect: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, 'triangle', 0.12, i * 0.08)),
+                meh: () => tone(440, 0.18, 'triangle', 0.1),
+                bad: () => { tone(220, 0.2, 'sawtooth', 0.06); tone(165, 0.3, 'sawtooth', 0.06, 0.12); },
+                record: () => [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, 0.3, 'triangle', 0.13, i * 0.09))
+            };
+
+            const buzz = p => { try { if (soundOn && navigator.vibrate) navigator.vibrate(p); } catch (e) { } };
+
+            function confetti(n = 60) {
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const box = $('confetti');
+                const colors = ['#C6FF3D', '#FF4FA3', '#7CC6FE', '#FFB020', '#FFFFFF'];
+                for (let i = 0; i < n; i++) {
+                    const p = document.createElement('i');
+                    const w = 6 + Math.random() * 6;
+                    p.style.left = Math.random() * 100 + 'vw';
+                    p.style.width = w + 'px';
+                    p.style.height = (Math.random() < .4 ? w : w * .45) + 'px';
+                    p.style.background = colors[i % colors.length];
+                    p.style.borderRadius = Math.random() < .4 ? '50%' : '2px';
+                    p.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+                    p.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+                    p.style.animationDuration = (1.4 + Math.random() * 1.4) + 's';
+                    p.style.animationDelay = (Math.random() * .25) + 's';
+                    box.appendChild(p);
+                    setTimeout(() => p.remove(), 3200);
+                }
+            }
+
+            // ---------- Idioma y unidades ----------
+            function detectLang() {
+                if (T[window.GTM_LANG]) return window.GTM_LANG;  // /es/ y /en/ fijan el idioma
+                const q = params.get('lang');
+                if (q && T[q]) return q;
+                const saved = load(K.lang, null);
+                if (saved && T[saved]) return saved;
+                if (window.GTM_CG) return 'en';  // en CrazyGames el juego empieza en inglés
+                return (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+            }
+
+            function applyStatic() {
+                document.documentElement.lang = lang;
+                document.title = t.docTitle;
+                { const md = document.querySelector('meta[name=description]'); if (md) md.content = t.docDesc; }
+                $$('[data-i18n]').forEach(el => el.textContent = t[el.dataset.i18n]);
+                $$('[data-seo]').forEach(el => el.hidden = el.dataset.seo !== lang);
+                $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nAria]));
+                $$('[data-lang]').forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+                $$('[data-units]').forEach(b => { const on = b.dataset.units === units; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+                $('btn-sound').setAttribute('aria-pressed', soundOn);
+                $('sound-waves').style.display = soundOn ? '' : 'none';
+            }
+
+            function refreshAll() {
+                applyStatic();
+                buildUnitSelect();
+                buildRuler();
+                if (!screens.home.classList.contains('hidden')) renderHome();
+                if (!screens.game.classList.contains('hidden') && deck[round]) {
+                    renderHud();
+                    renderObject(deck[round]);
+                    setGuess(guessG);
+                    if (lastResult) renderResult(false);
+                }
+                if (!screens.duel.classList.contains('hidden') && pairs[round]) { renderHud(); renderDuel(); }
+                if (!screens.end.classList.contains('hidden') && endInfo) renderEnd(false);
+            }
+
+            function setLang(l, saveIt) {
+                lang = l; t = T[l];
+                if (saveIt) save(K.lang, l);
+                if (!unitsSaved) units = l === 'en' ? 'imperial' : 'metric';
+                refreshAll();
+            }
+
+            $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
+                sfx.tap();
+                const l = b.dataset.lang;
+                // En /es/ y /en/ cambiar de idioma es cambiar de página: cada idioma tiene su dirección
+                if (window.GTM_LANG && l !== window.GTM_LANG && window.GTM_ALT && window.GTM_ALT[l]) {
+                    save(K.lang, l);
+                    const q = new URLSearchParams(location.search);
+                    q.delete('lang');
+                    location.href = window.GTM_ALT[l] + (q.toString() ? '?' + q : '');
+                    return;
+                }
+                setLang(l, true);
+            }));
+            $$('[data-units]').forEach(b => b.addEventListener('click', () => {
+                sfx.tap();
+                units = b.dataset.units; unitsSaved = true;
+                save(K.units, units);
+                refreshAll();
+            }));
+            $('btn-sound').addEventListener('click', () => {
+                soundOn = !soundOn; save(K.sound, soundOn);
+                applyStatic(); sfx.tap();
+            });
+
+            // ---------- Inicio ----------
+            function renderHome() {
+                const last = load(K.lastMode, 'classic') === 'duel' ? 'duel' : 'classic';
+                const best = getBest(last);
+                const s = streakNow();
+                $('streak-text').textContent = t.streakDays(s);
+                $('streak-chip').classList.toggle('off', s === 0);
+
+                $('hero-label').textContent = `${t.yourBest} · ${modeName(last)}`;
+                const hs = $('hero-score');
+                if (best) { hs.textContent = fmtNum(best); hs.classList.remove('empty'); $('hero-sub').textContent = t.ofMax(fmtNum(ROUNDS * 1000)); }
+                else { hs.textContent = t.noBest; hs.classList.add('empty'); $('hero-sub').textContent = t.noBestSub; }
+
+                const xp = getXp(), lv = levelOf(xp), into = xp % XP_PER_LEVEL;
+                $('level-name').textContent = t.level(lv, levelName(lv));
+                $('level-xp').textContent = t.xpOf(fmtNum(into), fmtNum(XP_PER_LEVEL));
+                $('xp-fill').style.width = (into / XP_PER_LEVEL * 100) + '%';
+                $('level-next').innerHTML = t.toNext(fmtNum(XP_PER_LEVEL - into), escapeHtml(levelName(lv + 1)));
+
+                const d = load(K.daily, null);
+                $('daily-desc').textContent = d && d.date === today() ? t.dailyDone(fmtNum(d.score)) : t.dailyDesc;
+
+                ['classic', 'duel'].forEach(m => {
+                    const b = getBest(m);
+                    $('best-' + m).textContent = b ? t.recordShort(fmtNum(b)) : t.noRecordShort;
+                });
+
+                const st = load(K.stats, { games: 0, nailed: 0, bestCombo: 0 });
+                const chips = $('home-chips');
+                chips.innerHTML = '';
+                const addChip = (txt, color) => {
+                    const c = document.createElement('div');
+                    c.className = 'chip';
+                    c.innerHTML = `<span class="dot" style="background:${color}"></span>`;
+                    c.appendChild(document.createTextNode(txt));
+                    chips.appendChild(c);
+                };
+                if (st.games) addChip(t.chipGames(st.games), '#7CC6FE');
+                if (st.nailed) addChip(t.chipNailed(fmtNum(st.nailed)), '#C6FF3D');
+                if (st.bestCombo >= 2) addChip(t.chipCombo(st.bestCombo), '#FF4FA3');
+
+                $('play-text').textContent = best ? t.cta : t.ctaFirst;
+
+                const cb = $('challenge-banner');
+                if (challenge && challenge.active) {
+                    cb.classList.remove('hidden');
+                    $('challenge-text').innerHTML = t.challenged(fmtNum(challenge.score), escapeHtml(modeName(challenge.mode)));
+                } else cb.classList.add('hidden');
+
+                tickCountdown();
+                renderLive();
+                renderSide();
+            }
+
+            function tickCountdown() {
+                const now = new Date(), end = new Date(now);
+                end.setHours(24, 0, 0, 0);
+                let s = Math.max(0, Math.floor((end - now) / 1000));
+                const h = Math.floor(s / 3600); s -= h * 3600;
+                const m = Math.floor(s / 60); s -= m * 60;
+                $('daily-countdown').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+            }
+            setInterval(() => { if (!screens.home.classList.contains('hidden')) tickCountdown(); }, 1000);
+
+            // ---------- Empezar partida ----------
+            function startGame(m, opts = {}) {
+                // Versión para portales de juegos: pueden poner un anuncio entre partidas (en la web no hace nada)
+                if (window.gtmBeforeStart && !opts.afterAd) return window.gtmBeforeStart(() => startGame(m, { ...opts, afterAd: true }));
+                if (window.gtmHook) window.gtmHook('start');
+                mode = m;
+                variant = opts.variant || 'normal';
+                seed = opts.seed !== undefined ? opts.seed >>> 0 : (Math.random() * 4294967296) >>> 0;
+                rng = mulberry32(seed);
+                round = 0; score = 0; history = [];
+                combo = 0; comboMax = 0; gameXp = 0;
+                lastResult = null; duelResult = null; endInfo = null;
+                save(K.lastMode, m);
+                sfx.tap();
+                if (m === 'duel') {
+                    pairs = makePairs();
+                    show('duel');
+                    loadDuel();
+                } else {
+                    deck = shuffle(ITEMS.slice()).slice(0, ROUNDS);
+                    show('game');
+                    loadRound();
+                }
+            }
+
+            $('btn-classic').addEventListener('click', () => startGame('classic'));
+            $('btn-duel').addEventListener('click', () => startGame('duel'));
+            $('btn-play').addEventListener('click', () => startGame(load(K.lastMode, 'classic') === 'duel' ? 'duel' : 'classic'));
+            $('btn-daily').addEventListener('click', () => startGame('classic', { variant: 'daily', seed: dailySeed() }));
+            $('btn-accept').addEventListener('click', () => startGame(challenge.mode, { variant: 'challenge', seed: challenge.seed }));
+            $('btn-again').addEventListener('click', () => startGame(mode, variant === 'normal' ? {} : { variant, seed }));
+            $$('[data-home]').forEach(b => b.addEventListener('click', () => { sfx.tap(); show('home'); }));
+
+            // ---------- Cabecera de partida ----------
+            function scr() { return mode === 'duel' ? screens.duel : screens.game; }
+
+            function renderHud() {
+                const s = scr();
+                const segs = s.querySelector('[data-segments]');
+                segs.innerHTML = '';
+                for (let i = 0; i < ROUNDS; i++) {
+                    const sp = document.createElement('span');
+                    if (history[i]) sp.className = segClass(history[i].pts);
+                    else if (i === round) sp.className = 's-now';
+                    segs.appendChild(sp);
+                }
+                s.querySelector('[data-score]').textContent = fmtNum(score);
+                s.querySelector('[data-round]').textContent = t.roundOf(Math.min(round + 1, ROUNDS), ROUNDS);
+
+                const curve = load(K.curve[mode], null);
+                const best = getBest(mode);
+                const done = history.length;
+                const pace = s.querySelector('[data-pace]');
+                let text, behind = false, diff = null;
+                if (!best) text = t.paceNone;
+                else if (!done) text = t.paceTarget(fmtNum(best));
+                else {
+                    const ref = curve && curve[done - 1] !== undefined ? curve[done - 1] : best * done / ROUNDS;
+                    diff = score - ref;
+                    if (diff > 0) text = t.paceAhead(fmtNum(Math.round(diff)));
+                    else if (diff < 0) { text = t.paceBehind(fmtNum(Math.round(-diff))); behind = true; }
+                    else text = t.paceEven;
+                }
+                pace.classList.toggle('behind', behind);
+                s.querySelector('[data-pace-text]').textContent = text;
+                s.querySelector('[data-pace-fill]').style.width = (score / (ROUNDS * 10)) + '%';
+                const refNow = best ? (curve && done ? curve[done - 1] : (done ? best * done / ROUNDS : 0)) : 0;
+                s.querySelector('[data-pace-mark]').style.left = (refNow / (ROUNDS * 10)) + '%';
+
+                const pl = s.querySelector('[data-pace-line]');
+                if (diff === null) { pl.innerHTML = ''; pl.className = 'pace-line'; }
+                else {
+                    pl.className = 'pace-line' + (behind ? ' behind' : '');
+                    pl.innerHTML = diff > 0 ? t.paceLineAhead(fmtNum(Math.round(diff))) : diff < 0 ? t.paceLineBehind(fmtNum(Math.round(-diff))) : t.paceLineEven;
+                }
+
+                const c = s.querySelector('[data-combo]');
+                c.classList.toggle('on', combo >= 2);
+                s.querySelector('[data-combo-n]').textContent = '×' + combo;
+                s.querySelector('[data-next-text]').textContent = round + 1 >= ROUNDS ? t.seeResult : t.next;
+            }
+
+            function registerRound(entry) {
+                const pts = entry.pts;
+                score += pts;
+                combo = pts >= GREAT ? combo + 1 : 0;
+                comboMax = Math.max(comboMax, combo);
+                const xp = Math.round(pts / 10) + (combo >= 2 ? combo * 10 : 0);
+                gameXp += xp;
+                entry.combo = combo;
+                entry.xp = xp;
+                history.push(entry);
+                const c = scr().querySelector('[data-combo]');
+                c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+                if (pts >= NAILED) { sfx.perfect(); buzz([20, 40, 20]); confetti(40); }
+                else if (pts >= GREAT) { sfx.good(); buzz(20); confetti(18); }
+                else if (pts > 0) sfx.meh();
+                else { sfx.bad(); buzz(80); }
+            }
+
+            function renderBadges(box, entry) {
+                box.innerHTML = '';
+                if (entry.combo >= 2) {
+                    const b = document.createElement('span');
+                    b.className = 'badge combo-b';
+                    b.textContent = t.combo(entry.combo);
+                    box.appendChild(b);
+                }
+                const x = document.createElement('span');
+                x.className = 'badge xp';
+                x.textContent = t.plusXp(entry.xp);
+                box.appendChild(x);
+            }
+
+            function gainClass(el, pts) {
+                el.classList.toggle('zero', pts === 0);
+                el.classList.toggle('mid', pts > 0 && pts < GREAT);
+            }
+
+            // ================= Modo ¿Cuánto pesa? =================
+            function renderObject(it) {
+                $('obj-name').textContent = name(it);
+                $('obj-desc').textContent = desc(it);
+            }
+
+            function loadRound() {
+                const it = deck[round];
+                lastResult = null;
+                const em = $('obj-emoji');
+                em.textContent = it.e;
+                em.classList.remove('enter'); void em.offsetWidth; em.classList.add('enter');
+                $('stage').classList.remove('small');
+                renderObject(it);
+                $('guess-area').classList.remove('hidden');
+                $('result-area').classList.add('hidden');
+                renderHud();
+                setGuess(units === 'imperial' ? LB : 1000);
+            }
+
+            // --- Regla deslizante ---
+            function buildRuler() {
+                const strip = $('ruler-strip');
+                strip.innerHTML = '';
+                for (let d = MIN_LOG; d <= 8; d++) {
+                    for (let m = 1; m <= 9; m++) {
+                        const pos = d + Math.log10(m);
+                        if (pos > MAX_LOG) break;
+                        const tk = document.createElement('span');
+                        tk.className = 'tick' + (m === 1 && units === 'metric' ? ' major' : '');
+                        tk.style.left = ((pos - MIN_LOG) * PX_PER_DECADE) + 'px';
+                        strip.appendChild(tk);
+                    }
+                }
+                SYSTEMS[units].labels.forEach(([g, txt]) => {
+                    const lb = document.createElement('span');
+                    lb.className = 'tick-label';
+                    lb.textContent = units === 'metric' ? txt : txt;
+                    lb.style.left = ((Math.log10(g) - MIN_LOG) * PX_PER_DECADE) + 'px';
+                    strip.appendChild(lb);
+                });
+                positionRuler();
+            }
+
+            let rulerLog = null; // posición continua mientras se arrastra (null = la del número)
+            function positionRuler() {
+                const w = $('ruler').clientWidth || 354;
+                const lg = rulerLog === null ? Math.log10(guessG) : rulerLog;
+                const x = w / 2 - (lg - MIN_LOG) * PX_PER_DECADE;
+                $('ruler-strip').style.transform = `translateX(${x}px)`;
+            }
+            window.addEventListener('resize', positionRuler);
+
+            let lastTickBucket = null;
+            function setGuess(g, from) {
+                if (from !== 'ruler') rulerLog = null;
+                guessG = clampG(g);
+                $('guess-display').textContent = fmtWeight(guessG);
+                positionRuler();
+                const r = $('ruler');
+                r.setAttribute('aria-valuemin', MIN_LOG);
+                r.setAttribute('aria-valuemax', MAX_LOG.toFixed(2));
+                r.setAttribute('aria-valuenow', Math.log10(guessG).toFixed(2));
+                r.setAttribute('aria-valuetext', fmtWeight(guessG));
+                const bucket = Math.floor(Math.log10(guessG) * 4);
+                if (from === 'ruler' && lastTickBucket !== null && bucket !== lastTickBucket) {
+                    sfx.tick();
+                    try { if (navigator.vibrate) navigator.vibrate(4); } catch (e) { }
+                }
+                lastTickBucket = bucket;
+                if (from !== 'manual') {
+                    const u = bestUnit(guessG);
+                    $('manual-unit').value = String(u.f);
+                    $('manual-num').value = sig(guessG / u.f);
+                }
+            }
+
+            (function () {
+                const r = $('ruler');
+                let drag = null, vel = 0, raf = 0;
+                const setLog = lg => {
+                    rulerLog = Math.max(MIN_LOG, Math.min(MAX_LOG, lg));
+                    setGuess(niceSnap(Math.pow(10, rulerLog)), 'ruler');
+                };
+                // Al terminar, la regla se coloca justo en el número redondeado
+                const settle = () => { rulerLog = null; positionRuler(); };
+                r.addEventListener('pointerdown', e => {
+                    if (lastResult) return;
+                    cancelAnimationFrame(raf);
+                    drag = { x: e.clientX, lg: rulerLog === null ? Math.log10(guessG) : rulerLog, lastX: e.clientX, lastT: performance.now() };
+                    vel = 0;
+                    r.classList.add('dragging');
+                    r.setPointerCapture(e.pointerId);
+                });
+                r.addEventListener('pointermove', e => {
+                    if (!drag) return;
+                    const now = performance.now();
+                    vel = (e.clientX - drag.lastX) / Math.max(1, now - drag.lastT);
+                    drag.lastX = e.clientX; drag.lastT = now;
+                    setLog(drag.lg - (e.clientX - drag.x) / PX_PER_DECADE);
+                });
+                const end = () => {
+                    if (!drag) return;
+                    drag = null;
+                    r.classList.remove('dragging');
+                    // Inercia: la regla sigue un poco al soltarla
+                    let v = vel * 16;
+                    const glide = () => {
+                        if (Math.abs(v) < 0.4 || lastResult) { settle(); return; }
+                        setLog(rulerLog - v / PX_PER_DECADE);
+                        v *= 0.88;
+                        raf = requestAnimationFrame(glide);
+                    };
+                    raf = requestAnimationFrame(glide);
+                };
+                r.addEventListener('pointerup', end);
+                r.addEventListener('pointercancel', end);
+                r.addEventListener('keydown', e => {
+                    const step = e.shiftKey ? 0.1 : 0.02;
+                    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setLog(Math.log10(guessG) - step); settle(); }
+                    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setLog(Math.log10(guessG) + step); settle(); }
+                    else if (e.key === 'Enter') { e.preventDefault(); submitGuess(); }
+                });
+            })();
+
+            function buildUnitSelect() {
+                const sel = $('manual-unit');
+                sel.innerHTML = '';
+                SYSTEMS[units].units.forEach(u => sel.add(new Option(u.pl || u.s, String(u.f))));
+                if (deck[round]) { const u = bestUnit(guessG); sel.value = String(u.f); $('manual-num').value = sig(guessG / u.f); }
+            }
+
+            function fromManual() {
+                const n = parseFloat(String($('manual-num').value).replace(',', '.'));
+                if (n > 0) setGuess(n * Number($('manual-unit').value), 'manual');
+            }
+            $('manual-num').addEventListener('input', fromManual);
+            $('manual-unit').addEventListener('change', fromManual);
+            $('manual-num').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitGuess(); } });
+            $$('.steps button').forEach(b => b.addEventListener('click', () => { sfx.tick(); setGuess(guessG * Number(b.dataset.mult)); }));
+
+            // --- Puntuación (escala logarítmica: el doble y la mitad cuentan igual) ---
+            // ±2 % = 1.000; el doble/la mitad ≈ 560; 10 veces o más = 0.
+            function scoreFor(g, real) {
+                const err = Math.abs(Math.log10(g / real));
+                if (err <= Math.log10(1.02)) return 1000;
+                return Math.max(0, Math.round(1000 * Math.pow(Math.max(0, 1 - err), 1.6)));
+            }
+
+            function verdictFor(pts, g, real) {
+                const up = g > real, v = t.verdicts;
+                if (pts === 1000) return v.perfect;
+                if (pts >= 900) return v.almost;
+                if (pts >= 750) return v.close;
+                if (pts >= 500) return up ? v.overA : v.underA;
+                if (pts > 0) return up ? v.overB : v.underB;
+                return up ? v.overC : v.underC;
+            }
+
+            function ratioText(g, real) {
+                const r = g / real;
+                if (r >= 0.98 && r <= 1.02) return t.exact;
+                if (r > 1) return t.over(fmtNum(sig(r)));
+                return t.under(fmtNum(sig(1 / r)));
+            }
+
+            const accuracyOf = (g, real) => Math.max(0, 1 - Math.abs(Math.log10(g / real))) * 100;
+
+            function submitGuess() {
+                if (lastResult || !deck[round]) return;
+                const it = deck[round];
+                const pts = scoreFor(guessG, it.g);
+                lastResult = { it, guess: guessG, pts };
+                registerRound(lastResult);
+                $('guess-area').classList.add('hidden');
+                $('result-area').classList.remove('hidden');
+                $('stage').classList.add('small');
+                renderHud();
+                renderResult(true);
+                $('btn-next').focus({ preventScroll: true });
+            }
+
+            function renderResult(animate) {
+                const { it, guess, pts } = lastResult;
+                const v = $('verdict');
+                v.textContent = verdictFor(pts, guess, it.g);
+                v.style.color = pts >= GREAT ? 'var(--text)' : pts >= 500 ? 'var(--amber)' : 'var(--red)';
+                const gain = $('gain');
+                gainClass(gain, pts);
+                if (animate) {
+                    v.classList.remove('pop'); void v.offsetWidth; v.classList.add('pop');
+                    countUp(gain, pts, '+');
+                } else gain.textContent = '+' + fmtNum(pts);
+                renderBadges($('gain-badges'), lastResult);
+                $('cmp-guess').textContent = fmtWeight(guess);
+                $('cmp-real').textContent = fmtWeight(it.g);
+                const acc = accuracyOf(guess, it.g);
+                $('acc-text').textContent = Math.round(acc) + ' %';
+                const dot = $('acc-dot');
+                if (animate) { dot.style.left = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => dot.style.left = acc + '%')); }
+                else dot.style.left = acc + '%';
+                $('ratio').textContent = ratioText(guess, it.g);
+                $('fact').textContent = fact(it);
+            }
+
+            function next() {
+                round++;
+                if (round >= ROUNDS) return finish();
+                sfx.tap();
+                loadRound();
+            }
+            $('btn-guess').addEventListener('click', submitGuess);
+            $('btn-next').addEventListener('click', next);
+
+            // ================= Modo ¿Cuál pesa más? =================
+            const realRatio = p => Math.max(p.a.g, p.b.g) / Math.min(p.a.g, p.b.g);
+            // Escala no lineal: las diferencias pequeñas también se notan en la balanza
+            const tToDec = tt => tt * tt * DUEL_DECADES;
+            const tToRatio = tt => Math.pow(10, tToDec(tt));
+            const fmtRatio = r => fmtNum(r < 10 ? Math.round(r * 10) / 10 : sig(Math.round(r)));
+            const ratioToT = r => Math.sqrt(Math.min(1, Math.log10(r) / DUEL_DECADES));
+            // Veces «bonitas» a las que se ajusta la balanza (pasos de 5-10 %: siempre se puede acertar de lleno)
+            const DUEL_NOTCHES = (() => {
+                const ms = [];
+                for (let m = 11; m < 20; m++) ms.push(m / 10);
+                for (let m = 20; m < 50; m += 2) ms.push(m / 10);
+                for (let m = 50; m < 100; m += 5) ms.push(m / 10);
+                const out = [];
+                for (let d = 0; d < DUEL_DECADES; d++) ms.forEach(m => out.push(Number((m * Math.pow(10, d)).toPrecision(3))));
+                out.push(Math.pow(10, DUEL_DECADES));
+                return out;
+            })();
+            // Posición con signo: 0 = equilibrio; ±k = k-ésima marca hacia ese lado
+            const notchToT = k => k === 0 ? 0 : Math.sign(k) * ratioToT(DUEL_NOTCHES[Math.abs(k) - 1]);
+            function tToNotch(tt) {
+                if (Math.abs(tt) < 0.02) return 0;
+                const lr = tToDec(Math.abs(tt));
+                if (lr < Math.log10(1.05)) return 0;
+                let best = 0, bd = Infinity;
+                DUEL_NOTCHES.forEach((r, i) => { const d = Math.abs(Math.log10(r) - lr); if (d < bd) { bd = d; best = i + 1; } });
+                return Math.sign(tt) * best;
+            }
+
+            function makePairs() {
+                // Dificultad variada: diferencias pequeñas, medianas y grandes (en décadas)
+                const bands = [[0.06, 0.35], [0.35, 0.9], [0.9, 2.6]];
+                const used = new Set(), out = [];
+                const pool = shuffle(ITEMS.slice());
+                for (let i = 0; out.length < ROUNDS && i < 200; i++) {
+                    const [lo, hi] = bands[out.length % bands.length];
+                    const a = pool.find(x => !used.has(x));
+                    if (!a) break;
+                    const cands = pool.filter(x => x !== a && !used.has(x) && x.g !== a.g &&
+                        Math.abs(Math.log10(x.g / a.g)) >= lo && Math.abs(Math.log10(x.g / a.g)) <= hi);
+                    used.add(a);
+                    if (!cands.length) continue;
+                    const b = cands[Math.floor(rng() * cands.length)];
+                    used.add(b);
+                    out.push(rng() < .5 ? { a, b } : { a: b, b: a });
+                }
+                return shuffle(out);
+            }
+
+            function setDuelTilt(tt, opts = {}) {
+                const deg = Math.max(-1, Math.min(1, tt)) * DUEL_MAX_DEG;
+                const target = opts.ghost ? $('d-ghost') : $('d-beam');
+                target.style.transform = `rotate(${deg}deg)`;
+                if (!opts.ghost) {
+                    $('d-pan-left').style.transform = `rotate(${-deg}deg)`;
+                    $('d-pan-right').style.transform = `rotate(${-deg}deg)`;
+                }
+            }
+
+            function loadDuel() {
+                const p = pairs[round];
+                duelT = 0; duelResult = null;
+                $('d-emoji-left').textContent = p.a.e;
+                $('d-emoji-right').textContent = p.b.e;
+                $('duel-range').value = 0;
+                $('duel-side').value = '0';
+                $('duel-num').value = '';
+                const svg = $('duel-svg');
+                svg.classList.remove('locked', 'revealing');
+                setDuelTilt(0, { ghost: true });
+                setDuelTilt(0);
+                $('duel-guess-area').classList.remove('hidden');
+                $('duel-result').classList.add('hidden');
+                $('duel-title').classList.remove('hidden');
+                renderHud();
+                renderDuel();
+            }
+
+            function renderDuel() {
+                const p = pairs[round];
+                $('d-name-left').textContent = name(p.a);
+                $('d-name-right').textContent = name(p.b);
+                const sideL = $('d-side-left'), sideR = $('d-side-right');
+                sideL.className = sideR.className = '';
+                $('duel-opt-none').textContent = t.duelWhich;
+                $('duel-opt-left').textContent = name(p.a);
+                $('duel-opt-right').textContent = name(p.b);
+                if (duelResult) {
+                    $('d-w-left').textContent = fmtWeight(p.a.g);
+                    $('d-w-right').textContent = fmtWeight(p.b.g);
+                    (p.a.g > p.b.g ? sideL : sideR).className = 'heavy';
+                    renderDuelResult(false);
+                } else {
+                    $('d-w-left').textContent = $('d-w-right').textContent = '';
+                    if (duelT) (duelT < 0 ? sideL : sideR).className = 'pick';
+                    const ok = Math.abs(duelT) >= 0.02;
+                    $('duel-guess').disabled = !ok;
+                    $('duel-readout').innerHTML = ok
+                        ? t.duelPick(escapeHtml(name(duelT < 0 ? p.a : p.b)), fmtRatio(tToRatio(duelT)))
+                        : t.duelMove;
+                }
+            }
+
+            function setDuelGuess(tt, from) {
+                if (duelResult) return;
+                const before = duelT;
+                duelT = Math.max(-1, Math.min(1, tt));
+                if (from !== 'manual') duelT = notchToT(tToNotch(duelT));
+                if (from !== 'range') $('duel-range').value = Math.round(duelT * 100);
+                if (from !== 'manual') {
+                    $('duel-side').value = duelT ? String(Math.sign(duelT)) : '0';
+                    $('duel-num').value = duelT ? Math.round(tToRatio(duelT) * 10) / 10 : '';
+                }
+                if (Math.round(before * 10) !== Math.round(duelT * 10)) {
+                    sfx.tick();
+                    try { if (navigator.vibrate) navigator.vibrate(4); } catch (e) { }
+                }
+                setDuelTilt(duelT);
+                renderDuel();
+            }
+
+            $('duel-range').addEventListener('input', e => setDuelGuess(+e.target.value / 100, 'range'));
+            // Botones ◀ ▶: una marca cada vez, para afinar
+            const duelStep = dir => {
+                if (duelResult) return;
+                const k = Math.max(-DUEL_NOTCHES.length, Math.min(DUEL_NOTCHES.length, tToNotch(duelT) + dir));
+                sfx.tick();
+                setDuelGuess(notchToT(k), 'step');
+            };
+            $('duel-step-left').addEventListener('click', () => duelStep(-1));
+            $('duel-step-right').addEventListener('click', () => duelStep(1));
+
+            function fromDuelManual() {
+                const side = Number($('duel-side').value);
+                const r = parseFloat(String($('duel-num').value).replace(',', '.'));
+                if (!side) return;
+                if (!(r > 1)) {
+                    if (!$('duel-num').value) setDuelGuess(side * 0.2, 'manual');
+                    return;
+                }
+                setDuelGuess(side * Math.max(0.02, ratioToT(Math.min(r, 1000))), 'manual');
+            }
+            $('duel-side').addEventListener('change', fromDuelManual);
+            $('duel-num').addEventListener('input', fromDuelManual);
+            $('duel-num').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitDuel(); } });
+
+            // Arrastrar la balanza.
+            // Ratón: el ángulo sale de la posición del puntero respecto al eje.
+            // Dedo: deslizar a los lados inclina la balanza; arriba/abajo mueve la página (touch-action: pan-y).
+            (function () {
+                const svg = $('duel-svg');
+                let drag = null;
+                function point(e) {
+                    const pt = svg.createSVGPoint();
+                    pt.x = e.clientX; pt.y = e.clientY;
+                    return pt.matrixTransform(svg.getScreenCTM().inverse());
+                }
+                function moveMouse(e) {
+                    const p = point(e);
+                    const dx = p.x - 200, dy = p.y - 70;
+                    if (Math.abs(dx) < 20) return;
+                    setDuelGuess(Math.atan(dy / dx) * 180 / Math.PI / DUEL_MAX_DEG);
+                }
+                svg.addEventListener('pointerdown', e => {
+                    if (duelResult) return;
+                    if (e.pointerType === 'mouse') {
+                        drag = { mouse: true };
+                        svg.classList.add('dragging');
+                        svg.setPointerCapture(e.pointerId);
+                        moveMouse(e);
+                    } else {
+                        drag = { x: e.clientX, t0: duelT, on: false };
+                    }
+                });
+                svg.addEventListener('pointermove', e => {
+                    if (!drag) return;
+                    if (drag.mouse) return moveMouse(e);
+                    const dx = e.clientX - drag.x;
+                    if (!drag.on) {
+                        if (Math.abs(dx) < 6) return;
+                        drag.on = true;
+                        svg.classList.add('dragging');
+                        try { svg.setPointerCapture(e.pointerId); } catch (err) { }
+                    }
+                    // Unos 240 px de dedo = de equilibrio a tope
+                    setDuelGuess(drag.t0 + dx / 240);
+                });
+                const end = () => { drag = null; svg.classList.remove('dragging'); };
+                svg.addEventListener('pointerup', end);
+                svg.addEventListener('pointercancel', end);
+            })();
+
+            function duelScore(p, tt) {
+                const heavyRight = p.b.g > p.a.g;
+                if ((tt > 0) !== heavyRight) return 0;
+                const d = Math.abs(tToDec(tt) - Math.log10(realRatio(p)));
+                if (d <= Math.log10(1.05)) return 1000;
+                return 500 + Math.round(500 * Math.pow(Math.max(0, 1 - d), 1.6));
+            }
+
+            function realT(p) {
+                const tt = Math.sqrt(Math.min(1, Math.log10(realRatio(p)) / DUEL_DECADES));
+                return p.b.g > p.a.g ? tt : -tt;
+            }
+
+            function submitDuel() {
+                if (duelResult || !duelT) return;
+                const p = pairs[round];
+                const pts = duelScore(p, duelT);
+                duelResult = { pair: p, t: duelT, pts };
+                registerRound(duelResult);
+                const svg = $('duel-svg');
+                svg.classList.add('locked', 'revealing');
+                setDuelTilt(duelT, { ghost: true });
+                $('duel-guess-area').classList.add('hidden');
+                $('duel-title').classList.add('hidden');
+                $('duel-result').classList.remove('hidden');
+                renderHud();
+                renderDuel();
+                renderDuelResult(true);
+                setDuelTilt(0);
+                setTimeout(() => setDuelTilt(realT(p)), 450);
+                $('duel-next').focus({ preventScroll: true });
+            }
+
+            function renderDuelResult(animate) {
+                const { pair: p, t: tt, pts } = duelResult;
+                const v = t.duelVerdicts;
+                const real = Math.log10(realRatio(p)), mine = tToDec(tt);
+                let txt, c;
+                if (pts === 0) { txt = v.wrong; c = 'var(--red)'; }
+                else if (pts === 1000) { txt = v.perfect; c = 'var(--text)'; }
+                else if (pts >= GREAT) { txt = v.great; c = 'var(--text)'; }
+                else { txt = mine < real ? v.more : v.less; c = 'var(--amber)'; }
+                const ve = $('duel-verdict');
+                ve.textContent = txt;
+                ve.style.color = c;
+                const gain = $('duel-gain');
+                gainClass(gain, pts);
+                if (animate) {
+                    ve.classList.remove('pop'); void ve.offsetWidth; ve.classList.add('pop');
+                    countUp(gain, pts, '+');
+                } else gain.textContent = '+' + fmtNum(pts);
+                renderBadges($('duel-badges'), duelResult);
+                const heavy = p.a.g > p.b.g ? p.a : p.b, light = heavy === p.a ? p.b : p.a;
+                $('duel-ratio').innerHTML = t.duelReal(escapeHtml(name(heavy)), escapeHtml(name(light)), fmtRatio(realRatio(p))) + ' ' +
+                    escapeHtml(t.duelYou(name(tt < 0 ? p.a : p.b), fmtRatio(tToRatio(tt))));
+            }
+
+            function nextDuel() {
+                round++;
+                if (round >= ROUNDS) return finish();
+                sfx.tap();
+                loadDuel();
+            }
+            $('duel-guess').addEventListener('click', submitDuel);
+            $('duel-next').addEventListener('click', nextDuel);
+
+            // ================= Fin de partida =================
+            function finish() {
+                const prevBest = getBest(mode);
+                const isNew = score > prevBest;
+                if (window.gtmHook) window.gtmHook('finish', { isNew });
+                if (isNew) {
+                    save(K.best[mode], score);
+                    let cum = 0;
+                    save(K.curve[mode], history.map(h => (cum += h.pts)));
+                }
+
+                const xpBefore = getXp(), xpAfter = xpBefore + gameXp;
+                save(K.xp, xpAfter);
+
+                const st = load(K.stats, { games: 0, nailed: 0, bestCombo: 0 });
+                const nailed = history.filter(h => h.pts >= NAILED).length;
+                st.games += 1; st.nailed += nailed; st.bestCombo = Math.max(st.bestCombo, comboMax);
+                save(K.stats, st);
+
+                const s = load(K.streak, { n: 0, last: '' });
+                if (s.last !== today()) {
+                    s.n = s.last === yesterday() ? s.n + 1 : 1;
+                    s.last = today();
+                    save(K.streak, s);
+                }
+
+                if (variant === 'daily') {
+                    const d = load(K.daily, null);
+                    if (!d || d.date !== today()) save(K.daily, { date: today(), score });
+                }
+
+                let acc = 0;
+                history.forEach(h => {
+                    if (mode === 'duel') acc += h.pts === 0 ? 0 : Math.max(0, 1 - Math.abs(tToDec(h.t) - Math.log10(realRatio(h.pair)))) * 100;
+                    else acc += accuracyOf(h.guess, h.it.g);
+                });
+
+                endInfo = {
+                    prevBest, isNew, xpBefore, xpAfter, nailed, acc: acc / history.length,
+                    streak: s.n, challenge: variant === 'challenge' && challenge ? challenge.score : null
+                };
+                if (variant === 'challenge' && challenge) challenge.active = false;
+
+                endInfo.rank = null;
+                show('end');
+                renderEnd(true);
+                submitScore();
+            }
+
+            function renderEnd(animate) {
+                const e = endInfo;
+                const badge = $('end-badge');
+                const scoreEl = $('end-score');
+                const first = e.isNew && !e.prevBest;
+                badge.className = 'end-badge' + (e.isNew ? ' gold' : '');
+                badge.innerHTML = (e.isNew ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="#FFB020" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"></path></svg>' : '') +
+                    escapeHtml(e.isNew ? (first ? t.firstRecord : t.newRecord) : (variant === 'daily' ? t.dailyOver : t.gameOver));
+                scoreEl.classList.toggle('shine', e.isNew);
+                if (animate) countUp(scoreEl, score, '', 1100); else scoreEl.textContent = fmtNum(score);
+                $('end-sub').innerHTML = e.isNew
+                    ? (first ? escapeHtml(t.firstSub) : t.beforeRec(fmtNum(e.prevBest), fmtNum(score - e.prevBest)))
+                    : t.missed(fmtNum(e.prevBest), fmtNum(e.prevBest - score));
+
+                const sq = $('end-squares');
+                sq.innerHTML = '';
+                history.forEach(h => { const s = document.createElement('span'); s.className = segClass(h.pts); sq.appendChild(s); });
+
+                const ch = $('end-challenge');
+                if (e.challenge !== null) {
+                    ch.classList.remove('hidden');
+                    ch.innerHTML = score > e.challenge ? t.challengeWon(fmtNum(score), fmtNum(e.challenge)) : t.challengeLost(fmtNum(score), fmtNum(e.challenge));
+                } else ch.classList.add('hidden');
+
+                renderRank();
+
+                const lvB = levelOf(e.xpBefore), lvA = levelOf(e.xpAfter);
+                const into = e.xpAfter % XP_PER_LEVEL;
+                $('end-level-eyebrow').textContent = lvA > lvB ? t.levelUp(lvA) : `${t.levelNow(lvA)} · ${t.gainedXp(fmtNum(e.xpAfter - e.xpBefore))}`;
+                $('end-level-name').textContent = levelName(lvA);
+                $('end-xp-text').textContent = t.xpTo(fmtNum(into), lvA + 1);
+                const fill = $('end-xp-fill');
+                if (animate) {
+                    fill.style.transition = 'none';
+                    fill.style.width = (lvA > lvB ? 0 : (e.xpBefore % XP_PER_LEVEL) / XP_PER_LEVEL * 100) + '%';
+                    void fill.offsetWidth;
+                    fill.style.transition = '';
+                    setTimeout(() => fill.style.width = (into / XP_PER_LEVEL * 100) + '%', 300);
+                } else fill.style.width = (into / XP_PER_LEVEL * 100) + '%';
+
+                $('st-nailed').textContent = fmtNum(e.nailed);
+                $('st-combo').textContent = '×' + comboMax;
+                $('st-acc').textContent = Math.round(e.acc) + ' %';
+                $('end-streak-text').innerHTML = t.streakMsg(e.streak);
+
+                const ul = $('history');
+                ul.innerHTML = '';
+                ul.classList.toggle('duel', mode === 'duel');
+                history.forEach(h => {
+                    const li = document.createElement('li');
+                    li.innerHTML = '<span class="e"></span><span><span class="n"></span><span class="d"></span></span><span class="p"></span>';
+                    if (mode === 'duel') {
+                        const { a, b } = h.pair;
+                        const heavy = a.g > b.g ? a : b;
+                        const pick = h.t < 0 ? a : b;
+                        li.querySelector('.e').textContent = a.e + b.e;
+                        li.querySelector('.e').classList.add('pair');
+                        li.querySelector('.n').textContent = `${name(a)} ${t.vs} ${name(b)}`;
+                        li.querySelector('.d').textContent = t.duelHistory(name(pick), fmtRatio(tToRatio(h.t)), name(heavy), fmtRatio(realRatio(h.pair)));
+                    } else {
+                        li.querySelector('.e').textContent = h.it.e;
+                        li.querySelector('.n').textContent = name(h.it);
+                        li.querySelector('.d').textContent = t.historyLine(fmtWeight(h.guess), fmtWeight(h.it.g));
+                    }
+                    const p = li.querySelector('.p');
+                    p.textContent = fmtNum(h.pts);
+                    p.style.color = h.pts >= GREAT ? 'var(--lime)' : h.pts >= 500 ? 'var(--amber)' : 'var(--red)';
+                    ul.appendChild(li);
+                });
+
+                if (animate) {
+                    if (e.isNew) { setTimeout(() => { sfx.record(); buzz([30, 50, 30, 50, 60]); confetti(140); }, 350); }
+                    else if (lvA > lvB) { setTimeout(() => { sfx.perfect(); confetti(60); }, 350); }
+                    else sfx.good();
+                }
+            }
+
+            // ================= Ranking online =================
+            // Si la API no responde, el juego sigue funcionando igual (el ranking simplemente no aparece).
+            const API = 'https://zonadepicada.es/gtm-api/index.php';
+            const NICK_RE = /^[\p{L}\p{N} _.\-]{2,16}$/u;
+            const getNick = () => { const n = load(K.nick, ''); return typeof n === 'string' && NICK_RE.test(n) ? n : ''; };
+            const ymdDash = today;  // ya viene como AAAA-MM-DD
+
+            function api(action, query = '', body) {
+                if (window.GTM_CG) return Promise.reject(new Error('off'));
+                const ctrl = new AbortController();
+                const tm = setTimeout(() => ctrl.abort(), 8000);
+                // text/plain evita la petición previa (preflight) de CORS
+                const opts = body ? { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) } : {};
+                return fetch(`${API}?action=${action}${query}`, { ...opts, signal: ctrl.signal, cache: 'no-store' })
+                    .then(r => r.json().catch(() => ({ ok: false })))
+                    .then(d => { if (!d || !d.ok) throw new Error((d && d.error) || 'api'); return d; })
+                    .finally(() => clearTimeout(tm));
+            }
+
+            // ---------- Panel lateral del inicio (solo pantallas anchas) ----------
+            const wide = matchMedia('(min-width: 1100px)');
+            let sideAt = 0, sideBusy = false, factIdx = -1, factTimer = null;
+            function renderSide() {
+                if (!wide.matches) { clearInterval(factTimer); factTimer = null; return; }
+                if (factIdx < 0) nextFact(false);
+                else showFact(false);
+                if (!factTimer) factTimer = setInterval(() => { if (!screens.home.classList.contains('hidden') && !document.hidden) nextFact(true); }, 8000);
+                if (sideBusy || Date.now() - sideAt < 60000) return;
+                sideBusy = true;
+                const list = $('side-top');
+                const msg = txt => { list.innerHTML = '<li class="msg"></li>'; list.firstChild.textContent = txt; };
+                if (!list.children.length) msg(t.rankLoading);
+                api('top', '&mode=classic&scope=all')
+                    .then(d => {
+                        sideAt = Date.now();
+                        if (!d.top.length) return msg(t.rankEmpty);
+                        list.innerHTML = '';
+                        d.top.slice(0, 5).forEach((row, i) => {
+                            const li = document.createElement('li');
+                            li.innerHTML = '<span class="pos"></span><span class="nm"></span><span class="sc"></span>';
+                            li.querySelector('.pos').textContent = i + 1;
+                            li.querySelector('.nm').textContent = row.nick;
+                            li.querySelector('.sc').textContent = fmtNum(row.score);
+                            list.appendChild(li);
+                        });
+                    })
+                    .catch(() => { sideAt = Date.now(); msg(t.rankError); })
+                    .finally(() => { sideBusy = false; });
+            }
+            function showFact() {
+                const it = ITEMS[factIdx];
+                $('fact-emoji').textContent = it.e;
+                $('fact-name').textContent = name(it);
+                $('fact-weight').textContent = fmtWeight(it.g);
+                $('fact-text').textContent = fact(it);
+            }
+            function nextFact(animate) {
+                let i;
+                do { i = Math.floor(Math.random() * ITEMS.length); } while (i === factIdx && ITEMS.length > 1);
+                factIdx = i;
+                const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!animate || reduce) return showFact();
+                const els = [$('fact-body'), $('fact-text')];
+                els.forEach(el => el.classList.add('fade'));
+                setTimeout(() => { showFact(); els.forEach(el => el.classList.remove('fade')); }, 350);
+            }
+            $('side-rank-more').addEventListener('click', () => { sfx.tap(); openRanking('classic', 'all'); });
+            wide.addEventListener('change', () => { if (!screens.home.classList.contains('hidden')) renderSide(); });
+
+            // ---------- Objetos flotando a los lados (solo pantallas anchas) ----------
+            (function makeFloaters() {
+                const box = $('floaters');
+                const pool = shuffle(ITEMS.slice()).slice(0, 18);
+                pool.forEach((it, i) => {
+                    const sp = document.createElement('span');
+                    const left = i % 2 === 0;
+                    const f = 0.05 + Math.random() * 0.5;  // posición dentro del hueco libre de su lado
+                    const y = (i / pool.length) * 92 + Math.random() * 6;
+                    const size = 30 + Math.random() * 34;
+                    sp.textContent = it.e;
+                    sp.className = left ? 'l' : 'r';
+                    sp.style.cssText = `--f:${f.toFixed(3)};top:${y}%;font-size:${size}px;--d:${14 + Math.random() * 14}s;--delay:${-Math.random() * 20}s;` +
+                        `--dx:${(Math.random() * 40 - 20).toFixed(0)}px;--dy:${(-20 - Math.random() * 50).toFixed(0)}px;` +
+                        `--r0:${(Math.random() * 20 - 10).toFixed(0)}deg;--r1:${(Math.random() * 20 - 10).toFixed(0)}deg`;
+                    box.appendChild(sp);
+                });
+            })();
+
+            // «X personas han jugado hoy» (se pide como mucho una vez por minuto)
+            let liveCache = null, liveAt = 0, liveBusy = false;
+            function renderLive() {
+                const box = $('live-today');
+                if (liveCache && liveCache.today_players > 0) {
+                    $('live-text').textContent = t.liveToday(liveCache.today_players, fmtNum(liveCache.today_games));
+                    box.classList.remove('hidden');
+                } else box.classList.add('hidden');
+                if (liveBusy || Date.now() - liveAt < 60000) return;
+                liveBusy = true;
+                api('stats').then(d => { liveCache = d; liveAt = Date.now(); if (!screens.home.classList.contains('hidden')) renderLive(); })
+                    .catch(() => { liveAt = Date.now(); })
+                    .finally(() => { liveBusy = false; });
+            }
+
+            function submitScore() {
+                const e = endInfo;
+                if (!e || e.rank === 'sending' || (e.rank && e.rank.ok)) return;
+                const answers = history.map(h => mode === 'duel'
+                    ? { a: ITEMS.indexOf(h.pair.a), b: ITEMS.indexOf(h.pair.b), t: h.t }
+                    : { i: ITEMS.indexOf(h.it), g: h.guess });
+                e.rank = 'sending';
+                renderRank();
+                const nick = getNick();
+                api('submit', '', { mode, variant, day: variant === 'daily' ? ymdDash() : null, nick, answers })
+                    .then(d => { d.anon = !nick; liveAt = 0; if (endInfo === e) { e.rank = d; renderRank(); } })
+                    .catch(() => { if (endInfo === e) { e.rank = 'error'; renderRank(); } });
+            }
+
+            function renderRank() {
+                const card = $('rank-card');
+                const e = endInfo;
+                if (!e) return;
+                card.classList.remove('hidden');
+                const nick = getNick();
+                const r = e.rank;
+                const resultHead = () => {
+                    const lines = [t.rankPos(fmtNum(r.rank), fmtNum(r.games))];
+                    if (r.daily_rank) lines.push(t.rankDaily(fmtNum(r.daily_rank), fmtNum(r.daily_games)));
+                    return `<div class="rank-head"><div class="rank-big">${escapeHtml(t.rankTop(r.top_percent))}</div><div class="rank-lines">${lines.join('<br>')}</div></div>`;
+                };
+                if (!nick || e.editNick) {
+                    const okR = r && r.ok;
+                    card.innerHTML = (okR ? resultHead() : '') + `<div class="rank-lines rank-ask"></div>
+                        <form class="rank-form" novalidate><input type="text" maxlength="16" autocomplete="nickname" enterkeyhint="send"><button type="submit"></button></form>
+                        <div class="rank-err"></div>
+                        <div class="rank-links"><span></span><button type="button" class="text-btn" data-rk="see"></button></div>`;
+                    card.querySelector('.rank-ask').textContent = t.rankAsk;
+                    card.querySelector('[data-rk=see]').textContent = t.seeRank;
+                    card.querySelector('[data-rk=see]').addEventListener('click', () => openRanking(mode, variant === 'daily' ? 'daily' : 'all'));
+                    const inp = card.querySelector('input');
+                    inp.placeholder = t.nickPlaceholder;
+                    inp.setAttribute('aria-label', t.nickPlaceholder);
+                    inp.value = nick;
+                    card.querySelector('button').textContent = t.nickSave;
+                    card.querySelector('form').addEventListener('submit', ev => {
+                        ev.preventDefault();
+                        const v = inp.value.trim().replace(/\s+/g, ' ');
+                        if (!NICK_RE.test(v)) { card.querySelector('.rank-err').textContent = t.nickInvalid; inp.focus(); return; }
+                        save(K.nick, v);
+                        e.editNick = false;
+                        sfx.tap();
+                        if (okR && r.anon && r.id) {
+                            // La partida ya estaba guardada sin nombre: se le pone el apodo, sin contarla dos veces
+                            api('claim', '', { id: r.id, token: r.token, nick: v }).then(() => { r.anon = false; }).catch(() => { }).finally(() => { if (endInfo === e) renderRank(); });
+                            renderRank();
+                        } else if (okR) renderRank();
+                        else { e.rank = null; submitScore(); }
+                    });
+                    return;
+                }
+                let head;
+                if (r === 'sending' || r === null) head = `<div class="rank-lines">${escapeHtml(t.rankSending)}</div>`;
+                else if (r === 'error' || !r.ok) head = `<div class="rank-lines">${escapeHtml(t.rankError)}</div><button type="button" class="ghost-btn" data-rk="retry">${escapeHtml(t.rankRetry)}</button>`;
+                else head = null;
+                card.innerHTML = (head ? `<div class="rank-head">${head}</div>` : resultHead()) + `
+                    <div class="rank-links"><span class="rank-muted"></span><span><button type="button" class="text-btn" data-rk="nick"></button> · <button type="button" class="text-btn" data-rk="see"></button></span></div>`;
+                card.querySelector('.rank-muted').textContent = t.rankAs(nick);
+                card.querySelector('[data-rk=nick]').textContent = t.changeNick;
+                card.querySelector('[data-rk=see]').textContent = t.seeRank;
+                card.querySelectorAll('[data-rk]').forEach(b => b.addEventListener('click', () => {
+                    const k = b.dataset.rk;
+                    if (k === 'retry') { e.rank = null; submitScore(); }
+                    else if (k === 'nick') { e.editNick = true; renderRank(); card.querySelector('input').focus(); }
+                    else openRanking(mode, variant === 'daily' ? 'daily' : 'all');
+                }));
+            }
+
+            let rdMode = 'classic', rdScope = 'all', rdReq = 0;
+            function openRanking(m, sc) {
+                rdMode = m; rdScope = m === 'duel' ? 'all' : sc;
+                const dlg = $('rank-dialog');
+                if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+                loadRanking();
+            }
+            function loadRanking() {
+                $$('[data-rd-mode]').forEach(b => { const on = b.dataset.rdMode === rdMode; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+                $$('[data-rd-scope]').forEach(b => { const on = b.dataset.rdScope === rdScope; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); b.disabled = rdMode === 'duel' && b.dataset.rdScope === 'daily'; });
+                const list = $('rd-list'), foot = $('rd-foot');
+                const msg = txt => { list.innerHTML = '<li class="rd-msg"></li>'; list.firstChild.textContent = txt; };
+                msg(t.rankLoading);
+                foot.textContent = rdMode === 'duel' ? t.rankDailyNote : '';
+                const req = ++rdReq;
+                api('top', `&mode=${rdMode}&scope=${rdScope}` + (rdScope === 'daily' ? `&day=${ymdDash()}` : ''))
+                    .then(d => {
+                        if (req !== rdReq) return;
+                        if (!d.top.length) return msg(t.rankEmpty);
+                        const me = getNick().toLowerCase();
+                        list.innerHTML = '';
+                        d.top.forEach((row, i) => {
+                            const li = document.createElement('li');
+                            if (me && row.nick.toLowerCase() === me) li.className = 'me';
+                            li.innerHTML = '<span class="pos"></span><span class="nm"></span><span class="sc"></span>';
+                            li.querySelector('.pos').textContent = i + 1;
+                            li.querySelector('.nm').textContent = row.nick;
+                            li.querySelector('.sc').textContent = fmtNum(row.score);
+                            list.appendChild(li);
+                        });
+                        foot.textContent = (rdMode === 'duel' ? t.rankDailyNote + ' ' : '') + t.rankGames(fmtNum(d.games));
+                    })
+                    .catch(() => { if (req === rdReq) msg(t.rankError); });
+            }
+            $$('[data-rd-mode]').forEach(b => b.addEventListener('click', () => { rdMode = b.dataset.rdMode; if (rdMode === 'duel') rdScope = 'all'; loadRanking(); }));
+            $$('[data-rd-scope]').forEach(b => b.addEventListener('click', () => { rdScope = b.dataset.rdScope; loadRanking(); }));
+            $('rd-close').addEventListener('click', () => $('rank-dialog').close());
+            $('rank-dialog').addEventListener('click', ev => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
+            $('btn-rank-home').addEventListener('click', () => { sfx.tap(); openRanking(load(K.lastMode, 'classic') === 'duel' ? 'duel' : 'classic', 'all'); });
+
+            function baseUrl() { return location.origin + location.pathname; }
+
+            function copyText(text, okMsg) {
+                const done = () => toast(okMsg);
+                if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => prompt(t.copyPrompt, text));
+                else prompt(t.copyPrompt, text);
+            }
+
+            $('btn-share').addEventListener('click', () => {
+                const squares = history.map(h => h.pts >= GREAT ? '🟩' : h.pts >= 500 ? '🟨' : h.pts > 0 ? '🟧' : '🟥').join('');
+                const url = baseUrl() + (lang === 'en' ? '?lang=en' : '');
+                copyText(`⚖️ Guess the Mass · ${modeName(mode)} — ${fmtNum(score)}/${fmtNum(ROUNDS * 1000)}\n${squares}\n${url}`, t.copied);
+            });
+
+            $('btn-challenge').addEventListener('click', () => {
+                const url = `${baseUrl()}?reto=${seed}&m=${mode === 'duel' ? 'd' : 'c'}&p=${score}` + (lang === 'en' ? '&lang=en' : '');
+                const text = t.challengeText(fmtNum(score), modeName(mode));
+                if (navigator.share) navigator.share({ title: 'Guess the Mass', text, url }).catch(() => { });
+                else copyText(text + '\n' + url, t.linkCopied);
+            });
+
+            // ---------- Arranque ----------
+            const savedUnits = load(K.units, null);
+            if (SYSTEMS[savedUnits]) { units = savedUnits; unitsSaved = true; }
+            setLang(detectLang(), false);
+            show('home');
+        };
+        window.gtmWhenReady(window.gtmBoot);
+    </script>
+</body>
+
+</html>
