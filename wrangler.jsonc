@@ -1,0 +1,8 @@
+{
+  // Configuración para publicar el juego en Cloudflare (web estática, sin código de servidor)
+  "name": "guess-the-mass",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}

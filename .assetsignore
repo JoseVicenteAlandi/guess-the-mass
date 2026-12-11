@@ -1,0 +1,10 @@
+# Archivos que NO se publican en la web
+.git
+.github
+server
+wrangler.jsonc
+.assetsignore
+README.md
+node_modules
+.wrangler
+.gitignore
