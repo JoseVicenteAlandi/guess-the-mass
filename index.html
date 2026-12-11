@@ -499,6 +499,11 @@
         .note svg { flex-shrink: 0; }
         .end-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
         /* ---------- Ranking ---------- */
+        .live-today { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: #DCEFFF; margin-top: -4px; }
+        .live-today.hidden { display: none; }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(198, 255, 61, .6); animation: live 1.8s ease-out infinite; flex-shrink: 0; }
+        @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(198, 255, 61, .6); } 100% { box-shadow: 0 0 0 9px rgba(198, 255, 61, 0); } }
+        @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
         .top-right { display: flex; align-items: center; gap: 8px; }
         .logo-text, .streak-chip { white-space: nowrap; }
         @media (max-width: 400px) {
@@ -635,6 +640,8 @@
                     <b id="daily-countdown">--:--:--</b>
                 </span>
             </button>
+
+            <div class="live-today hidden" id="live-today"><span class="live-dot" aria-hidden="true"></span><span id="live-text"></span></div>
 
             <div class="section-label" data-i18n="pickMode"></div>
             <div class="modes">
@@ -1018,7 +1025,95 @@
                 { e: '🐘', g: 6000000, es: ['Elefante africano', 'Un macho adulto', 'Es el animal terrestre más pesado.'], en: ['African elephant', 'An adult male', 'The heaviest land animal.'] },
                 { e: '🚌', g: 12000000, es: ['Autobús', 'Un autobús urbano vacío', 'Lleno de gente puede superar las {w:18000000}.'], en: ['Bus', 'An empty city bus', 'Packed with people it can top {w:18000000}.'] },
                 { e: '✈️', g: 42000000, es: ['Avión Airbus A320', 'Vacío, sin pasajeros ni combustible', 'Al despegar puede llegar a {w:78000000}.'], en: ['Airbus A320 plane', 'Empty, no passengers or fuel', 'At take-off it can reach {w:78000000}.'] },
-                { e: '🐋', g: 150000000, es: ['Ballena azul', 'Una adulta', 'Es el animal más pesado que ha existido nunca.'], en: ['Blue whale', 'An adult', 'The heaviest animal that has ever lived.'] }
+                { e: '🐋', g: 150000000, es: ['Ballena azul', 'Una adulta', 'Es el animal más pesado que ha existido nunca.'], en: ['Blue whale', 'An adult', 'The heaviest animal that has ever lived.'] },
+                { e: '🦟', g: 0.0025, es: ['Mosquito', 'Un mosquito hembra en ayunas', 'Puede beber hasta el triple de su peso en sangre.'], en: ['Mosquito', 'A female mosquito before feeding', 'It can drink up to three times its own weight in blood.'] },
+                { e: '🐞', g: 0.02, es: ['Mariquita', 'Una mariquita de siete puntos', 'Puede comerse unos 5.000 pulgones a lo largo de su vida.'], en: ['Ladybird', 'A seven-spot ladybird', 'It can eat around 5,000 aphids in its lifetime.'] },
+                { e: '🍚', g: 0.025, es: ['Grano de arroz', 'Un solo grano de arroz crudo', 'En {w:1000} de arroz hay unos 40.000 granos.'], en: ['Grain of rice', 'A single uncooked grain of rice', 'There are about 40,000 grains in {w:1000} of rice.'] },
+                { e: '💎', g: 0.2, es: ['Diamante de 1 quilate', 'Un diamante tallado de un quilate', 'El quilate viene de las semillas de algarrobo que se usaban como pesa.'], en: ['1-carat diamond', 'A cut one-carat diamond', 'The carat comes from carob seeds once used as weights.'] },
+                { e: '🦋', g: 0.5, es: ['Mariposa monarca', 'Una mariposa monarca adulta', 'Migra hasta 4.000 km entre Canadá y México.'], en: ['Monarch butterfly', 'An adult monarch butterfly', 'It migrates up to 4,000 km between Canada and Mexico.'] },
+                { e: '🏓', g: 2.7, es: ['Pelota de ping-pong', 'Una pelota reglamentaria', 'Desde el año 2000 mide 40 mm; antes medía 38 mm.'], en: ['Ping-pong ball', 'An official ball', 'Since 2000 it has been 40 mm across; before that it was 38 mm.'] },
+                { e: '🎈', g: 3, es: ['Globo de fiesta', 'Un globo de látex inflado', 'El helio pesa unas 7 veces menos que el aire.'], en: ['Party balloon', 'An inflated latex balloon', 'Helium is about 7 times lighter than air.'] },
+                { e: '💍', g: 4, es: ['Anillo de oro', 'Una alianza de oro sencilla', 'Todo el oro extraído en la historia cabría en un cubo de unos 22 m de lado.'], en: ['Gold ring', 'A plain gold wedding band', 'All the gold ever mined would fit in a cube about 22 m on each side.'] },
+                { e: '🎲', g: 4.5, es: ['Dado', 'Un dado de seis caras normal', 'Las caras opuestas siempre suman 7.'], en: ['Die', 'A regular six-sided die', 'Opposite faces always add up to 7.'] },
+                { e: '🦇', g: 5, es: ['Murciélago enano', 'Un murciélago común de ciudad', 'Puede comerse unos 3.000 mosquitos en una sola noche.'], en: ['Pipistrelle bat', 'A common town bat', 'It can eat about 3,000 mosquitoes in a single night.'] },
+                { e: '💳', g: 5.5, es: ['Tarjeta de crédito', 'Una tarjeta de plástico', 'Mide 85,6 × 54 mm en todo el mundo.'], en: ['Credit card', 'A plastic card', 'It measures 85.6 × 54 mm all over the world.'] },
+                { e: '🦎', g: 7, es: ['Lagartija', 'Una lagartija de pared adulta', 'Puede soltar la cola para escapar, y le vuelve a crecer.'], en: ['Wall lizard', 'An adult wall lizard', 'It can drop its tail to escape, and the tail grows back.'] },
+                { e: '🌰', g: 9, es: ['Castaña', 'Una castaña asada', 'Fue un alimento básico en Europa antes de que llegara la patata.'], en: ['Chestnut', 'A roasted chestnut', 'It was a staple food in Europe before the potato arrived.'] },
+                { e: '🐌', g: 10, es: ['Caracol', 'Un caracol de jardín', 'Tiene miles de dientes diminutos.'], en: ['Snail', 'A garden snail', 'It has thousands of tiny teeth.'] },
+                { e: '🔑', g: 11, es: ['Llave de casa', 'Una llave de puerta de latón', 'El latón es una mezcla de cobre y zinc.'], en: ['House key', 'A brass door key', 'Brass is a mix of copper and zinc.'] },
+                { e: '🪥', g: 18, es: ['Cepillo de dientes', 'Un cepillo manual', 'Los dentistas recomiendan cambiarlo cada tres meses.'], en: ['Toothbrush', 'A manual toothbrush', 'Dentists recommend replacing it every three months.'] },
+                { e: '🔋', g: 23, es: ['Pila AA', 'Una pila alcalina normal', 'Da 1,5 voltios, como las AAA, que son más pequeñas.'], en: ['AA battery', 'A regular alkaline battery', 'It gives 1.5 volts, the same as the smaller AAA.'] },
+                { e: '👓', g: 25, es: ['Gafas', 'Unas gafas graduadas', 'Las primeras gafas aparecieron en Italia hacia el año 1290.'], en: ['Glasses', 'A pair of prescription glasses', 'The first eyeglasses appeared in Italy around 1290.'] },
+                { e: '🐸', g: 25, es: ['Rana', 'Una rana común adulta', 'Absorbe agua por la piel: no necesita beber.'], en: ['Frog', 'An adult common frog', 'It absorbs water through its skin, so it never needs to drink.'] },
+                { e: '🐦', g: 30, es: ['Gorrión', 'Un gorrión común', 'Lleva miles de años viviendo cerca de las personas.'], en: ['Sparrow', 'A house sparrow', 'It has lived alongside people for thousands of years.'] },
+                { e: '⌚', g: 40, es: ['Reloj inteligente', 'Un smartwatch de pulsera', 'Mide el pulso con luz verde, que la sangre absorbe.'], en: ['Smartwatch', 'A wrist smartwatch', 'It measures your pulse with green light, which blood absorbs.'] },
+                { e: '⛳', g: 45.9, es: ['Pelota de golf', 'Una pelota reglamentaria', 'Tiene entre 300 y 500 hoyuelos para volar más lejos.'], en: ['Golf ball', 'An official ball', 'It has 300 to 500 dimples to help it fly further.'] },
+                { e: '🕷️', g: 50, es: ['Tarántula', 'Una tarántula adulta', 'Las hembras pueden vivir más de 20 años.'], en: ['Tarantula', 'An adult tarantula', 'Females can live for more than 20 years.'] },
+                { e: '🥐', g: 55, es: ['Cruasán', 'Un cruasán de panadería', 'Su antepasado es el kipferl austriaco.'], en: ['Croissant', 'A bakery croissant', 'Its ancestor is the Austrian kipferl.'] },
+                { e: '🥕', g: 70, es: ['Zanahoria', 'Una zanahoria mediana', 'Las primeras zanahorias cultivadas eran moradas o amarillas.'], en: ['Carrot', 'A medium carrot', 'The first cultivated carrots were purple or yellow.'] },
+                { e: '🥝', g: 75, es: ['Kiwi', 'Un kiwi mediano', 'Tiene más vitamina C que una naranja del mismo peso.'], en: ['Kiwi fruit', 'A medium kiwi', 'It has more vitamin C than the same weight of orange.'] },
+                { e: '🍋', g: 100, es: ['Limón', 'Un limón mediano', 'Un limonero puede dar fruta durante todo el año.'], en: ['Lemon', 'A medium lemon', 'A lemon tree can bear fruit all year round.'] },
+                { e: '🍫', g: 100, es: ['Tableta de chocolate', 'Una tableta normal', 'Los aztecas usaban los granos de cacao como moneda.'], en: ['Chocolate bar', 'A standard bar', 'The Aztecs used cocoa beans as money.'] },
+                { e: '🧻', g: 110, es: ['Rollo de papel higiénico', 'Un rollo normal', 'El papel higiénico en rollo se empezó a vender hacia 1890.'], en: ['Toilet roll', 'A regular roll', 'Toilet paper on a roll went on sale around 1890.'] },
+                { e: '🐹', g: 130, es: ['Hámster', 'Un hámster sirio adulto', 'Puede correr varios kilómetros cada noche en su rueda.'], en: ['Hamster', 'An adult Syrian hamster', 'It can run several kilometres a night on its wheel.'] },
+                { e: '🥔', g: 150, es: ['Patata', 'Una patata mediana', 'Llegó a Europa desde los Andes en el siglo XVI.'], en: ['Potato', 'A medium potato', 'It reached Europe from the Andes in the 16th century.'] },
+                { e: '🥑', g: 170, es: ['Aguacate', 'Un aguacate Hass', 'Para los botánicos es una baya.'], en: ['Avocado', 'A Hass avocado', 'Botanically, it is a berry.'] },
+                { e: '🍊', g: 200, es: ['Naranja', 'Una naranja de zumo grande', 'España es el mayor exportador de naranjas del mundo.'], en: ['Orange', 'A large juicing orange', 'Spain is the world\'s largest orange exporter.'] },
+                { e: '🧸', g: 250, es: ['Osito de peluche', 'Un peluche mediano', 'Se llama «Teddy» por el presidente Theodore Roosevelt.'], en: ['Teddy bear', 'A medium soft toy', 'It is named after President Theodore Roosevelt.'] },
+                { e: '🎧', g: 250, es: ['Auriculares de diadema', 'Unos auriculares grandes', 'Los primeros auriculares los usaban las telefonistas.'], en: ['Headphones', 'A pair of over-ear headphones', 'The first headphones were used by telephone operators.'] },
+                { e: '🎮', g: 280, es: ['Mando de consola', 'Un mando inalámbrico', 'Vibra gracias a pequeños motores con un peso descentrado.'], en: ['Game controller', 'A wireless controller', 'It vibrates thanks to small motors with off-centre weights.'] },
+                { e: '🐿️', g: 300, es: ['Ardilla roja', 'Una ardilla adulta', 'Olvida dónde entierra muchas bellotas, y así planta árboles.'], en: ['Red squirrel', 'An adult squirrel', 'It forgets where it buries many acorns, and so plants trees.'] },
+                { e: '☂️', g: 400, es: ['Paraguas', 'Un paraguas largo', 'En el siglo XVIII, en Inglaterra, se consideraba cosa de mujeres.'], en: ['Umbrella', 'A full-length umbrella', 'In 18th-century England it was seen as something only women carried.'] },
+                { e: '🎻', g: 450, es: ['Violín', 'Un violín sin estuche', 'Un Stradivarius puede costar más de 10 millones de euros.'], en: ['Violin', 'A violin without its case', 'A Stradivarius can sell for more than 10 million euros.'] },
+                { e: '🍇', g: 500, es: ['Racimo de uvas', 'Un racimo grande', 'Con algo más de {w:1000} de uva se hace una botella de vino.'], en: ['Bunch of grapes', 'A large bunch', 'A bottle of wine takes just over {w:1000} of grapes.'] },
+                { e: '🥇', g: 529, es: ['Medalla de oro olímpica', 'Una medalla de París 2024', 'Casi toda es de plata: solo lleva unos {w:6} de oro.'], en: ['Olympic gold medal', 'A Paris 2024 medal', 'It is almost all silver: there is only about {w:6} of gold.'] },
+                { e: '📕', g: 600, es: ['Novela de tapa dura', 'Un libro de unas 400 páginas', 'El papel de un libro suele pesar unos {w:80} por metro cuadrado.'], en: ['Hardback novel', 'A book of about 400 pages', 'Book paper usually weighs about {w:80} per square metre.'] },
+                { e: '🦞', g: 700, es: ['Bogavante', 'Un bogavante europeo', 'Su sangre es azulada porque lleva cobre.'], en: ['Lobster', 'A European lobster', 'Its blood is bluish because it contains copper.'] },
+                { e: '🥥', g: 700, es: ['Coco', 'Un coco sin la fibra exterior', 'Puede flotar en el mar y cruzar océanos antes de germinar.'], en: ['Coconut', 'A coconut without its outer husk', 'It can float across oceans before sprouting.'] },
+                { e: '📷', g: 800, es: ['Cámara réflex', 'Una réflex con su objetivo', '«Réflex» viene del espejo que refleja la imagen hacia el visor.'], en: ['DSLR camera', 'A DSLR with its lens', '"Reflex" comes from the mirror that reflects the image into the viewfinder.'] },
+                { e: '🦔', g: 800, es: ['Erizo', 'Un erizo europeo adulto', 'Tiene entre 5.000 y 7.000 púas.'], en: ['Hedgehog', 'An adult European hedgehog', 'It has between 5,000 and 7,000 spines.'] },
+                { e: '🎺', g: 1000, es: ['Trompeta', 'Una trompeta sin estuche', 'Si estiraras su tubo, mediría unos 1,4 m.'], en: ['Trumpet', 'A trumpet without its case', 'If you straightened its tubing, it would be about 1.4 m long.'] },
+                { e: '🥛', g: 1030, es: ['Litro de leche', 'Un brik de un litro, solo el contenido', 'Pesa algo más que un litro de agua por las proteínas y minerales disueltos.'], en: ['Litre of milk', 'One litre of milk, contents only', 'It weighs a bit more than a litre of water because of its dissolved proteins and minerals.'] },
+                { e: '🐇', g: 2000, es: ['Conejo', 'Un conejo doméstico', 'Sus dientes no paran de crecer en toda su vida.'], en: ['Rabbit', 'A pet rabbit', 'Its teeth never stop growing.'] },
+                { e: '🛹', g: 2300, es: ['Monopatín', 'Un skate completo', 'Lo inventaron surfistas de California en los años 50.'], en: ['Skateboard', 'A complete skateboard', 'It was invented by Californian surfers in the 1950s.'] },
+                { e: '🦉', g: 2500, es: ['Búho real', 'Un búho real adulto', 'Puede girar la cabeza unos 270 grados.'], en: ['Eagle owl', 'An adult eagle owl', 'It can turn its head about 270 degrees.'] },
+                { e: '🐙', g: 3000, es: ['Pulpo', 'Un pulpo común', 'Tiene tres corazones y la sangre azul.'], en: ['Octopus', 'A common octopus', 'It has three hearts and blue blood.'] },
+                { e: '🧀', g: 3000, es: ['Queso manchego', 'Un queso entero curado', 'Solo puede hacerse con leche de oveja manchega.'], en: ['Manchego cheese', 'A whole cured wheel', 'It can only be made with milk from Manchega sheep.'] },
+                { e: '🦩', g: 3500, es: ['Flamenco', 'Un flamenco común adulto', 'Es rosa por los pigmentos de lo que come.'], en: ['Flamingo', 'An adult greater flamingo', 'It is pink because of pigments in its food.'] },
+                { e: '🎃', g: 4000, es: ['Calabaza', 'Una calabaza de Halloween', 'La más pesada del mundo superó los {w:1247000}.'], en: ['Pumpkin', 'A Halloween pumpkin', 'The heaviest ever topped {w:1247000}.'] },
+                { e: '🦅', g: 4000, es: ['Águila real', 'Un águila real adulta', 'Puede ver una liebre a más de 3 km.'], en: ['Golden eagle', 'An adult golden eagle', 'It can spot a hare more than 3 km away.'] },
+                { e: '🪑', g: 5000, es: ['Silla de comedor', 'Una silla de madera', 'Los egipcios ya usaban sillas hace más de 4.000 años.'], en: ['Dining chair', 'A wooden chair', 'Egyptians were using chairs more than 4,000 years ago.'] },
+                { e: '🏆', g: 6175, es: ['Copa del Mundo', 'El trofeo del Mundial de fútbol', 'Es de oro de 18 quilates y mide 36,8 cm.'], en: ['World Cup trophy', 'The FIFA World Cup trophy', 'It is made of 18-carat gold and stands 36.8 cm tall.'] },
+                { e: '🎳', g: 6500, es: ['Bola de bolos', 'Una bola de bolera', 'Las más pesadas permitidas son de {w:7257}.'], en: ['Bowling ball', 'A bowling alley ball', 'The heaviest allowed is {w:7257}.'] },
+                { e: '🦊', g: 6500, es: ['Zorro', 'Un zorro rojo adulto', 'Usa más de 20 sonidos distintos para comunicarse.'], en: ['Fox', 'An adult red fox', 'It uses more than 20 different sounds to communicate.'] },
+                { e: '🦃', g: 9000, es: ['Pavo', 'Un pavo de granja', 'Los pavos salvajes sí pueden volar.'], en: ['Turkey', 'A farm turkey', 'Wild turkeys can actually fly.'] },
+                { e: '🧳', g: 10000, es: ['Maleta de cabina', 'Una maleta de mano bien llena', 'La maleta con ruedas no se inventó hasta 1970.'], en: ['Cabin suitcase', 'A well-packed carry-on', 'The wheeled suitcase was not invented until 1970.'] },
+                { e: '🦢', g: 10000, es: ['Cisne', 'Un cisne vulgar adulto', 'Es una de las aves voladoras más pesadas.'], en: ['Swan', 'An adult mute swan', 'It is one of the heaviest flying birds.'] },
+                { e: '🛴', g: 12000, es: ['Patinete eléctrico', 'Un patinete de ciudad', 'En ciudad suelen estar limitados a 25 km/h.'], en: ['E-scooter', 'A city e-scooter', 'In cities they are usually limited to 25 km/h.'] },
+                { e: '📺', g: 17000, es: ['Televisor de 55"', 'Una tele plana con su pie', 'Una tele de tubo de 32" pesaba más de {w:50000}.'], en: ['55" TV', 'A flat-screen TV with its stand', 'A 32" tube TV weighed more than {w:50000}.'] },
+                { e: '🛞', g: 20000, es: ['Rueda de coche', 'Llanta y neumático', 'John Dunlop patentó el neumático con aire en 1888 para la bici de su hijo.'], en: ['Car wheel', 'Rim and tyre', 'John Dunlop patented the air-filled tyre in 1888 for his son\'s bike.'] },
+                { e: '🏋️', g: 20000, es: ['Barra olímpica', 'La barra de halterofilia masculina, sin discos', 'La de mujeres pesa {w:15000}.'], en: ['Olympic barbell', 'The men\'s weightlifting bar, no plates', 'The women\'s bar weighs {w:15000}.'] },
+                { e: '🛏️', g: 25000, es: ['Colchón', 'Un colchón de matrimonio', 'Pasamos casi un tercio de la vida durmiendo.'], en: ['Mattress', 'A double mattress', 'We spend almost a third of our lives asleep.'] },
+                { e: '🐺', g: 35000, es: ['Lobo ibérico', 'Un lobo macho adulto', 'Su aullido se oye a 10 km de distancia.'], en: ['Iberian wolf', 'An adult male wolf', 'Its howl can be heard 10 km away.'] },
+                { e: '🐍', g: 40000, es: ['Pitón birmana', 'Una pitón adulta', 'Se traga a sus presas enteras.'], en: ['Burmese python', 'An adult python', 'It swallows its prey whole.'] },
+                { e: '🐐', g: 55000, es: ['Cabra', 'Una cabra doméstica adulta', 'Tiene las pupilas rectangulares.'], en: ['Goat', 'An adult domestic goat', 'It has rectangular pupils.'] },
+                { e: '🐑', g: 60000, es: ['Oveja', 'Una oveja adulta', 'Da unos {w:4000} de lana al año.'], en: ['Sheep', 'An adult sheep', 'It gives about {w:4000} of wool a year.'] },
+                { e: '🐗', g: 80000, es: ['Jabalí', 'Un jabalí macho', 'Todos los cerdos domésticos descienden de él.'], en: ['Wild boar', 'An adult male boar', 'All domestic pigs descend from it.'] },
+                { e: '🦘', g: 85000, es: ['Canguro rojo', 'Un canguro macho', 'Puede saltar casi 9 metros de un brinco.'], en: ['Red kangaroo', 'An adult male kangaroo', 'It can cover almost 9 metres in a single bound.'] },
+                { e: '🐼', g: 100000, es: ['Panda gigante', 'Un panda adulto', 'Pasa hasta 14 horas al día comiendo bambú.'], en: ['Giant panda', 'An adult panda', 'It spends up to 14 hours a day eating bamboo.'] },
+                { e: '🐖', g: 110000, es: ['Cerdo', 'Un cerdo de granja adulto', 'No puede sudar: se revuelca en el barro para refrescarse.'], en: ['Pig', 'An adult farm pig', 'It cannot sweat, so it rolls in mud to cool down.'] },
+                { e: '🦌', g: 150000, es: ['Ciervo', 'Un ciervo macho adulto', 'Las cuernas se le caen y le vuelven a crecer cada año.'], en: ['Red deer', 'An adult stag', 'It sheds its antlers and grows new ones every year.'] },
+                { e: '🦁', g: 180000, es: ['León', 'Un león macho adulto', 'Su rugido se oye a unos 8 km.'], en: ['Lion', 'An adult male lion', 'Its roar can be heard about 8 km away.'] },
+                { e: '🐬', g: 200000, es: ['Delfín mular', 'Un delfín adulto', 'Duerme con medio cerebro despierto.'], en: ['Bottlenose dolphin', 'An adult dolphin', 'It sleeps with half of its brain awake.'] },
+                { e: '🐅', g: 220000, es: ['Tigre de Bengala', 'Un tigre macho adulto', 'No hay dos tigres con las mismas rayas.'], en: ['Bengal tiger', 'An adult male tiger', 'No two tigers have the same stripes.'] },
+                { e: '🛢️', g: 136000, es: ['Barril de petróleo', 'Un barril lleno de crudo', 'Un barril son 159 litros.'], en: ['Barrel of oil', 'A full barrel of crude', 'A barrel holds 159 litres.'] },
+                { e: '🐊', g: 400000, es: ['Cocodrilo del Nilo', 'Un cocodrilo adulto', 'Puede pasar meses sin comer.'], en: ['Nile crocodile', 'An adult crocodile', 'It can go months without eating.'] },
+                { e: '🐪', g: 550000, es: ['Camello', 'Un camello adulto', 'La joroba guarda grasa, no agua.'], en: ['Camel', 'An adult camel', 'Its hump stores fat, not water.'] },
+                { e: '🚁', g: 3000000, es: ['Helicóptero', 'Un helicóptero de rescate', 'Leonardo da Vinci ya dibujó un «tornillo aéreo» hacia 1490.'], en: ['Helicopter', 'A rescue helicopter', 'Leonardo da Vinci sketched an "aerial screw" around 1490.'] },
+                { e: '🦖', g: 8000000, es: ['Tiranosaurio rex', 'Un T. rex adulto', 'Tenía uno de los mordiscos más fuertes de cualquier animal terrestre.'], en: ['Tyrannosaurus rex', 'An adult T. rex', 'It had one of the strongest bites of any land animal.'] },
+                { e: '🚛', g: 40000000, es: ['Camión cargado', 'Un tráiler lleno', 'En gran parte de Europa el límite es de 40 o 44 toneladas.'], en: ['Loaded lorry', 'A fully loaded articulated lorry', 'Across much of Europe the limit is 40 or 44 tonnes.'] },
+                { e: '🚂', g: 120000000, es: ['Locomotora', 'Una locomotora diésel de mercancías', 'Las de vapor gastaban toneladas de carbón y agua en cada viaje.'], en: ['Locomotive', 'A diesel freight locomotive', 'Steam engines burned through tonnes of coal and water on every trip.'] },
+                { e: '🗽', g: 225000000, es: ['Estatua de la Libertad', 'La estatua de Nueva York, sin el pedestal', 'Fue un regalo de Francia y llegó por mar en 350 piezas.'], en: ['Statue of Liberty', 'The New York statue, without its pedestal', 'It was a gift from France and arrived by sea in 350 pieces.'] },
             ];
 
             const T = {
@@ -1134,7 +1229,8 @@
                     copyPrompt: 'Copia tu resultado:',
                     challengeText: (s, m) => `⚖️ He sacado ${s} puntos en «${m}» de Guess the Mass. ¿Me superas con los mismos 10 objetos?`,
                     rankTitle: 'Ranking',
-                    rankAsk: '¿Qué tal lo has hecho comparado con los demás? Ponte un apodo y entra en el ranking.',
+                    rankAsk: '¿Quieres salir en el ranking? Ponte un apodo.',
+                    liveToday: (n, g) => (n === 1 ? '1 persona ha jugado hoy' : `${n} personas han jugado hoy`) + ` · ${g} ${g === '1' ? 'partida' : 'partidas'}`,
                     nickPlaceholder: 'Tu apodo',
                     nickSave: 'Entrar',
                     nickInvalid: 'Usa de 2 a 16 letras o números.',
@@ -1267,7 +1363,8 @@
                     copyPrompt: 'Copy your result:',
                     challengeText: (s, m) => `⚖️ I scored ${s} in “${m}” on Guess the Mass. Can you beat me with the same 10 items?`,
                     rankTitle: 'Leaderboard',
-                    rankAsk: 'How did you do against everyone else? Pick a nickname and join the leaderboard.',
+                    rankAsk: 'Want to be on the leaderboard? Pick a nickname.',
+                    liveToday: (n, g) => (n === 1 ? '1 person has played today' : `${n} people have played today`) + ` · ${g} ${g === '1' ? 'game' : 'games'}`,
                     nickPlaceholder: 'Your nickname',
                     nickSave: 'Join',
                     nickInvalid: 'Use 2 to 16 letters or numbers.',
@@ -1604,6 +1701,7 @@
                 } else cb.classList.add('hidden');
 
                 tickCountdown();
+                renderLive();
             }
 
             function tickCountdown() {
@@ -2187,7 +2285,7 @@
                 endInfo.rank = null;
                 show('end');
                 renderEnd(true);
-                if (getNick()) submitScore();
+                submitScore();
             }
 
             function renderEnd(animate) {
@@ -2285,6 +2383,21 @@
                     .finally(() => clearTimeout(tm));
             }
 
+            // «X personas han jugado hoy» (se pide como mucho una vez por minuto)
+            let liveCache = null, liveAt = 0, liveBusy = false;
+            function renderLive() {
+                const box = $('live-today');
+                if (liveCache && liveCache.today_players > 0) {
+                    $('live-text').textContent = t.liveToday(liveCache.today_players, fmtNum(liveCache.today_games));
+                    box.classList.remove('hidden');
+                } else box.classList.add('hidden');
+                if (liveBusy || Date.now() - liveAt < 60000) return;
+                liveBusy = true;
+                api('stats').then(d => { liveCache = d; liveAt = Date.now(); if (!screens.home.classList.contains('hidden')) renderLive(); })
+                    .catch(() => { liveAt = Date.now(); })
+                    .finally(() => { liveBusy = false; });
+            }
+
             function submitScore() {
                 const e = endInfo;
                 if (!e || e.rank === 'sending' || (e.rank && e.rank.ok)) return;
@@ -2293,8 +2406,9 @@
                     : { i: ITEMS.indexOf(h.it), g: h.guess });
                 e.rank = 'sending';
                 renderRank();
-                api('submit', '', { mode, variant, day: variant === 'daily' ? ymdDash() : null, nick: getNick(), answers })
-                    .then(d => { if (endInfo === e) { e.rank = d; renderRank(); } })
+                const nick = getNick();
+                api('submit', '', { mode, variant, day: variant === 'daily' ? ymdDash() : null, nick, answers })
+                    .then(d => { d.anon = !nick; liveAt = 0; if (endInfo === e) { e.rank = d; renderRank(); } })
                     .catch(() => { if (endInfo === e) { e.rank = 'error'; renderRank(); } });
             }
 
@@ -2305,11 +2419,20 @@
                 card.classList.remove('hidden');
                 const nick = getNick();
                 const r = e.rank;
+                const resultHead = () => {
+                    const lines = [t.rankPos(fmtNum(r.rank), fmtNum(r.games))];
+                    if (r.daily_rank) lines.push(t.rankDaily(fmtNum(r.daily_rank), fmtNum(r.daily_games)));
+                    return `<div class="rank-head"><div class="rank-big">${escapeHtml(t.rankTop(r.top_percent))}</div><div class="rank-lines">${lines.join('<br>')}</div></div>`;
+                };
                 if (!nick || e.editNick) {
-                    card.innerHTML = `<div class="rank-lines"></div>
+                    const okR = r && r.ok;
+                    card.innerHTML = (okR ? resultHead() : '') + `<div class="rank-lines rank-ask"></div>
                         <form class="rank-form" novalidate><input type="text" maxlength="16" autocomplete="nickname" enterkeyhint="send"><button type="submit"></button></form>
-                        <div class="rank-err"></div>`;
-                    card.querySelector('.rank-lines').textContent = t.rankAsk;
+                        <div class="rank-err"></div>
+                        <div class="rank-links"><span></span><button type="button" class="text-btn" data-rk="see"></button></div>`;
+                    card.querySelector('.rank-ask').textContent = t.rankAsk;
+                    card.querySelector('[data-rk=see]').textContent = t.seeRank;
+                    card.querySelector('[data-rk=see]').addEventListener('click', () => openRanking(mode, variant === 'daily' ? 'daily' : 'all'));
                     const inp = card.querySelector('input');
                     inp.placeholder = t.nickPlaceholder;
                     inp.setAttribute('aria-label', t.nickPlaceholder);
@@ -2322,19 +2445,20 @@
                         save(K.nick, v);
                         e.editNick = false;
                         sfx.tap();
-                        if (r && r.ok) renderRank(); else submitScore();
+                        if (okR && r.anon && r.id) {
+                            // La partida ya estaba guardada sin nombre: se le pone el apodo, sin contarla dos veces
+                            api('claim', '', { id: r.id, token: r.token, nick: v }).then(() => { r.anon = false; }).catch(() => { }).finally(() => { if (endInfo === e) renderRank(); });
+                            renderRank();
+                        } else if (okR) renderRank();
+                        else { e.rank = null; submitScore(); }
                     });
                     return;
                 }
                 let head;
                 if (r === 'sending' || r === null) head = `<div class="rank-lines">${escapeHtml(t.rankSending)}</div>`;
                 else if (r === 'error' || !r.ok) head = `<div class="rank-lines">${escapeHtml(t.rankError)}</div><button type="button" class="ghost-btn" data-rk="retry">${escapeHtml(t.rankRetry)}</button>`;
-                else {
-                    const lines = [t.rankPos(fmtNum(r.rank), fmtNum(r.games))];
-                    if (r.daily_rank) lines.push(t.rankDaily(fmtNum(r.daily_rank), fmtNum(r.daily_games)));
-                    head = `<div class="rank-big">${escapeHtml(t.rankTop(r.top_percent))}</div><div class="rank-lines">${lines.join('<br>')}</div>`;
-                }
-                card.innerHTML = `<div class="rank-head">${head}</div>
+                else head = null;
+                card.innerHTML = (head ? `<div class="rank-head">${head}</div>` : resultHead()) + `
                     <div class="rank-links"><span class="rank-muted"></span><span><button type="button" class="text-btn" data-rk="nick"></button> · <button type="button" class="text-btn" data-rk="see"></button></span></div>`;
                 card.querySelector('.rank-muted').textContent = t.rankAs(nick);
                 card.querySelector('[data-rk=nick]').textContent = t.changeNick;

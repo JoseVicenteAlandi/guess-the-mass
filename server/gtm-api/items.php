@@ -54,4 +54,92 @@ return [
     12000000, // 49 Autobús
     42000000, // 50 Avión Airbus A320
     150000000, // 51 Ballena azul
+    0.0025, // 52 Mosquito
+    0.02, // 53 Mariquita
+    0.025, // 54 Grano de arroz
+    0.2, // 55 Diamante de 1 quilate
+    0.5, // 56 Mariposa monarca
+    2.7, // 57 Pelota de ping-pong
+    3, // 58 Globo de fiesta
+    4, // 59 Anillo de oro
+    4.5, // 60 Dado
+    5, // 61 Murciélago enano
+    5.5, // 62 Tarjeta de crédito
+    7, // 63 Lagartija
+    9, // 64 Castaña
+    10, // 65 Caracol
+    11, // 66 Llave de casa
+    18, // 67 Cepillo de dientes
+    23, // 68 Pila AA
+    25, // 69 Gafas
+    25, // 70 Rana
+    30, // 71 Gorrión
+    40, // 72 Reloj inteligente
+    45.9, // 73 Pelota de golf
+    50, // 74 Tarántula
+    55, // 75 Cruasán
+    70, // 76 Zanahoria
+    75, // 77 Kiwi
+    100, // 78 Limón
+    100, // 79 Tableta de chocolate
+    110, // 80 Rollo de papel higiénico
+    130, // 81 Hámster
+    150, // 82 Patata
+    170, // 83 Aguacate
+    200, // 84 Naranja
+    250, // 85 Osito de peluche
+    250, // 86 Auriculares de diadema
+    280, // 87 Mando de consola
+    300, // 88 Ardilla roja
+    400, // 89 Paraguas
+    450, // 90 Violín
+    500, // 91 Racimo de uvas
+    529, // 92 Medalla de oro olímpica
+    600, // 93 Novela de tapa dura
+    700, // 94 Bogavante
+    700, // 95 Coco
+    800, // 96 Cámara réflex
+    800, // 97 Erizo
+    1000, // 98 Trompeta
+    1030, // 99 Litro de leche
+    2000, // 100 Conejo
+    2300, // 101 Monopatín
+    2500, // 102 Búho real
+    3000, // 103 Pulpo
+    3000, // 104 Queso manchego
+    3500, // 105 Flamenco
+    4000, // 106 Calabaza
+    4000, // 107 Águila real
+    5000, // 108 Silla de comedor
+    6175, // 109 Copa del Mundo
+    6500, // 110 Bola de bolos
+    6500, // 111 Zorro
+    9000, // 112 Pavo
+    10000, // 113 Maleta de cabina
+    10000, // 114 Cisne
+    12000, // 115 Patinete eléctrico
+    17000, // 116 Televisor de 55"
+    20000, // 117 Rueda de coche
+    20000, // 118 Barra olímpica
+    25000, // 119 Colchón
+    35000, // 120 Lobo ibérico
+    40000, // 121 Pitón birmana
+    55000, // 122 Cabra
+    60000, // 123 Oveja
+    80000, // 124 Jabalí
+    85000, // 125 Canguro rojo
+    100000, // 126 Panda gigante
+    110000, // 127 Cerdo
+    150000, // 128 Ciervo
+    180000, // 129 León
+    200000, // 130 Delfín mular
+    220000, // 131 Tigre de Bengala
+    136000, // 132 Barril de petróleo
+    400000, // 133 Cocodrilo del Nilo
+    550000, // 134 Camello
+    3000000, // 135 Helicóptero
+    8000000, // 136 Tiranosaurio rex
+    40000000, // 137 Camión cargado
+    120000000, // 138 Locomotora
+    225000000, // 139 Estatua de la Libertad
 ];

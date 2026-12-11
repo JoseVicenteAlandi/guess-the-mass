@@ -1,10 +1,10 @@
 # ⚖️ ¿Cuánto pesa?
 
-Minijuego para adivinar el peso de las cosas: animales, comida, objetos y vehículos, desde una hormiga hasta una ballena azul.
+Minijuego para adivinar el peso de las cosas: animales, comida, objetos y vehículos, desde un mosquito hasta una ballena azul.
 
 ## Cómo se juega
 
-- 10 rondas con objetos al azar (52 en total).
+- 10 rondas con objetos al azar (140 en total).
 - Elige el peso con la barra (de 1 mg a 500 t), escribiéndolo con su unidad o con los botones ÷2, −10 %, +10 % y ×2.
 - Hasta **1.000 puntos por ronda**. El error se mide en escala logarítmica: pasarse al doble cuenta igual que quedarse en la mitad. Solo a menos de un 2 % del peso real te llevas los 1.000; si dices el doble o la mitad te quedas en unos 560, y si te equivocas 10 veces o más, 0.
 - Al final verás el resumen de cada ronda y tu rango; el récord se guarda en el navegador y puedes copiar el resultado para compartirlo.
@@ -17,7 +17,7 @@ Minijuego para adivinar el peso de las cosas: animales, comida, objetos y vehíc
 - **Racha de días** jugando seguidos.
 - **Reto del día:** los mismos 10 objetos para todo el mundo ese día (se sacan de la fecha, sin servidor).
 - **Retar a un amigo:** comparte un enlace con tu puntuación; tu amigo juega con los mismos 10 objetos.
-- **Ranking online:** al acabar, pon un apodo y verás tu posición («Top X %»), el ranking de siempre y el del reto de hoy. La API está en `server/` (PHP + MySQL) y recalcula cada puntuación a partir de las respuestas. Si no responde, el juego funciona igual.
+- **Ranking online:** al acabar ves tu posición; con un apodo, además, sales en la lista («Top X %»). Hay ranking de siempre y el del reto de hoy. La API está en `server/` (PHP + MySQL) y recalcula cada puntuación a partir de las respuestas. Si no responde, el juego funciona igual.
 - Sonidos (se pueden quitar) y confeti al acertar y al batir el récord.
 
 El progreso se guarda en el navegador; solo el ranking va al servidor.
@@ -34,7 +34,7 @@ Dos cosas, una en cada plato de la balanza. Arrastra la balanza (o usa la barra,
 
 Es un único `index.html` sin dependencias: ábrelo en el navegador o publícalo con GitHub Pages. Publicado en https://josevicentealandi.github.io/guess-the-mass/.
 
-Los pesos son valores medios aproximados. Para añadir o cambiar objetos, edita la lista `ITEMS` del script.
+Los pesos son valores medios aproximados. Para añadir objetos, edítalos en la lista `ITEMS` del script (siempre al final, para no cambiar el orden) y vuelve a generar `server/gtm-api/items.php`.
 
 ## Idiomas
 
@@ -48,7 +48,7 @@ Los pesos se pueden ver en kilos (mg, g, kg, t) o en libras (oz, lb, toneladas c
 
 A little game about guessing how much things weigh — animals, food, objects and vehicles, from an ant to a blue whale.
 
-- 10 random rounds out of 52 items.
+- 10 random rounds out of 140 items.
 - Pick a weight with the slider (1 mg to 550 tons), by typing it with its unit, or with the ÷2, −10%, +10% and ×2 buttons.
 - Up to **1,000 points per round**. Error is measured on a log scale: guessing double counts the same as guessing half. Only within 2% of the real weight do you get all 1,000; double or half gets about 560, and 10× off or more gets 0.
 - At the end you get a round-by-round summary and a rank; your best score is saved in the browser and you can copy your result to share it.

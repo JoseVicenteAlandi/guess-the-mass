@@ -3,8 +3,10 @@
  * API de Guess the Mass: guarda puntuaciones y devuelve clasificaciones.
  *
  *   GET  ?action=ping
+ *   GET  ?action=stats    (personas y partidas de hoy)
  *   GET  ?action=top&mode=classic|duel&scope=all|daily[&day=YYYY-MM-DD]
- *   POST ?action=submit   (JSON: mode, variant, day, nick, answers)
+ *   POST ?action=submit   (JSON: mode, variant, day, nick, answers) — nick puede ir vacío
+ *   POST ?action=claim    (JSON: id, token, nick) — pone apodo a una partida enviada sin él
  *
  * El servidor NO se fía de la puntuación que manda el juego: la recalcula
  * a partir de las respuestas y de los pesos reales (items.php).
@@ -117,12 +119,19 @@ function score_answers(string $mode, $answers, array $items): int
     return $total;
 }
 
-function clean_nick($nick): string
+function clean_nick($nick, bool $allowEmpty = false): string
 {
+    if ($nick === null) $nick = '';
     if (!is_string($nick)) fail('Apodo no válido');
     $nick = trim(preg_replace('/\s+/u', ' ', $nick));
+    if ($nick === '' && $allowEmpty) return '';
     if (!preg_match('/^[\p{L}\p{N} _.\-]{2,16}$/u', $nick)) fail('El apodo debe tener de 2 a 16 letras o números');
     return $nick;
+}
+
+function claim_token(int $id, array $config): string
+{
+    return substr(hash_hmac('sha256', 'claim|' . $id, $config['salt']), 0, 32);
 }
 
 // ---------- Acciones ----------
@@ -133,6 +142,14 @@ if ($action === 'ping') {
     reply(['ok' => true, 'time' => date('c')]);
 }
 
+if ($action === 'stats') {
+    $pdo = db($config);
+    $st = $pdo->prepare('SELECT COUNT(DISTINCT ip_hash) AS players, COUNT(*) AS games FROM gtm_scores WHERE created_at >= ?');
+    $st->execute([date('Y-m-d 00:00:00')]);
+    $r = $st->fetch();
+    reply(['ok' => true, 'today_players' => (int) $r['players'], 'today_games' => (int) $r['games']]);
+}
+
 if ($action === 'top') {
     $mode = ($_GET['mode'] ?? 'classic') === 'duel' ? 'duel' : 'classic';
     $scope = ($_GET['scope'] ?? 'all') === 'daily' ? 'daily' : 'all';
@@ -141,13 +158,13 @@ if ($action === 'top') {
         $day = $_GET['day'] ?? date('Y-m-d');
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $day)) fail('Fecha no válida');
         $st = $pdo->prepare("SELECT nick, MAX(score) AS score FROM gtm_scores
-            WHERE mode = ? AND variant = 'daily' AND day = ? GROUP BY nick ORDER BY score DESC, MIN(id) ASC LIMIT " . TOP_LIMIT);
+            WHERE mode = ? AND variant = 'daily' AND day = ? AND nick <> '' GROUP BY nick ORDER BY score DESC, MIN(id) ASC LIMIT " . TOP_LIMIT);
         $st->execute([$mode, $day]);
         $cnt = $pdo->prepare("SELECT COUNT(*) FROM gtm_scores WHERE mode = ? AND variant = 'daily' AND day = ?");
         $cnt->execute([$mode, $day]);
     } else {
         $st = $pdo->prepare("SELECT nick, MAX(score) AS score FROM gtm_scores
-            WHERE mode = ? GROUP BY nick ORDER BY score DESC, MIN(id) ASC LIMIT " . TOP_LIMIT);
+            WHERE mode = ? AND nick <> '' GROUP BY nick ORDER BY score DESC, MIN(id) ASC LIMIT " . TOP_LIMIT);
         $st->execute([$mode]);
         $cnt = $pdo->prepare('SELECT COUNT(*) FROM gtm_scores WHERE mode = ?');
         $cnt->execute([$mode]);
@@ -165,7 +182,7 @@ if ($action === 'submit') {
 
     $mode = ($in['mode'] ?? '') === 'duel' ? 'duel' : 'classic';
     $variant = in_array($in['variant'] ?? '', ['normal', 'daily', 'challenge'], true) ? $in['variant'] : 'normal';
-    $nick = clean_nick($in['nick'] ?? '');
+    $nick = clean_nick($in['nick'] ?? '', true);
     $score = score_answers($mode, $in['answers'] ?? null, $items);
 
     // El reto del día se guarda con la fecha del jugador (admite ±1 día por las zonas horarias)
@@ -189,6 +206,7 @@ if ($action === 'submit') {
 
     $ins = $pdo->prepare('INSERT INTO gtm_scores (nick, mode, variant, day, score, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)');
     $ins->execute([$nick, $mode, $variant, $day, $score, $ipHash, date('Y-m-d H:i:s')]);
+    $id = (int) $pdo->lastInsertId();
 
     // Posición entre todas las partidas de ese modo (y del día, si es el reto)
     $better = $pdo->prepare('SELECT COUNT(*) FROM gtm_scores WHERE mode = ? AND score > ?');
@@ -198,7 +216,7 @@ if ($action === 'submit') {
     $rank = (int) $better->fetchColumn() + 1;
     $games = (int) $total->fetchColumn();
 
-    $out = ['ok' => true, 'score' => $score, 'rank' => $rank, 'games' => $games,
+    $out = ['ok' => true, 'id' => $id, 'token' => claim_token($id, $config), 'score' => $score, 'rank' => $rank, 'games' => $games,
         'top_percent' => max(1, (int) ceil($rank / max(1, $games) * 100))];
 
     if ($variant === 'daily') {
@@ -210,6 +228,19 @@ if ($action === 'submit') {
         $out['daily_games'] = (int) $c->fetchColumn();
     }
     reply($out);
+}
+
+if ($action === 'claim') {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail('Usa POST', 405);
+    $in = json_decode((string) file_get_contents('php://input'), true);
+    if (!is_array($in)) fail('JSON no válido');
+    $id = $in['id'] ?? null;
+    $token = $in['token'] ?? '';
+    if (!is_int($id) || !is_string($token) || !hash_equals(claim_token($id, $config), $token)) fail('Partida no válida', 403);
+    $nick = clean_nick($in['nick'] ?? '');
+    $up = db($config)->prepare("UPDATE gtm_scores SET nick = ? WHERE id = ? AND nick = ''");
+    $up->execute([$nick, $id]);
+    reply(['ok' => true]);
 }
 
 fail('Acción desconocida', 404);
