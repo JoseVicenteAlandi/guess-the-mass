@@ -55,6 +55,22 @@ const L = {
         ranges: [[0, 1, 'Menos de 1 gramo'], [1, 1000, 'De 1 gramo a 1 kilo'], [1000, 1e5, 'De 1 a 100 kilos'], [1e5, 1e6, 'De 100 kilos a 1 tonelada'], [1e6, Infinity, 'Más de 1 tonelada']],
         nf: 'Página no encontrada', nfP: 'Esta página no existe, pero el juego sí.',
         other: 'English',
+        pairHub: '/es/que-pesa-mas/', pairSeg: '-o-',
+        pairHubTitle: '¿Qué pesa más? Comparativas de pesos de animales y cosas · Guess the Mass',
+        pairHubH1: '¿Qué pesa más? Comparativas de pesos',
+        pairHubDesc: '¿Qué pesa más, un león o un tigre? ¿Un elefante o un coche? Más de 200 comparativas de pesos de animales, objetos y vehículos, con la respuesta y cuántas veces pesa más.',
+        pairHubIntro: 'Dos cosas, una balanza: ¿cuál pesa más y por cuánto? Aquí tienes más de 200 comparativas entre los animales, alimentos, objetos y vehículos del juego, ordenadas por peso.',
+        pairTitle: (a, b) => `${a} vs. ${b}: ¿qué pesa más? · Guess the Mass`,
+        pairH1: (a, b) => `${a} vs. ${b}: ¿qué pesa más?`,
+        pairDesc: (h, wh, l, wl, r) => `¿Qué pesa más? ${h}: ${wh}. ${l}: ${wl}. ${r}. Compara pesos y pon a prueba tu ojo con el juego de la balanza.`,
+        pairDescSame: (a, b, w) => `¿Qué pesa más? ${a} y ${b} pesan lo mismo: unos ${w} de media. Compara pesos y pon a prueba tu ojo con el juego de la balanza.`,
+        heavierIs: 'Pesa más', same: 'Pesan lo mismo',
+        times: r => `${r} veces más`,
+        sameText: w => `Los dos pesan de media unos <strong>${w}</strong>. Si los pusieras en una balanza, quedaría casi equilibrada.`,
+        diffText: (h, l, r, d) => `<strong>${h}</strong> pesa unas <strong>${r} veces</strong> más que ${l}: una diferencia de ${d}.`,
+        pairCtaH: '¿Te atreves con la balanza?', pairCtaP: 'En el modo «¿Cuál pesa más?» tienes que inclinar la balanza hacia el objeto más pesado y adivinar cuántas veces pesa más.',
+        otherPairs: 'Otras comparativas', itemPairs: 'Compáralo con…', allPairs: 'Ver todas las comparativas', crumbPairs: '¿Qué pesa más?',
+        pairRanges: [[0, 1000, 'Cosas ligeras (menos de 1 kilo)'], [1000, 1e5, 'De 1 a 100 kilos'], [1e5, 1e6, 'De 100 kilos a 1 tonelada'], [1e6, Infinity, 'Gigantes (más de 1 tonelada)']],
     },
     en: {
         locale: 'en-US', ogLocale: 'en_US',
@@ -77,6 +93,22 @@ const L = {
         ranges: [[0, 1, 'Under 1 gram'], [1, 1000, '1 gram to 1 kilogram (2.2 lb)'], [1000, 1e5, '1 to 100 kg (2.2 to 220 lb)'], [1e5, 1e6, '100 kg to 1 tonne (220 to 2,205 lb)'], [1e6, Infinity, 'Over 1 tonne']],
         nf: 'Page not found', nfP: 'This page does not exist, but the game does.',
         other: 'Español',
+        pairHub: '/en/which-is-heavier/', pairSeg: '-or-',
+        pairHubTitle: 'Which Is Heavier? Weight Comparisons of Animals and Things · Guess the Mass',
+        pairHubH1: 'Which is heavier? Weight comparisons',
+        pairHubDesc: 'Which is heavier, a lion or a tiger? An elephant or a car? Over 200 weight comparisons of animals, objects and vehicles, with the answer and how many times heavier.',
+        pairHubIntro: 'Two things, one balance: which is heavier, and by how much? Here are over 200 comparisons between the animals, foods, objects and vehicles in the game, sorted by weight.',
+        pairTitle: (a, b) => `${a} vs ${b}: Which Is Heavier? · Guess the Mass`,
+        pairH1: (a, b) => `${a} vs ${b}: which is heavier?`,
+        pairDesc: (h, wh, l, wl, r) => `Which is heavier? ${h}: ${wh}. ${l}: ${wl}. ${r}. Compare weights and test your eye with the balance game.`,
+        pairDescSame: (a, b, w) => `Which is heavier? ${a} and ${b} weigh the same: about ${w} on average. Compare weights and test your eye with the balance game.`,
+        heavierIs: 'Heavier', same: 'Same weight',
+        times: r => `${r}× heavier`,
+        sameText: w => `Both weigh about <strong>${w}</strong> on average. Put them on a balance and it would stay almost level.`,
+        diffText: (h, l, r, d) => `<strong>${h}</strong> is about <strong>${r} times</strong> heavier than ${l}: a difference of ${d}.`,
+        pairCtaH: 'Up for the balance challenge?', pairCtaP: 'In “Which is heavier?” you tip the balance towards the heavier object and guess how many times heavier it is.',
+        otherPairs: 'More comparisons', itemPairs: 'Compare it with…', allPairs: 'See all comparisons', crumbPairs: 'Which is heavier?',
+        pairRanges: [[0, 1000, 'Light things (under 1 kg / 2.2 lb)'], [1000, 1e5, '1 to 100 kg (2.2 to 220 lb)'], [1e5, 1e6, '100 kg to 1 tonne (220 to 2,205 lb)'], [1e6, Infinity, 'Giants (over 1 tonne)']],
     },
 };
 
@@ -119,6 +151,45 @@ const items = ITEMS.map((it, i) => {
     return o;
 });
 const byWeight = [...items].sort((a, b) => a.g - b.g || a.i - b.i);
+
+// ---------- Comparativas «¿qué pesa más?» ----------
+// No todas las combinaciones (serían casi 10.000 casi iguales): las clásicas que busca la gente
+// y, para cada objeto, sus dos vecinos de peso más parecido (cuando la pregunta tiene gracia).
+const CURATED = [
+    ['León', 'Tigre de Bengala'], ['Elefante africano', 'Coche'], ['Oso polar', 'Piano de cola'], ['Moto', 'Gorila'],
+    ['Ballena azul', 'Avión Airbus A320'], ['Tiranosaurio rex', 'Elefante africano'], ['Cocodrilo del Nilo', 'Tiburón blanco'],
+    ['Caballo', 'Vaca'], ['Jirafa', 'Coche'], ['Cerebro humano', 'Corazón humano'], ['Labrador', 'Pingüino emperador'],
+    ['Gato', 'Zorro'], ['Gallina', 'Pato'], ['Manzana', 'Naranja'], ['Plátano', 'Aguacate'], ['Smartphone', 'Manzana'],
+    ['Portátil', 'Cerebro humano'], ['Delfín mular', 'Tiburón blanco'], ['Panda gigante', 'Oso polar'], ['Lobo ibérico', 'Labrador'],
+    ['Ciervo', 'Caballo'], ['Camello', 'Caballo'], ['Autobús', 'Ballena azul'], ['Locomotora', 'Ballena azul'],
+    ['Estatua de la Libertad', 'Ballena azul'], ['Rinoceronte', 'Hipopótamo'], ['Tractor', 'Elefante africano'],
+    ['Coche de Fórmula 1', 'Coche'], ['Balón de fútbol', 'Balón de baloncesto'], ['Persona adulta', 'Gorila'],
+    ['Persona adulta', 'Canguro rojo'], ['Hormiga', 'Grano de arroz'], ['Abeja', 'Mosquito'], ['Huevo', 'Pelota de tenis'],
+    ['Ladrillo', 'Portátil'], ['Sandía', 'Gato'], ['Bicicleta', 'Patinete eléctrico'], ['Piano de cola', 'Moto'],
+    ['Tiranosaurio rex', 'Autobús'], ['León', 'Gorila'], ['Cerdo', 'Persona adulta'], ['Oso polar', 'León'],
+];
+const byEs = n => { const x = items.find(o => o.es[0] === n); if (!x) throw new Error('Comparativa con un objeto que no existe: ' + n); return x; };
+const pairs = [], pairKeys = new Set();
+function addPair(a, b) {
+    if (a === b) return;
+    const k = Math.min(a.i, b.i) + '-' + Math.max(a.i, b.i);
+    if (pairKeys.has(k)) return;
+    pairKeys.add(k);
+    const pr = { a, b, url: {} };
+    for (const lang of ['es', 'en']) pr.url[lang] = L[lang].pairHub + slug(a[lang][0]) + L[lang].pairSeg + slug(b[lang][0]) + '/';
+    pairs.push(pr);
+}
+CURATED.forEach(([x, y]) => addPair(byEs(x), byEs(y)));
+for (const it of byWeight) {
+    items.filter(o => o !== it)
+        .map(o => ({ o, d: Math.abs(Math.log10(o.g / it.g)) }))
+        .filter(x => x.d <= Math.log10(3))
+        .sort((p, q) => p.d - q.d || p.o.i - q.o.i)
+        .slice(0, 2)
+        .forEach(x => addPair(it, x.o));
+}
+const pairsOf = it => pairs.filter(pr => pr.a === it || pr.b === it);
+const pairLabel = (pr, lang) => `${pr.a.e} ${esc(pr.a[lang][0])} ${lang === 'es' ? 'vs.' : 'vs'} ${pr.b.e} ${esc(pr.b[lang][0])}`;
 
 // ---------- Comparaciones ----------
 const ANCHORS = ['📎', '🥚', '🍎', '🧍', '🚗', '🐘'].map(e => items.find(x => x.e === e)).filter(Boolean);
@@ -197,7 +268,7 @@ function contentPage({ lang, title, desc, canonical, alt, jsonld, body }) {
 ${body}
     </main>
     <footer>
-        <a href="${t.game}">${esc(t.play)}</a> · <a href="${t.hub}">${esc(t.crumbHub)}</a> · <a href="${alt[other]}" hreflang="${other}">${L[lang].other}</a>
+        <a href="${t.game}">${esc(t.play)}</a> · <a href="${t.hub}">${esc(t.crumbHub)}</a> · <a href="${t.pairHub}">${esc(t.crumbPairs)}</a> · <a href="${alt[other]}" hreflang="${other}">${L[lang].other}</a>
         <p>© ${new Date().getFullYear()} Guess the Mass</p>
     </footer>
 </body>
@@ -250,6 +321,8 @@ ${cta(lang)}
             <ol class="scale">${near.map(x => x === it
             ? `<li class="me"><span>${x.e} ${esc(x[lang][0])}</span><b>${esc(main(x.g, lang))}</b></li>`
             : `<li><a href="${x.url[lang]}"><span>${x.e} ${esc(x[lang][0])}</span><b>${esc(main(x.g, lang))}</b></a></li>`).join('')}</ol>
+            ${pairsOf(it).length ? `<h2>${esc(t.itemPairs)}</h2>
+            <ul class="pairs">${pairsOf(it).map(pr => `<li><a href="${pr.url[lang]}">${pairLabel(pr, lang)}</a></li>`).join('')}</ul>` : ''}
             <p class="more"><a href="${t.hub}">${esc(t.fullTable)} →</a></p>
         </article>`;
         const title = t.itemTitle(name, w);
@@ -290,6 +363,106 @@ ${groups}
 }
 pages.push({ es: L.es.hub, en: L.en.hub });
 
+// ---------- Páginas de comparativas ----------
+function ratioText(r, lang) {
+    const v = r < 10 ? Math.round(r * 10) / 10 : round2(r);
+    return new Intl.NumberFormat(L[lang].locale, { maximumFractionDigits: 1 }).format(v);
+}
+// Balanza inclinada hacia el más pesado (misma escala que el juego: hasta 22° con 1.000 veces más)
+function balanceSvg(pr) {
+    const r = pr.b.g / pr.a.g;
+    const tt = Math.sqrt(Math.min(1, Math.abs(Math.log10(r)) / 3)) * Math.sign(Math.log10(r) || 0);
+    const deg = tt * 22, rad = deg * Math.PI / 180;
+    const cx = 160, cy = 46, arm = 118;
+    const L1 = { x: cx - arm * Math.cos(rad), y: cy - arm * Math.sin(rad) };
+    const R1 = { x: cx + arm * Math.cos(rad), y: cy + arm * Math.sin(rad) };
+    const pan = (p, color) => `<path d="M${p.x} ${p.y} L${p.x - 34} ${p.y + 62} M${p.x} ${p.y} L${p.x + 34} ${p.y + 62}" stroke="#D9C8E6" stroke-width="2"/>` +
+        `<path d="M${p.x - 42} ${p.y + 62} Q${p.x} ${p.y + 84} ${p.x + 42} ${p.y + 62} Z" fill="${color}"/>`;
+    const emo = (p, e) => `<text x="${p.x}" y="${p.y + 58}" font-size="40" text-anchor="middle">${e}</text>`;
+    return `<svg class="balance" viewBox="0 0 320 200" role="img" aria-hidden="true">
+                <rect x="152" y="44" width="16" height="132" rx="7" fill="#F5F3FF"/>
+                <rect x="104" y="170" width="112" height="16" rx="8" fill="#F5F3FF"/>
+                <line x1="${L1.x.toFixed(1)}" y1="${L1.y.toFixed(1)}" x2="${R1.x.toFixed(1)}" y2="${R1.y.toFixed(1)}" stroke="#F5F3FF" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="${cx}" cy="${cy}" r="11" fill="#C6FF3D"/>
+                ${pan(L1, '#FF4FA3')}${pan(R1, '#7CC6FE')}
+                ${emo(L1, pr.a.e)}${emo(R1, pr.b.e)}
+            </svg>`;
+}
+for (const pr of pairs) {
+    for (const lang of ['es', 'en']) {
+        const t = L[lang];
+        const A = pr.a[lang][0], B = pr.b[lang][0];
+        const same = pr.a.g === pr.b.g;
+        const H = pr.a.g >= pr.b.g ? pr.a : pr.b, Lt = H === pr.a ? pr.b : pr.a;
+        const r = H.g / Lt.g, rt = ratioText(r, lang);
+        const crumbs = [[t.home, t.game], [t.crumbPairs, t.pairHub], [`${A} vs ${B}`, pr.url[lang]]];
+        const card = x => `<div class="vs-card${!same && x === H ? ' win' : ''}">
+                    <div class="vs-emoji" aria-hidden="true">${x.e}</div>
+                    <div class="vs-name"><a href="${x.url[lang]}">${esc(x[lang][0])}</a></div>
+                    <div class="vs-w">${esc(main(x.g, lang))}</div>
+                    <div class="vs-w2">${esc(second(x.g, lang))}</div>
+                    <p>${esc(fillW(x[lang][2], lang))}</p>
+                </div>`;
+        const related = [...new Set([...pairsOf(pr.a), ...pairsOf(pr.b)])].filter(x => x !== pr).slice(0, 8);
+        const body = `${crumbsHtml(crumbs)}
+        <article>
+            <h1>${esc(t.pairH1(A, B))}</h1>
+            <p class="verdict">${same ? `<strong>${esc(t.same)}</strong>` : `${esc(t.heavierIs)}: <strong>${H.e} ${esc(H[lang][0])}</strong> <span class="ratio">${esc(t.times(rt))}</span>`}</p>
+            ${balanceSvg(pr)}
+            <p>${same ? t.sameText(esc(main(H.g, lang))) : t.diffText(esc(H[lang][0]), esc(Lt[lang][0]), esc(rt), esc(main(H.g - Lt.g, lang)))}</p>
+            <div class="vs-grid">
+                ${card(pr.a)}
+                ${card(pr.b)}
+            </div>
+        <section class="cta">
+            <h2>${esc(t.pairCtaH)}</h2>
+            <p>${esc(t.pairCtaP)}</p>
+            <a class="btn" href="${t.game}">${esc(t.play)}</a>
+        </section>
+            ${related.length ? `<h2>${esc(t.otherPairs)}</h2>
+            <ul class="pairs">${related.map(x => `<li><a href="${x.url[lang]}">${pairLabel(x, lang)}</a></li>`).join('')}</ul>` : ''}
+            <p class="more"><a href="${t.pairHub}">${esc(t.allPairs)} →</a></p>
+        </article>`;
+        const desc = same ? t.pairDescSame(A, B, main(H.g, lang))
+            : t.pairDesc(H[lang][0], main(H.g, lang), Lt[lang][0], main(Lt.g, lang), t.times(rt));
+        write(pr.url[lang].slice(1) + 'index.html', contentPage({
+            lang, title: t.pairTitle(A, B), desc, canonical: pr.url[lang], alt: { es: pr.url.es, en: pr.url.en }, body,
+            jsonld: { '@context': 'https://schema.org', '@graph': [crumbsLd(crumbs)] },
+        }));
+    }
+    pages.push({ es: pr.url.es, en: pr.url.en });
+}
+
+// Índice de comparativas
+for (const lang of ['es', 'en']) {
+    const t = L[lang];
+    const crumbs = [[t.home, t.game], [t.crumbPairs, t.pairHub]];
+    const sorted = [...pairs].sort((x, y) => Math.max(x.a.g, x.b.g) - Math.max(y.a.g, y.b.g));
+    const groups = t.pairRanges.map(([lo, hi, label]) => {
+        const list = sorted.filter(pr => { const m = Math.max(pr.a.g, pr.b.g); return m >= lo && m < hi; });
+        return list.length ? `            <h2>${esc(label)}</h2>
+            <ul class="pairs">${list.map(pr => `<li><a href="${pr.url[lang]}">${pairLabel(pr, lang)}</a></li>`).join('')}</ul>` : '';
+    }).join('\n');
+    const body = `${crumbsHtml(crumbs)}
+        <article>
+            <h1>${esc(t.pairHubH1)}</h1>
+            <p>${esc(t.pairHubIntro)}</p>
+${cta(lang)}
+${groups}
+            <p class="more"><a href="${t.hub}">${esc(t.fullTable)} →</a></p>
+        </article>`;
+    write(t.pairHub.slice(1) + 'index.html', contentPage({
+        lang, title: t.pairHubTitle, desc: t.pairHubDesc, canonical: t.pairHub, alt: { es: L.es.pairHub, en: L.en.pairHub }, body,
+        jsonld: {
+            '@context': 'https://schema.org', '@graph': [crumbsLd(crumbs), {
+                '@type': 'ItemList', name: t.pairHubH1, numberOfItems: pairs.length,
+                itemListElement: sorted.map((pr, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + pr.url[lang], name: `${pr.a[lang][0]} vs ${pr.b[lang][0]}` })),
+            }],
+        },
+    }));
+}
+pages.push({ es: L.es.pairHub, en: L.en.pairHub });
+
 // ---------- Texto del inicio del juego ----------
 const POPULAR = ['🐘', '🐋', '🧠', '🫀', '🚗', '🐻‍❄️', '🦒', '🦖', '🐎', '🐄', '✈️', '🗽'];
 function seoBlock(lang, hidden) {
@@ -310,6 +483,7 @@ function seoBlock(lang, hidden) {
                 <h2>¿Cuánto pesa…?</h2>
                 <p>Consulta el peso de los 140 animales y objetos del juego en la <a href="${L.es.hub}">tabla de pesos</a>. Algunos de los más buscados:</p>
                 <ul class="links">${pop}</ul>
+                <p>¿Y entre dos cosas? Descubre <a href="${L.es.pairHub}">qué pesa más</a>: un león o un tigre, un elefante o un coche, un oso polar o un piano de cola…</p>
             </section>`;
     const en = `
             <section class="seo" data-seo="en" lang="en"${hidden ? ' hidden' : ''}>
@@ -325,6 +499,7 @@ function seoBlock(lang, hidden) {
                 <h2>How much does it weigh?</h2>
                 <p>Look up the weight of all 140 animals and objects in the game in the <a href="${L.en.hub}">weight chart</a>. Some of the most searched:</p>
                 <ul class="links">${pop}</ul>
+                <p>What about two things at once? Find out <a href="${L.en.pairHub}">which is heavier</a>: a lion or a tiger, an elephant or a car, a polar bear or a grand piano…</p>
             </section>`;
     return lang === 'es' ? es : en;
 }
@@ -441,4 +616,4 @@ ${ITEMS.map((x, i) => `    ${x.g}, // ${i} ${x.es[0]}`).join('\n')}
 ];
 `);
 
-console.log(`OK: ${items.length} objetos, ${urls.length} direcciones en el sitemap.`);
+console.log(`OK: ${items.length} objetos, ${pairs.length} comparativas, ${urls.length} direcciones en el sitemap.`);
