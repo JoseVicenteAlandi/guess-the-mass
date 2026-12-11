@@ -14,7 +14,3 @@ Minijuego para adivinar el peso de las cosas: animales, comida, objetos y vehíc
 Es un único `index.html` sin dependencias: ábrelo en el navegador o publícalo con GitHub Pages.
 
 Los pesos son valores medios aproximados. Para añadir o cambiar objetos, edita la lista `ITEMS` del script.
-
----
-
-Hecho por [Jose Vicente Alandí](https://jvalandi.es).
