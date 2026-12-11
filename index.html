@@ -8,23 +8,26 @@
     <meta name="description" content="Juego: adivina el peso de animales, objetos y vehículos. 10 rondas, ¿cuánto te acercas?">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --navy: #0b1f3a;
-            --navy-2: #12305a;
-            --blue: #1d7cf2;
-            --cyan: #3fc1d9;
-            --ink: #1c2433;
-            --muted: #5b6577;
-            --bg: #f5f7fb;
-            --card: #ffffff;
-            --line: #e3e8f0;
-            --good: #1a9b5a;
-            --mid: #d98e04;
-            --bad: #d64545;
-            --radius: 18px;
-            --shadow: 0 10px 30px rgba(11, 31, 58, .08);
+            --paper: #fff3dc;
+            --paper-2: #ffe7bd;
+            --ink: #1f1a17;
+            --muted: #6b5d52;
+            --tomato: #ff5a36;
+            --mustard: #ffc23d;
+            --mint: #2bb673;
+            --sky: #7cc6fe;
+            --lcd: #c4d6a4;
+            --lcd-ink: #26331a;
+            --good: #1e9c5e;
+            --mid: #c97a00;
+            --bad: #e0402a;
+            --border: 3px solid var(--ink);
+            --shadow: 6px 6px 0 var(--ink);
+            --shadow-sm: 3px 3px 0 var(--ink);
+            --radius: 14px;
         }
 
         * { box-sizing: border-box; }
@@ -32,66 +35,71 @@
         body {
             margin: 0;
             min-height: 100vh;
-            font-family: 'Inter', system-ui, sans-serif;
+            font-family: 'Bricolage Grotesque', system-ui, sans-serif;
             color: var(--ink);
-            background: var(--bg);
+            background-color: var(--paper);
+            background-image: radial-gradient(rgba(31, 26, 23, .09) 1.2px, transparent 1.2px);
+            background-size: 18px 18px;
             display: flex;
             flex-direction: column;
         }
 
-        header {
-            background: var(--navy);
-            border-bottom: 3px solid var(--blue);
-            color: #fff;
-        }
+        .wrap { width: min(720px, 100% - 2rem); margin: 0 auto; }
 
-        header .wrap {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        header a { color: #cfe0f7; text-decoration: none; font-size: .9rem; }
-        header a:hover { color: #fff; }
+        header { padding: 1.4rem 0 .4rem; }
 
         .brand {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 700;
-            font-size: 1.15rem;
-            padding: .9rem 0;
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: -.02em;
+            background: var(--mustard);
+            border: var(--border);
+            box-shadow: var(--shadow-sm);
+            border-radius: 999px;
+            padding: .3rem 1rem .35rem;
+            transform: rotate(-2deg);
         }
 
-        .wrap { width: min(760px, 100% - 2rem); margin: 0 auto; }
+        main { flex: 1; padding: 1rem 0 3rem; }
 
-        main { flex: 1; padding: 1.5rem 0 3rem; }
-
-        h1, h2 { font-family: 'Poppins', sans-serif; color: var(--navy); margin: 0; }
+        h1, h2 { margin: 0; letter-spacing: -.03em; font-weight: 800; }
 
         .card {
-            background: var(--card);
-            border: 1px solid var(--line);
+            background: #fffaf0;
+            border: var(--border);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
             padding: 1.75rem;
         }
 
+        /* ---------- HUD ---------- */
         .hud {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: .5rem;
             margin-bottom: 1rem;
-            font-weight: 600;
-            color: var(--muted);
+            font-weight: 700;
             font-size: .95rem;
         }
 
-        .hud strong { color: var(--navy); font-variant-numeric: tabular-nums; }
+        .hud > span {
+            background: var(--paper-2);
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            padding: .2rem .8rem;
+        }
+
+        .hud strong { font-family: 'Space Mono', monospace; font-variant-numeric: tabular-nums; }
 
         .progress {
-            height: 6px;
-            background: var(--line);
-            border-radius: 99px;
+            height: 14px;
+            background: #fff;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
             overflow: hidden;
             margin-bottom: 1.25rem;
         }
@@ -99,54 +107,125 @@
         .progress span {
             display: block;
             height: 100%;
-            background: linear-gradient(90deg, var(--blue), var(--cyan));
+            background: repeating-linear-gradient(-45deg, var(--tomato) 0 10px, #ff7b5c 10px 20px);
+            border-right: 2px solid var(--ink);
             transition: width .4s ease;
         }
 
-        .object {
-            text-align: center;
-            margin-bottom: 1.25rem;
+        /* ---------- Objeto ---------- */
+        .object { text-align: center; margin-bottom: 1.25rem; }
+
+        .emoji-plate {
+            display: inline-grid;
+            place-items: center;
+            width: clamp(8rem, 34vw, 10rem);
+            aspect-ratio: 1;
+            background: var(--sky);
+            border: var(--border);
+            border-radius: 50%;
+            box-shadow: var(--shadow-sm);
         }
 
         .emoji {
-            font-size: clamp(4.5rem, 16vw, 7rem);
-            line-height: 1.1;
+            font-size: clamp(4.2rem, 16vw, 6rem);
+            line-height: 1;
             display: inline-block;
             animation: pop .45s cubic-bezier(.2, 1.6, .4, 1);
         }
 
         @keyframes pop {
-            from { transform: scale(.4); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+            from { transform: scale(.3) rotate(-20deg); opacity: 0; }
+            to { transform: scale(1) rotate(0); opacity: 1; }
         }
 
-        .object h2 { font-size: 1.5rem; margin-top: .4rem; }
-        .object p { color: var(--muted); margin: .25rem 0 0; font-size: .95rem; }
+        .object h2 { font-size: clamp(1.6rem, 6vw, 2rem); margin-top: .7rem; }
+        .object p { color: var(--muted); margin: .15rem 0 0; font-size: 1rem; }
 
+        /* ---------- Pantalla LCD ---------- */
         .guess-display {
-            text-align: center;
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(1.8rem, 7vw, 2.6rem);
-            font-weight: 800;
-            color: var(--blue);
+            text-align: right;
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(2rem, 8vw, 2.8rem);
+            font-weight: 700;
+            color: var(--lcd-ink);
+            background: var(--lcd);
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, .25), transparent 60%);
+            border: var(--border);
+            border-radius: 10px;
+            box-shadow: inset 0 3px 0 rgba(0, 0, 0, .12);
+            padding: .35rem 1rem;
+            margin: .25rem 0 1rem;
             font-variant-numeric: tabular-nums;
-            margin: .5rem 0;
+            letter-spacing: -.02em;
+            position: relative;
         }
 
-        input[type=range] {
-            width: 100%;
-            accent-color: var(--blue);
-            height: 32px;
-            cursor: pointer;
+        .guess-display::before {
+            content: 'PESO';
+            position: absolute;
+            left: .8rem;
+            top: .45rem;
+            font-size: .7rem;
+            letter-spacing: .15em;
+            opacity: .55;
         }
+
+        /* ---------- Slider ---------- */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 18px;
+            background: linear-gradient(90deg, var(--mint), var(--mustard), var(--tomato));
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            cursor: pointer;
+            margin: .4rem 0;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        input[type=range]::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        input[type=range]:focus-visible { outline: 3px dashed var(--tomato); outline-offset: 4px; }
 
         .scale-labels {
             display: flex;
             justify-content: space-between;
-            font-size: .75rem;
+            font-family: 'Space Mono', monospace;
+            font-size: .72rem;
             color: var(--muted);
-            margin-top: -.2rem;
         }
+
+        .steps { display: flex; gap: .5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+
+        .steps button, .manual input, .manual select {
+            font: 700 .95rem 'Space Mono', monospace;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .steps button { padding: .35rem .8rem; cursor: pointer; transition: transform .08s, box-shadow .08s; }
+        .steps button:hover { background: var(--mustard); }
+        .steps button:active { transform: translate(2px, 2px); box-shadow: none; }
 
         .manual {
             display: flex;
@@ -157,142 +236,132 @@
             flex-wrap: wrap;
         }
 
-        .manual input, .manual select {
-            font: inherit;
-            padding: .55rem .7rem;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: #fff;
-        }
-
+        .manual input, .manual select { padding: .5rem .7rem; }
         .manual input { width: 9rem; text-align: right; }
-        .manual label { color: var(--muted); font-size: .9rem; }
+        .manual input:focus, .manual select:focus { outline: none; background: #fffbe8; border-color: var(--tomato); }
+        .manual label { color: var(--muted); font-weight: 600; }
 
-        .steps { display: flex; gap: .4rem; justify-content: center; margin-top: .5rem; }
-
-        .steps button {
-            font: inherit;
-            font-size: .85rem;
-            border: 1px solid var(--line);
-            background: #fff;
-            border-radius: 99px;
-            padding: .3rem .8rem;
-            cursor: pointer;
-            color: var(--navy);
-        }
-
-        .steps button:hover { border-color: var(--blue); }
-
+        /* ---------- Botones ---------- */
         .btn {
             display: block;
             width: 100%;
-            margin-top: 1.25rem;
-            border: 0;
+            margin-top: 1.4rem;
+            border: var(--border);
             border-radius: 12px;
             padding: .95rem 1rem;
-            font: 600 1.05rem 'Poppins', sans-serif;
+            font: 800 1.2rem 'Bricolage Grotesque', sans-serif;
+            letter-spacing: -.01em;
             color: #fff;
-            background: var(--blue);
+            background: var(--tomato);
+            box-shadow: var(--shadow-sm);
             cursor: pointer;
-            transition: transform .1s, background .2s;
+            transition: transform .08s, box-shadow .08s, filter .15s;
         }
 
-        .btn:hover { background: var(--navy-2); }
-        .btn:active { transform: scale(.98); }
-        .btn.secondary { background: #fff; color: var(--navy); border: 1px solid var(--line); }
-        .btn.secondary:hover { border-color: var(--blue); }
+        .btn:hover { filter: brightness(1.05); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+        .btn:active { transform: translate(3px, 3px); box-shadow: none; }
+        .btn.secondary { background: #fff; color: var(--ink); }
+        .btn.secondary:hover { background: var(--mustard); }
 
-        /* Resultado de la ronda */
+        /* ---------- Resultado de la ronda ---------- */
         .result { text-align: center; }
 
-        .verdict {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 800;
-            margin: .5rem 0 .25rem;
-        }
+        .verdict { font-size: 1.8rem; font-weight: 800; margin: .5rem 0 .2rem; line-height: 1.15; letter-spacing: -.03em; }
 
         .points {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--muted);
+            display: inline-block;
+            font: 700 1.05rem 'Space Mono', monospace;
+            background: var(--mustard);
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            padding: .1rem .8rem;
+            transform: rotate(-2deg);
         }
 
-        .compare {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: .75rem;
-            margin: 1.25rem 0 .5rem;
-        }
+        .compare { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1.25rem 0 .6rem; }
 
         .compare div {
-            border: 1px solid var(--line);
+            border: 2px solid var(--ink);
             border-radius: 12px;
-            padding: .75rem;
+            padding: .7rem;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
         }
 
-        .compare small { display: block; color: var(--muted); font-size: .8rem; }
-        .compare b { font-family: 'Poppins', sans-serif; font-size: 1.25rem; color: var(--navy); }
-        .compare .real b { color: var(--good); }
+        .compare small { display: block; color: var(--muted); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+        .compare b { font-family: 'Space Mono', monospace; font-size: 1.3rem; }
+        .compare div:first-child { background: #fff0ec; }
+        .compare .real { background: #e6f7ee; }
 
         .ratio { color: var(--muted); font-size: .95rem; }
 
         .fact {
-            background: #eef5ff;
+            background: var(--paper-2);
+            border: 2px dashed var(--ink);
             border-radius: 12px;
             padding: .75rem 1rem;
             margin-top: 1rem;
-            font-size: .92rem;
-            color: var(--navy-2);
+            font-size: .95rem;
             text-align: left;
         }
 
-        /* Balanza */
-        .balance { width: 100%; max-width: 360px; margin: 0 auto; display: block; }
+        /* ---------- Balanza ---------- */
+        .balance { width: 100%; max-width: 360px; margin: 0 auto; display: block; overflow: visible; }
         .balance .beam { transition: transform 1s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 180px 60px; }
         .balance .pan { transition: transform 1s cubic-bezier(.3, 1.5, .5, 1); }
 
-        /* Resumen final */
+        /* ---------- Resumen final ---------- */
         .summary-score {
-            font-family: 'Poppins', sans-serif;
-            font-size: 3rem;
-            font-weight: 800;
-            color: var(--blue);
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(2.6rem, 11vw, 3.4rem);
+            font-weight: 700;
             text-align: center;
             line-height: 1.1;
+            color: var(--tomato);
+            -webkit-text-stroke: 1.5px var(--ink);
         }
 
-        .rank { text-align: center; font-size: 1.15rem; font-weight: 600; margin: .3rem 0 1rem; }
+        .summary-score small { font-size: 1.1rem; color: var(--muted); -webkit-text-stroke: 0; }
 
-        .history { list-style: none; padding: 0; margin: 0; }
+        .rank { text-align: center; font-size: 1.25rem; font-weight: 800; margin: .4rem 0 1rem; }
+
+        .history { list-style: none; padding: 0; margin: 0; border: 2px solid var(--ink); border-radius: 12px; background: #fff; overflow: hidden; }
 
         .history li {
             display: grid;
-            grid-template-columns: 2rem 1fr auto;
+            grid-template-columns: 2.2rem 1fr auto;
             gap: .6rem;
             align-items: center;
-            padding: .55rem 0;
-            border-bottom: 1px solid var(--line);
-            font-size: .92rem;
+            padding: .55rem .8rem;
+            border-bottom: 2px dashed rgba(31, 26, 23, .2);
+            font-size: .95rem;
+            font-weight: 600;
         }
 
+        .history li:nth-child(even) { background: #fffaf0; }
         .history li:last-child { border-bottom: 0; }
-        .history .e { font-size: 1.4rem; }
-        .history .d { color: var(--muted); font-size: .82rem; }
-        .history .p { font-weight: 700; font-variant-numeric: tabular-nums; }
+        .history .e { font-size: 1.5rem; }
+        .history .d { color: var(--muted); font-size: .82rem; font-weight: 400; font-family: 'Space Mono', monospace; }
+        .history .p { font-family: 'Space Mono', monospace; font-weight: 700; font-variant-numeric: tabular-nums; }
 
+        /* ---------- Intro ---------- */
         .intro { text-align: center; }
-        .intro .emoji { font-size: 4.5rem; }
-        .intro h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin: .4rem 0 .5rem; }
-        .intro p { color: var(--muted); margin: 0 auto .4rem; max-width: 34rem; }
-        .best { margin-top: .8rem; font-weight: 600; color: var(--navy); }
+        .intro .emoji-plate { background: var(--mustard); }
+        .intro h1 { font-size: clamp(2.4rem, 9vw, 3.4rem); line-height: 1; margin: 1rem 0 .7rem; }
+        .intro h1 span { color: var(--tomato); }
+        .intro p { color: var(--muted); margin: 0 auto .5rem; max-width: 32rem; font-size: 1.05rem; }
+        .best { margin-top: .8rem; font-weight: 800; }
 
         .hidden { display: none !important; }
 
-        footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.25rem 0; }
+        footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.25rem 0; font-family: 'Space Mono', monospace; }
 
         @media (max-width: 480px) {
-            .card { padding: 1.25rem; }
+            .card { padding: 1.2rem; box-shadow: 4px 4px 0 var(--ink); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
@@ -309,8 +378,8 @@
 
             <!-- Pantalla inicial -->
             <section id="screen-intro" class="card intro">
-                <div class="emoji">⚖️</div>
-                <h1>¿Cuánto pesa?</h1>
+                <div class="emoji-plate"><div class="emoji">⚖️</div></div>
+                <h1>¿Cuánto <span>pesa</span>?</h1>
                 <p>Te mostraremos <b>10 cosas</b>: animales, comida, objetos y vehículos. Adivina cuánto pesan
                     moviendo la barra o escribiendo el número.</p>
                 <p>Cuanto más te acerques, más puntos: hasta <b>1.000 por ronda</b>.</p>
@@ -327,7 +396,7 @@
                 <div class="progress"><span id="bar" style="width:0%"></span></div>
 
                 <div class="object">
-                    <div class="emoji" id="obj-emoji">🍎</div>
+                    <div class="emoji-plate"><div class="emoji" id="obj-emoji">🍎</div></div>
                     <h2 id="obj-name">Manzana</h2>
                     <p id="obj-desc"></p>
                 </div>
@@ -362,22 +431,22 @@
                 <!-- Resultado de la ronda -->
                 <div id="result-area" class="result hidden">
                     <svg class="balance" viewBox="0 0 360 170" aria-hidden="true">
-                        <rect x="172" y="60" width="16" height="90" rx="4" fill="#c7d3e3" />
-                        <rect x="120" y="148" width="120" height="12" rx="6" fill="#9fb2cc" />
+                        <rect x="172" y="60" width="16" height="90" rx="4" fill="#ffc23d" stroke="#1f1a17" stroke-width="3" />
+                        <rect x="120" y="148" width="120" height="12" rx="6" fill="#1f1a17" />
                         <g class="beam" id="beam">
-                            <rect x="40" y="56" width="280" height="8" rx="4" fill="#0b1f3a" />
-                            <circle cx="180" cy="60" r="9" fill="#1d7cf2" />
+                            <rect x="40" y="56" width="280" height="8" rx="4" fill="#1f1a17" />
+                            <circle cx="180" cy="60" r="9" fill="#ffc23d" stroke="#1f1a17" stroke-width="3" />
                             <g class="pan" id="pan-left">
-                                <line x1="50" y1="60" x2="30" y2="110" stroke="#5b6577" stroke-width="2" />
-                                <line x1="50" y1="60" x2="70" y2="110" stroke="#5b6577" stroke-width="2" />
-                                <path d="M20 110 h60 a30 14 0 0 1 -60 0z" fill="#1d7cf2" />
-                                <text x="50" y="140" text-anchor="middle" font-size="12" fill="#5b6577" font-family="Inter">Tú</text>
+                                <line x1="50" y1="60" x2="30" y2="110" stroke="#1f1a17" stroke-width="2" />
+                                <line x1="50" y1="60" x2="70" y2="110" stroke="#1f1a17" stroke-width="2" />
+                                <path d="M20 110 h60 a30 14 0 0 1 -60 0z" fill="#ff5a36" stroke="#1f1a17" stroke-width="3" />
+                                <text x="50" y="140" text-anchor="middle" font-size="12" fill="#1f1a17" font-weight="700" font-family="Space Mono, monospace">Tú</text>
                             </g>
                             <g class="pan" id="pan-right">
-                                <line x1="310" y1="60" x2="290" y2="110" stroke="#5b6577" stroke-width="2" />
-                                <line x1="310" y1="60" x2="330" y2="110" stroke="#5b6577" stroke-width="2" />
-                                <path d="M280 110 h60 a30 14 0 0 1 -60 0z" fill="#1a9b5a" />
-                                <text x="310" y="140" text-anchor="middle" font-size="12" fill="#5b6577" font-family="Inter">Real</text>
+                                <line x1="310" y1="60" x2="290" y2="110" stroke="#1f1a17" stroke-width="2" />
+                                <line x1="310" y1="60" x2="330" y2="110" stroke="#1f1a17" stroke-width="2" />
+                                <path d="M280 110 h60 a30 14 0 0 1 -60 0z" fill="#2bb673" stroke="#1f1a17" stroke-width="3" />
+                                <text x="310" y="140" text-anchor="middle" font-size="12" fill="#1f1a17" font-weight="700" font-family="Space Mono, monospace">Real</text>
                             </g>
                         </g>
                     </svg>
@@ -399,7 +468,7 @@
             <!-- Pantalla final -->
             <section id="screen-end" class="card hidden">
                 <h2 style="text-align:center;margin-bottom:.5rem">Resultado final</h2>
-                <div class="summary-score"><span id="final-score">0</span><small style="font-size:1.2rem;color:var(--muted)"> / 10.000</small></div>
+                <div class="summary-score"><span id="final-score">0</span><small> / 10.000</small></div>
                 <div class="rank" id="rank"></div>
                 <div class="best" id="best-end" style="text-align:center;margin-bottom:1rem"></div>
                 <ul class="history" id="history"></ul>
