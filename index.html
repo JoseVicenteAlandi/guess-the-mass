@@ -451,6 +451,13 @@
         input#duel-range { background: linear-gradient(90deg, var(--tomato), var(--mustard) 45%, #fff 50%, var(--mustard) 55%, var(--tomato)); }
         .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: var(--shadow-sm); filter: none; }
 
+        .duel-manual { gap: .4rem; }
+        .duel-manual select { max-width: 100%; }
+        .manual input#duel-num { width: 5.5rem; }
+        .duel-amount { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+        .duel-x, .duel-suffix { font-weight: 700; }
+        .duel-suffix { color: var(--muted); font-weight: 600; }
+
         .duel-legend { display: flex; justify-content: center; align-items: center; gap: .5rem; color: var(--muted); font-size: .85rem; margin-top: .6rem; }
         .ghost-key { width: 2rem; border-top: 4px dashed var(--tomato); }
 
@@ -664,6 +671,19 @@
                     <div class="duel-readout" id="duel-readout"></div>
                     <input type="range" id="duel-range" min="-100" max="100" step="1" value="0" data-i18n-aria="duelRangeLabel">
                     <div class="scale-labels duel-labels"><span class="first" style="left:0">×1000</span><span style="left:21%">×10</span><span style="left:50%">=</span><span style="left:79%">×10</span><span class="last" style="left:100%">×1000</span></div>
+                    <div class="manual duel-manual">
+                        <label for="duel-num" data-i18n="typeIt"></label>
+                        <select id="duel-side" data-i18n-aria="duelSideLabel">
+                            <option value="0" id="duel-opt-none"></option>
+                            <option value="-1" id="duel-opt-left"></option>
+                            <option value="1" id="duel-opt-right"></option>
+                        </select>
+                        <span class="duel-amount">
+                            <span class="duel-x">×</span>
+                            <input type="number" id="duel-num" min="1" max="1000" step="any" inputmode="decimal" data-i18n-aria="duelNumLabel">
+                            <span class="duel-suffix" data-i18n="duelSuffix"></span>
+                        </span>
+                    </div>
                     <button class="btn" id="duel-guess" data-i18n="weigh" disabled></button>
                 </div>
 
@@ -773,6 +793,10 @@
                     duelMove: 'Mueve la balanza ↕',
                     duelPick: (n, r) => `<big>×${r}</big>${n} pesa más`,
                     duelGhost: 'tu respuesta',
+                    duelWhich: '¿Cuál?',
+                    duelSuffix: 'veces más',
+                    duelSideLabel: 'Qué pesa más',
+                    duelNumLabel: 'Cuántas veces más pesa',
                     duelVerdicts: {
                         wrong: '¡Al revés! 🙃', perfect: '¡Clavado! 🎯', great: '¡Muy bien! 🔥',
                         more: 'Bien, pero la diferencia es mayor', less: 'Bien, pero la diferencia es menor'
@@ -838,6 +862,10 @@
                     duelMove: 'Tip the scale ↕',
                     duelPick: (n, r) => `<big>×${r}</big>${n} is heavier`,
                     duelGhost: 'your guess',
+                    duelWhich: 'Which?',
+                    duelSuffix: 'times heavier',
+                    duelSideLabel: 'Which one is heavier',
+                    duelNumLabel: 'How many times heavier',
                     duelVerdicts: {
                         wrong: 'Other way round! 🙃', perfect: 'Nailed it! 🎯', great: 'Great! 🔥',
                         more: 'Right side, but the gap is bigger', less: 'Right side, but the gap is smaller'
@@ -1060,7 +1088,7 @@
             }
             $('manual-num').addEventListener('input', fromManual);
             $('manual-unit').addEventListener('change', fromManual);
-            $('manual-num').addEventListener('keydown', e => { if (e.key === 'Enter') submitGuess(); });
+            $('manual-num').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitGuess(); } });
 
             document.querySelectorAll('.steps button').forEach(b =>
                 b.addEventListener('click', () => setGuess(guess * Number(b.dataset.mult))));
@@ -1288,6 +1316,8 @@
                 $('d-emoji-left').textContent = p.a.e;
                 $('d-emoji-right').textContent = p.b.e;
                 $('duel-range').value = 0;
+                $('duel-side').value = '0';
+                $('duel-num').value = '';
                 const svg = $('duel-svg');
                 svg.classList.remove('locked', 'revealing');
                 setDuelTilt(0, { ghost: true });
@@ -1318,6 +1348,9 @@
                         ? t.duelPick(escapeHtml(name(duelT < 0 ? p.a : p.b)), fmtRatio(tToRatio(duelT)))
                         : t.duelMove;
                 }
+                $('duel-opt-none').textContent = t.duelWhich;
+                $('duel-opt-left').textContent = name(p.a);
+                $('duel-opt-right').textContent = name(p.b);
                 $('duel-next').textContent = round + 1 === ROUNDS ? t.seeResult : t.next;
             }
 
@@ -1325,16 +1358,37 @@
                 return x.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
             }
 
-            function setDuelGuess(tt) {
+            function setDuelGuess(tt, from) {
                 if (duelResult) return;
                 duelT = Math.max(-1, Math.min(1, tt));
-                if (Math.abs(duelT) < 0.02) duelT = 0;
-                $('duel-range').value = Math.round(duelT * 100);
+                if (Math.abs(duelT) < 0.02 && from !== 'manual') duelT = 0;
+                if (from !== 'range') $('duel-range').value = Math.round(duelT * 100);
+                if (from !== 'manual') {
+                    $('duel-side').value = duelT ? String(Math.sign(duelT)) : '0';
+                    $('duel-num').value = duelT ? Math.round(tToRatio(duelT) * 10) / 10 : '';
+                }
                 setDuelTilt(duelT);
                 renderDuel();
             }
 
-            $('duel-range').addEventListener('input', e => setDuelGuess(+e.target.value / 100));
+            $('duel-range').addEventListener('input', e => setDuelGuess(+e.target.value / 100, 'range'));
+
+            // Escribir la respuesta: lado + cuántas veces más pesa
+            function fromDuelManual() {
+                const side = Number($('duel-side').value);
+                const r = parseFloat(String($('duel-num').value).replace(',', '.'));
+                if (!side) return;
+                if (!(r > 1)) {
+                    // Sin número todavía: inclina un poco hacia el lado elegido
+                    if (!$('duel-num').value) setDuelGuess(side * 0.2, 'manual');
+                    return;
+                }
+                const tt = Math.sqrt(Math.min(1, Math.log10(Math.min(r, 1000)) / DUEL_DECADES));
+                setDuelGuess(side * Math.max(0.02, tt), 'manual');
+            }
+            $('duel-side').addEventListener('change', fromDuelManual);
+            $('duel-num').addEventListener('input', fromDuelManual);
+            $('duel-num').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitDuel(); } });
 
             // Arrastrar la balanza: el ángulo sale de la posición del puntero respecto al eje
             (function () {

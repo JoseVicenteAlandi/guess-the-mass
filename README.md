@@ -11,7 +11,7 @@ Minijuego para adivinar el peso de las cosas: animales, comida, objetos y vehíc
 
 ## Modo «¿Cuál pesa más?»
 
-Dos cosas, una en cada plato de la balanza. Arrastra la balanza (o usa la barra) hacia el lado que creas que pesa más: cuanto más la inclines, más diferencia de peso estás diciendo (hasta ×1000). Al pulsar «¡Pesar!» la balanza se mueve a su posición real y tu respuesta queda marcada con una línea discontinua.
+Dos cosas, una en cada plato de la balanza. Arrastra la balanza (o usa la barra, o escríbelo: qué pesa más y cuántas veces) hacia el lado que creas que pesa más: cuanto más la inclines, más diferencia de peso estás diciendo (hasta ×1000). Al pulsar «¡Pesar!» la balanza se mueve a su posición real y tu respuesta queda marcada con una línea discontinua.
 
 - Lado equivocado: 0 puntos.
 - Lado correcto: de 500 a 1.000 puntos según lo bien que aciertes la diferencia (1.000 si estás a menos de un 5 %).
@@ -40,7 +40,7 @@ A little game about guessing how much things weigh — animals, food, objects an
 - Up to **1,000 points per round**. Error is measured on a log scale: guessing double counts the same as guessing half. Only within 2% of the real weight do you get all 1,000; double or half gets about 560, and 10× off or more gets 0.
 - At the end you get a round-by-round summary and a rank; your best score is saved in the browser and you can copy your result to share it.
 
-**"Which is heavier?" mode:** two things, one on each pan. Drag the scale (or use the slider) toward the side you think is heavier — the more you tip it, the bigger the difference you're claiming (up to ×1000). Hit "Weigh it!" and the scale swings to its real position, with your guess left as a dashed line. Wrong side = 0 points; right side = 500 to 1,000 depending on how close you got to the real difference. Each mode keeps its own best score.
+**"Which is heavier?" mode:** two things, one on each pan. Drag the scale (or use the slider, or type which one and how many times heavier) toward the side you think is heavier — the more you tip it, the bigger the difference you're claiming (up to ×1000). Hit "Weigh it!" and the scale swings to its real position, with your guess left as a dashed line. Wrong side = 0 points; right side = 500 to 1,000 depending on how close you got to the real difference. Each mode keeps its own best score.
 
 It's a single `index.html` with no dependencies. Open it in a browser or publish it with GitHub Pages. Live at https://josevicentealandi.github.io/guess-the-mass/. Add `?lang=en` to the URL to force English.
 
