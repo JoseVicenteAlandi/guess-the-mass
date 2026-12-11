@@ -1,5 +1,5 @@
 // Graba los vídeos de muestra para CrazyGames (máx. 20 s, MP4) jugando la versión del portal sola:
-//   dist/crazygames-videos/video-portrait-1080x1920.mp4 (el juego en vertical, como en un móvil)
+//   dist/crazygames-videos/video-portrait-1080x1620.mp4 (el juego en vertical, como en un móvil)
 //   dist/crazygames-videos/video-landscape-1920x1080.mp4 (ese mismo vídeo dentro de un «móvil», con el título a los lados)
 //
 //   node tools/build-crazygames.mjs && node tools/make-crazygames-videos.cjs
@@ -22,11 +22,11 @@ for (const m of html.matchAll(/\{ e: '[^']*', g: ([\d.e]+), es: \[[^\]]*\], en: 
 
 const FORMATS = [
     // nombre, viewport CSS, tamaño final
-    ['portrait', { width: 450, height: 800 }, '1080x1920'],
+    ['portrait', { width: 520, height: 780 }, '1080x1620'],
 ];
 const FONT = f => 'file://' + path.join(ROOT, 'assets', 'fonts', f);
 // Fondo del vídeo horizontal: el vídeo vertical va encima, en el hueco del «móvil»
-const PHONE = { w: 562, h: 1000, y: 40 };
+const PHONE = { w: 666, h: 1000, y: 40 };
 const LANDSCAPE_BG = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
   @font-face { font-family: Unbounded; font-weight: 500 900; src: url(${FONT('unbounded-latin.woff2')}) format('woff2'); }
   @font-face { font-family: Inter; font-weight: 400 700; src: url(${FONT('inter-latin.woff2')}) format('woff2'); }
@@ -163,7 +163,7 @@ async function duelRound(page, near) {
     await pg.screenshot({ path: bg });
     await pg.close();
     fs.unlinkSync(path.join(OUT, '_bg.html'));
-    const portrait = path.join(OUT, 'video-portrait-1080x1920.mp4');
+    const portrait = path.join(OUT, 'video-portrait-1080x1620.mp4');
     const land = path.join(OUT, 'video-landscape-1920x1080.mp4');
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-i', bg, '-i', portrait,
         '-filter_complex', `[1:v]scale=${PHONE.w}:${PHONE.h}:flags=lanczos[v];[0:v][v]overlay=(W-w)/2:${PHONE.y}:shortest=1,fps=30`,
