@@ -854,10 +854,11 @@
 
             // ---------- Puntuación ----------
             // Se mide en escala logarítmica: decir el doble o la mitad cuenta igual.
+            // ±2 % = 1.000; el doble/la mitad ≈ 560; 10 veces o más = 0.
             function scoreFor(g, real) {
                 const err = Math.abs(Math.log10(g / real)); // 0.30 = el doble/la mitad
-                if (err <= Math.log10(1.05)) return 1000;   // ±5 %: perfecto
-                return Math.max(0, Math.round(1000 * (1 - err / 1.5)));
+                if (err <= Math.log10(1.02)) return 1000;   // ±2 %: perfecto
+                return Math.max(0, Math.round(1000 * Math.pow(Math.max(0, 1 - err), 1.6)));
             }
 
             function verdictFor(pts, g, real) {
@@ -872,7 +873,7 @@
 
             function ratioText(g, real) {
                 const r = g / real;
-                if (r >= 0.95 && r <= 1.05) return t.exact;
+                if (r >= 0.98 && r <= 1.02) return t.exact;
                 if (r > 1) return t.over(fmtNum(sig(r)));
                 return t.under(fmtNum(sig(1 / r)));
             }
