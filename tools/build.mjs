@@ -19,6 +19,8 @@ const TODAY = new Date().toISOString().slice(0, 10);
 // ---------- Titular de la web (aviso legal y privacidad) ----------
 // Mientras falte el nombre o el email, no se crean las páginas legales ni sus enlaces.
 const OWNER = { name: 'Jose Vicente Alandi Belenguer', nif: '03152322B', email: 'contacto@guessthemass.com', place: 'Valencia, España' };
+// Cuenta de AdSense (verificación y ads.txt). El código de anuncios aún no se carga.
+const ADSENSE = 'ca-pub-6782286935863094';
 const LEGAL_DATE = { es: '11 de diciembre de 2026', en: 'December 11, 2026' };
 const HAS_LEGAL = !!(OWNER.name && OWNER.email);
 const LEGAL_URL = { privacy: { es: '/es/privacidad/', en: '/en/privacy/' }, notice: { es: '/es/aviso-legal/', en: '/en/legal-notice/' } };
@@ -234,6 +236,7 @@ function headTags({ lang, title, desc, canonical, alt, ogType = 'website', jsonl
     const ogLang = lang === 'x' ? 'en' : lang;
     return `<title>${esc(title)}</title>
     <meta name="description" content="${esc(desc)}">
+    <meta name="google-adsense-account" content="${ADSENSE}">
     <link rel="canonical" href="${SITE}${canonical}">${alts}
     <meta property="og:type" content="${ogType}">
     <meta property="og:site_name" content="Guess the Mass">
@@ -776,6 +779,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.join('\n')}
 </urlset>
 `);
+write('ads.txt', `google.com, ${ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 write('robots.txt', `User-agent: *
 Allow: /
 
