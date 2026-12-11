@@ -480,6 +480,11 @@
         .duel-readout big { display: block; font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1.05; color: var(--pink-soft); }
         .duel-readout span { display: block; font-size: 14px; font-weight: 600; margin-top: 4px; }
         input[type=range].tilt { width: 100%; height: 28px; accent-color: var(--pink); cursor: pointer; margin: 0; }
+        .tilt-row { display: flex; align-items: flex-start; gap: 8px; }
+        .tilt-mid { flex: 1; min-width: 0; }
+        .tilt-step { flex: none; width: 44px; height: 44px; margin-top: -8px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .06); color: var(--text); font-size: 16px; cursor: pointer; transition: transform .08s, background .15s; }
+        .tilt-step:hover { background: rgba(255, 255, 255, .12); }
+        .tilt-step:active { transform: scale(.9); }
         .tilt-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--muted); }
         .duel-legend { display: flex; justify-content: center; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
         .ghost-key { width: 2rem; border-top: 4px dashed var(--orange); }
@@ -1002,9 +1007,13 @@
 
             <div id="duel-guess-area" style="display:flex;flex-direction:column;gap:12px;flex:1">
                 <div class="duel-readout" id="duel-readout"></div>
-                <div>
-                    <input type="range" class="tilt" id="duel-range" min="-100" max="100" step="1" value="0" data-i18n-aria="duelRangeLabel">
-                    <div class="tilt-labels"><span>×1000</span><span>×10</span><span>=</span><span>×10</span><span>×1000</span></div>
+                <div class="tilt-row">
+                    <button type="button" class="tilt-step" id="duel-step-left" data-i18n-aria="duelStepLeft">◀</button>
+                    <div class="tilt-mid">
+                        <input type="range" class="tilt" id="duel-range" min="-100" max="100" step="1" value="0" data-i18n-aria="duelRangeLabel">
+                        <div class="tilt-labels"><span>×1000</span><span>×10</span><span>=</span><span>×10</span><span>×1000</span></div>
+                    </div>
+                    <button type="button" class="tilt-step" id="duel-step-right" data-i18n-aria="duelStepRight">▶</button>
                 </div>
                 <div class="manual">
                     <label for="duel-num" data-i18n="typeIt"></label>
@@ -1390,6 +1399,8 @@
                     duelHint: 'Inclina la balanza. Cuanto más, más diferencia.',
                     duelSvgLabel: 'Balanza con dos objetos',
                     duelRangeLabel: 'Inclinación de la balanza',
+                    duelStepLeft: 'Inclinar un poco hacia la izquierda',
+                    duelStepRight: 'Inclinar un poco hacia la derecha',
                     duelMove: '<big>=</big><span>Mueve la balanza</span>',
                     duelPick: (n, r) => `<big>×${r}</big><span>${n} pesa más</span>`,
                     duelGhost: 'tu respuesta',
@@ -1530,6 +1541,8 @@
                     duelHint: 'Tip the scale. The more you tip it, the bigger the gap.',
                     duelSvgLabel: 'Balance scale with two objects',
                     duelRangeLabel: 'Scale tilt',
+                    duelStepLeft: 'Tip slightly to the left',
+                    duelStepRight: 'Tip slightly to the right',
                     duelMove: '<big>=</big><span>Tip the scale</span>',
                     duelPick: (n, r) => `<big>×${r}</big><span>${n} is heavier</span>`,
                     duelGhost: 'your guess',
@@ -2289,6 +2302,28 @@
             const tToDec = tt => tt * tt * DUEL_DECADES;
             const tToRatio = tt => Math.pow(10, tToDec(tt));
             const fmtRatio = r => fmtNum(r < 10 ? Math.round(r * 10) / 10 : sig(Math.round(r)));
+            const ratioToT = r => Math.sqrt(Math.min(1, Math.log10(r) / DUEL_DECADES));
+            // Veces «bonitas» a las que se ajusta la balanza (pasos de 5-10 %: siempre se puede acertar de lleno)
+            const DUEL_NOTCHES = (() => {
+                const ms = [];
+                for (let m = 11; m < 20; m++) ms.push(m / 10);
+                for (let m = 20; m < 50; m += 2) ms.push(m / 10);
+                for (let m = 50; m < 100; m += 5) ms.push(m / 10);
+                const out = [];
+                for (let d = 0; d < DUEL_DECADES; d++) ms.forEach(m => out.push(Number((m * Math.pow(10, d)).toPrecision(3))));
+                out.push(Math.pow(10, DUEL_DECADES));
+                return out;
+            })();
+            // Posición con signo: 0 = equilibrio; ±k = k-ésima marca hacia ese lado
+            const notchToT = k => k === 0 ? 0 : Math.sign(k) * ratioToT(DUEL_NOTCHES[Math.abs(k) - 1]);
+            function tToNotch(tt) {
+                if (Math.abs(tt) < 0.02) return 0;
+                const lr = tToDec(Math.abs(tt));
+                if (lr < Math.log10(1.05)) return 0;
+                let best = 0, bd = Infinity;
+                DUEL_NOTCHES.forEach((r, i) => { const d = Math.abs(Math.log10(r) - lr); if (d < bd) { bd = d; best = i + 1; } });
+                return Math.sign(tt) * best;
+            }
 
             function makePairs() {
                 // Dificultad variada: diferencias pequeñas, medianas y grandes (en décadas)
@@ -2368,18 +2403,30 @@
                 if (duelResult) return;
                 const before = duelT;
                 duelT = Math.max(-1, Math.min(1, tt));
-                if (Math.abs(duelT) < 0.02 && from !== 'manual') duelT = 0;
+                if (from !== 'manual') duelT = notchToT(tToNotch(duelT));
                 if (from !== 'range') $('duel-range').value = Math.round(duelT * 100);
                 if (from !== 'manual') {
                     $('duel-side').value = duelT ? String(Math.sign(duelT)) : '0';
                     $('duel-num').value = duelT ? Math.round(tToRatio(duelT) * 10) / 10 : '';
                 }
-                if (Math.round(before * 10) !== Math.round(duelT * 10)) sfx.tick();
+                if (Math.round(before * 10) !== Math.round(duelT * 10)) {
+                    sfx.tick();
+                    try { if (navigator.vibrate) navigator.vibrate(4); } catch (e) { }
+                }
                 setDuelTilt(duelT);
                 renderDuel();
             }
 
             $('duel-range').addEventListener('input', e => setDuelGuess(+e.target.value / 100, 'range'));
+            // Botones ◀ ▶: una marca cada vez, para afinar
+            const duelStep = dir => {
+                if (duelResult) return;
+                const k = Math.max(-DUEL_NOTCHES.length, Math.min(DUEL_NOTCHES.length, tToNotch(duelT) + dir));
+                sfx.tick();
+                setDuelGuess(notchToT(k), 'step');
+            };
+            $('duel-step-left').addEventListener('click', () => duelStep(-1));
+            $('duel-step-right').addEventListener('click', () => duelStep(1));
 
             function fromDuelManual() {
                 const side = Number($('duel-side').value);
@@ -2389,8 +2436,7 @@
                     if (!$('duel-num').value) setDuelGuess(side * 0.2, 'manual');
                     return;
                 }
-                const tt = Math.sqrt(Math.min(1, Math.log10(Math.min(r, 1000)) / DUEL_DECADES));
-                setDuelGuess(side * Math.max(0.02, tt), 'manual');
+                setDuelGuess(side * Math.max(0.02, ratioToT(Math.min(r, 1000))), 'manual');
             }
             $('duel-side').addEventListener('change', fromDuelManual);
             $('duel-num').addEventListener('input', fromDuelManual);
