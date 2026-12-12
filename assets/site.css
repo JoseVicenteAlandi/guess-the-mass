@@ -98,3 +98,11 @@ footer p { margin: 8px 0 0; }
 .legal-table th { color: var(--muted); }
 .legal-table code { font-size: 12px; word-break: break-word; }
 footer p a { color: inherit; }
+
+.scale small { color: var(--muted, rgba(255, 255, 255, .6)); font-weight: 400; }
+.wtable-wrap { overflow-x: auto; margin: 0 0 8px; }
+.wtable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.wtable th, .wtable td { text-align: left; padding: 9px 12px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.wtable th { font-family: var(--display); font-weight: 700; font-size: .9em; opacity: .8; }
+.wtable td:nth-child(-n+2) { white-space: nowrap; font-family: var(--display); font-weight: 700; }
+.wtable a { color: var(--text); }

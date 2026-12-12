@@ -161,6 +161,103 @@ const items = ITEMS.map((it, i) => {
 });
 const byWeight = [...items].sort((a, b) => a.g - b.g || a.i - b.i);
 
+// ---------- Páginas de pesos de referencia («cosas que pesan 1 kilo»…), animales más pesados y kilos a libras ----------
+// Se buscan mucho (sobre todo para deberes del colegio). En español en el sistema métrico; en inglés, en libras y onzas
+// (que es como se busca en EE. UU.), más 1 gramo y 1 kilo, que también se buscan en inglés.
+const REF = {
+    es: {
+        hub: '/es/pesos-de-referencia/',
+        hubTitle: 'Pesos de referencia: cosas que pesan 1 gramo, 1 kilo, 1 tonelada… · Guess the Mass',
+        hubH1: 'Pesos de referencia: ¿qué cosas pesan…?',
+        hubDesc: 'Ejemplos de cosas que pesan 1 gramo, 100 gramos, medio kilo, 1 kilo, 10 kilos, 100 kilos o 1 tonelada, los animales más pesados y una tabla de kilos a libras.',
+        hubIntro: 'Para hacerte una idea de cuánto es un peso, lo mejor es compararlo con cosas que conoces. Aquí tienes ejemplos de objetos, alimentos y animales para cada peso, y cuántos hacen falta para llegar a él.',
+        crumb: 'Pesos de referencia',
+        sets: 'Cosas que pesan…', more: 'Más pesos',
+        list: [
+            ['cosas-que-pesan-1-gramo', 1, '1 gramo'], ['cosas-que-pesan-10-gramos', 10, '10 gramos'], ['cosas-que-pesan-100-gramos', 100, '100 gramos'],
+            ['cosas-que-pesan-250-gramos', 250, '250 gramos'], ['cosas-que-pesan-medio-kilo', 500, 'medio kilo'], ['cosas-que-pesan-1-kilo', 1000, '1 kilo'],
+            ['cosas-que-pesan-5-kilos', 5000, '5 kilos'], ['cosas-que-pesan-10-kilos', 1e4, '10 kilos'], ['cosas-que-pesan-50-kilos', 5e4, '50 kilos'],
+            ['cosas-que-pesan-100-kilos', 1e5, '100 kilos'], ['cosas-que-pesan-1-tonelada', 1e6, '1 tonelada'],
+        ],
+        pair: { 1: 'things-that-weigh-1-gram', 1000: 'things-that-weigh-1-kilogram' },
+        title: (w, n) => `Cosas que pesan ${w}: ${n} ejemplos de la vida real · Guess the Mass`,
+        h1: w => `Cosas que pesan ${w}`,
+        desc: (w, ex) => `¿Qué pesa ${w}? Ejemplos de objetos, alimentos y animales que pesan más o menos ${w} (${ex}…) y cuántos hacen falta para llegar a ${w}.`,
+        intro: (w, wi) => `${w[0].toUpperCase() + w.slice(1)} equivale a unas ${wi}. Estos son objetos, alimentos y animales del día a día que pesan más o menos eso, ordenados del que más se acerca al que menos. Son pesos medios aproximados: cada uno puede variar un poco.`,
+        about: w => `Pesan más o menos ${w}`,
+        howMany: w => `¿Cuántos hacen falta para ${w}?`,
+        howManyP: w => `Si no tienes nada que pese justo ${w} a mano, puedes juntar cosas más ligeras:`,
+        need: (n, x, each) => `unos <strong>${n}</strong> (cada uno pesa ${each})`,
+        quiz: '¿Sabrías calcularlo a ojo?',
+        animals: { slug: 'animales-mas-pesados', crumb: 'Animales más pesados' },
+        animalsTitle: 'Los animales más pesados del mundo: ranking por peso · Guess the Mass',
+        animalsH1: 'Los animales más pesados del mundo',
+        animalsDesc: 'Ranking de los animales más pesados del mundo, de la ballena azul al elefante, el hipopótamo o la jirafa, con su peso medio en kilos y toneladas. Y los dinosaurios.',
+        animalsIntro: 'Estos son los animales más pesados que existen hoy, ordenados por su peso medio de adulto. El primero, la ballena azul, es el animal más pesado que ha vivido nunca en la Tierra, más que cualquier dinosaurio.',
+        animalsTop: 'Ranking por peso', extinct: 'Y los que ya no existen', extinctP: 'Algunos animales extintos fueron gigantes, pero ninguno llegó a pesar lo que una ballena azul:',
+        lightest: 'Y los más ligeros', lightestP: 'En el otro extremo, algunos de los animales que menos pesan:',
+        kg: { slug: 'kilos-a-libras', crumb: 'Kilos a libras' },
+        kgTitle: 'Kilos a libras: tabla de conversión con ejemplos · Guess the Mass',
+        kgH1: 'Kilos a libras: tabla de conversión',
+        kgDesc: 'Pasa de kilos a libras y de libras a kilos: 1 kg son 2,2 lb y 1 lb son 0,45 kg. Tabla de conversión con ejemplos de cosas que pesan cada cantidad.',
+        kgIntro: 'Un kilo son <strong>2,2046 libras</strong>, y una libra son <strong>0,4536 kilos</strong> (453,6 gramos). Para calcularlo de cabeza: multiplica los kilos por 2 y súmale un 10 % (10 kg → 20 + 2 = 22 lb).',
+        kgCols: ['Kilos', 'Libras', 'Pesa más o menos lo mismo que…'], lbCols: ['Libras', 'Kilos', 'Pesa más o menos lo mismo que…'],
+        kgH2: 'De kilos a libras', lbH2: 'De libras a kilos', ozP: 'Para pesos pequeños se usan onzas: 1 onza son 28,35 gramos, y 1 libra tiene 16 onzas.',
+        hubSets: 'Cosas que pesan…', hubOther: 'Más listas',
+    },
+    en: {
+        hub: '/en/weight-examples/',
+        hubTitle: 'Weight Examples: Things That Weigh 1 Gram, 1 Pound, 1 Ton… · Guess the Mass',
+        hubH1: 'Weight examples: what weighs…?',
+        hubDesc: 'Examples of things that weigh 1 gram, 1 ounce, 1 pound, 1 kilogram, 10 pounds, 100 pounds or 1 ton, the heaviest animals, and a kg to lbs chart.',
+        hubIntro: 'The best way to picture a weight is to compare it with things you know. Here are everyday objects, foods and animals for each weight, and how many of them it takes to get there.',
+        crumb: 'Weight examples',
+        sets: 'Things that weigh…', more: 'More weights',
+        list: [
+            ['things-that-weigh-1-gram', 1, '1 gram'], ['things-that-weigh-1-ounce', OZ, '1 ounce'], ['things-that-weigh-1-pound', LB, '1 pound'],
+            ['things-that-weigh-1-kilogram', 1000, '1 kilogram'], ['things-that-weigh-5-pounds', 5 * LB, '5 pounds'], ['things-that-weigh-10-pounds', 10 * LB, '10 pounds'],
+            ['things-that-weigh-50-pounds', 50 * LB, '50 pounds'], ['things-that-weigh-100-pounds', 100 * LB, '100 pounds'], ['things-that-weigh-1-ton', TON, '1 ton'],
+        ],
+        pair: { 1: 'cosas-que-pesan-1-gramo', 1000: 'cosas-que-pesan-1-kilo' },
+        title: (w, n) => `Things That Weigh ${w}: ${n} Real-Life Examples · Guess the Mass`,
+        h1: w => `Things that weigh ${w}`,
+        desc: (w, ex) => `What weighs ${w}? Examples of everyday objects, foods and animals that weigh about ${w} (${ex}…) and how many it takes to make ${w}.`,
+        intro: (w, wi) => `${w[0].toUpperCase() + w.slice(1)} is about ${wi}. These everyday objects, foods and animals weigh roughly that much, from the closest match to the furthest. They are approximate averages: each one can vary a little.`,
+        about: w => `Weigh about ${w}`,
+        howMany: w => `How many make ${w}?`,
+        howManyP: w => `Nothing that weighs exactly ${w} at hand? Put lighter things together:`,
+        need: (n, x, each) => `about <strong>${n}</strong> (each weighs ${each})`,
+        quiz: 'Could you guess it by eye?',
+        animals: { slug: 'heaviest-animals', crumb: 'Heaviest animals' },
+        animalsTitle: 'The Heaviest Animals in the World, Ranked by Weight · Guess the Mass',
+        animalsH1: 'The heaviest animals in the world',
+        animalsDesc: 'The heaviest animals in the world ranked by weight, from the blue whale to the elephant, hippo and giraffe, with their average weight in pounds and tons. Plus dinosaurs.',
+        animalsIntro: 'These are the heaviest animals alive today, ranked by their average adult weight. Number one, the blue whale, is the heaviest animal that has ever lived on Earth, heavier than any dinosaur.',
+        animalsTop: 'Ranked by weight', extinct: 'And the ones that are gone', extinctP: 'Some extinct animals were giants, but none of them came close to a blue whale:',
+        lightest: 'And the lightest', lightestP: 'At the other end, some of the lightest animals:',
+        kg: { slug: 'kg-to-lbs', crumb: 'kg to lbs' },
+        kgTitle: 'kg to lbs: Conversion Chart with Real-Life Examples · Guess the Mass',
+        kgH1: 'Kilograms to pounds (kg to lbs) chart',
+        kgDesc: 'Convert kg to lbs and lbs to kg: 1 kg is 2.2 lb and 1 lb is 0.45 kg. Conversion chart with examples of things that weigh each amount.',
+        kgIntro: 'One kilogram is <strong>2.2046 pounds</strong>, and one pound is <strong>0.4536 kilograms</strong> (453.6 grams). Quick mental math: double the kilograms and add 10% (10 kg → 20 + 2 = 22 lb).',
+        kgCols: ['Kilograms', 'Pounds', 'About the same as…'], lbCols: ['Pounds', 'Kilograms', 'About the same as…'],
+        kgH2: 'Kilograms to pounds', lbH2: 'Pounds to kilograms', ozP: 'Small weights use ounces: 1 ounce is 28.35 grams, and there are 16 ounces in a pound.',
+        hubSets: 'Things that weigh…', hubOther: 'More lists',
+    },
+};
+for (const lang of ['es', 'en']) {
+    const R = REF[lang];
+    R.pages = R.list.map(([sl, g, label]) => ({ url: `/${lang}/${sl}/`, g, label, sl }));
+    R.animalsUrl = `/${lang}/${R.animals.slug}/`;
+    R.kgUrl = `/${lang}/${R.kg.slug}/`;
+}
+// Página de referencia más cercana a un peso (para enlazarla desde la ficha de cada objeto)
+function refFor(g, lang) {
+    let best = null, bd = Infinity;
+    for (const p of REF[lang].pages) { const d = Math.abs(Math.log(g / p.g)); if (d < bd) { bd = d; best = p; } }
+    return bd <= Math.log(1.6) ? best : null;
+}
+
 // ---------- Comparativas «¿qué pesa más?» ----------
 // No todas las combinaciones (serían casi 10.000 casi iguales): las clásicas que busca la gente
 // y, para cada objeto, sus dos vecinos de peso más parecido (cuando la pregunta tiene gracia).
@@ -230,7 +327,7 @@ const ICONS = `<link rel="icon" href="/favicon.ico" sizes="48x48">
 
 function headTags({ lang, title, desc, canonical, alt, ogType = 'website', jsonld }) {
     const og = `${SITE}/assets/og-${lang === 'x' ? 'en' : lang}.jpg`;
-    const alts = alt ? `
+    const alts = alt && !alt.solo ? `
     <link rel="alternate" hreflang="es" href="${SITE}${alt.es}">
     <link rel="alternate" hreflang="en" href="${SITE}${alt.en}">
     <link rel="alternate" hreflang="x-default" href="${SITE}${alt.x || alt.en}">` : '';
@@ -279,7 +376,7 @@ function contentPage({ lang, title, desc, canonical, alt, jsonld, body }) {
 ${body}
     </main>
     <footer>
-        <a href="${t.game}">${esc(t.play)}</a> · <a href="${t.hub}">${esc(t.crumbHub)}</a> · <a href="${t.pairHub}">${esc(t.crumbPairs)}</a> · <a href="${alt[other]}" hreflang="${other}">${L[lang].other}</a>
+        <a href="${t.game}">${esc(t.play)}</a> · <a href="${t.hub}">${esc(t.crumbHub)}</a> · <a href="${t.pairHub}">${esc(t.crumbPairs)}</a> · <a href="${REF[lang].hub}">${esc(REF[lang].crumb)}</a> · <a href="${alt[other]}" hreflang="${other}">${L[lang].other}</a>
         <p>© ${new Date().getFullYear()} Guess the Mass${HAS_LEGAL ? ` · <a href="${LEGAL_URL.privacy[lang]}">${lang === 'es' ? 'Privacidad y cookies' : 'Privacy and cookies'}</a> · <a href="${LEGAL_URL.notice[lang]}">${lang === 'es' ? 'Aviso legal' : 'Legal notice'}</a>` : ''}</p>
     </footer>
 </body>
@@ -334,6 +431,7 @@ ${cta(lang)}
             : `<li><a href="${x.url[lang]}"><span>${x.e} ${esc(x[lang][0])}</span><b>${esc(main(x.g, lang))}</b></a></li>`).join('')}</ol>
             ${pairsOf(it).length ? `<h2>${esc(t.itemPairs)}</h2>
             <ul class="pairs">${pairsOf(it).map(pr => `<li><a href="${pr.url[lang]}">${pairLabel(pr, lang)}</a></li>`).join('')}</ul>` : ''}
+            ${refFor(it.g, lang) ? `<p class="more"><a href="${refFor(it.g, lang).url}">${esc(lang === 'es' ? `Más cosas que pesan alrededor de ${refFor(it.g, lang).label}` : `More things that weigh about ${refFor(it.g, lang).label}`)} →</a></p>` : ''}
             <p class="more"><a href="${t.hub}">${esc(t.fullTable)} →</a></p>
         </article>`;
         const title = t.itemTitle(name, w);
@@ -345,6 +443,148 @@ ${cta(lang)}
     }
     pages.push({ es: it.url.es, en: it.url.en });
 }
+
+
+// ---------- Páginas de pesos de referencia ----------
+const lc = s => s[1] && s[1] === s[1].toUpperCase() && /[A-ZÁÉÍÓÚÑ]/.test(s[1]) ? s : s[0].toLowerCase() + s.slice(1);
+function niceCount(n, lang) {
+    const r = n < 20 ? Math.round(n) : n < 100 ? Math.round(n / 5) * 5 : n < 1000 ? Math.round(n / 10) * 10 : Math.round(n / Math.pow(10, Math.floor(Math.log10(n)) - 1)) * Math.pow(10, Math.floor(Math.log10(n)) - 1);
+    return new Intl.NumberFormat(L[lang].locale).format(r);
+}
+const row = (x, lang, extra = '') => `<li><a href="${x.url[lang]}"><span>${x.e} ${esc(x[lang][0])}${extra}</span><b>${esc(main(x.g, lang))}</b></a></li>`;
+const refNav = (lang, current) => {
+    const R = REF[lang];
+    return `            <h2>${esc(R.more)}</h2>
+            <ul class="pairs">${R.pages.filter(p => p.url !== current).map(p => `<li><a href="${p.url}">${esc(R.h1(p.label))}</a></li>`).join('')}${current !== R.animalsUrl ? `<li><a href="${R.animalsUrl}">${esc(R.animalsH1)}</a></li>` : ''}${current !== R.kgUrl ? `<li><a href="${R.kgUrl}">${esc(R.kgH1)}</a></li>` : ''}</ul>`;
+};
+const quizCta = lang => cta(lang).replace(esc(L[lang].ctaH), esc(REF[lang].quiz));
+
+for (const lang of ['es', 'en']) {
+    const R = REF[lang], t = L[lang], other = lang === 'es' ? 'en' : 'es';
+    for (const p of R.pages) {
+        // Lo que pesa más o menos eso (cuanto más cerca, antes)
+        let about = [];
+        for (const f of [1.6, 2, 3]) {
+            about = items.filter(x => x.g >= p.g / f && x.g <= p.g * f);
+            if (about.length >= 8) break;
+        }
+        about = about.sort((a, b) => Math.abs(Math.log(a.g / p.g)) - Math.abs(Math.log(b.g / p.g)) || a.i - b.i).slice(0, 16);
+        // Cuántas cosas más ligeras hacen falta (repartidas entre pocas y muchas)
+        const light = items.filter(x => x.g >= p.g / 400 && x.g <= p.g / 2.5).sort((a, b) => b.g - a.g);
+        const step = Math.max(1, light.length / 9);
+        const need = [];
+        for (let k = 0; k < light.length && need.length < 9; k += step) need.push(light[Math.floor(k)]);
+        const w = p.label, wi = second(p.g, lang);
+        const crumbs = [[t.home, t.game], [R.crumb, R.hub], [R.h1(w), p.url]];
+        const eachTxt = x => lang === 'es' ? ` <small>(${esc(main(x.g, lang))} la unidad)</small>` : ` <small>(${esc(main(x.g, lang))} each)</small>`;
+        const body = `${crumbsHtml(crumbs)}
+        <article>
+            <h1>${esc(R.h1(w))}</h1>
+            <p>${esc(R.intro(w, wi))}</p>
+            <h2>${esc(R.about(w))}</h2>
+            <ol class="scale">${about.map(x => row(x, lang)).join('')}</ol>
+${quizCta(lang)}
+            ${need.length ? `<h2>${esc(R.howMany(w))}</h2>
+            <p>${esc(R.howManyP(w))}</p>
+            <ol class="scale">${need.map(x => `<li><a href="${x.url[lang]}"><span>${x.e} ${esc(x[lang][0])}${eachTxt(x)}</span><b>× ${niceCount(p.g / x.g, lang)}</b></a></li>`).join('')}</ol>` : ''}
+${refNav(lang, p.url)}
+            <p class="more"><a href="${t.hub}">${esc(t.fullTable)} →</a></p>
+        </article>`;
+        const paired = R.pair[Math.round(p.g)];
+        const alt = paired ? { [lang]: p.url, [other]: `/${other}/${paired}/` } : { [lang]: p.url, [other]: REF[other].hub, solo: true };
+        write(p.url.slice(1) + 'index.html', contentPage({
+            lang, title: R.title(w, about.length + need.length), desc: R.desc(w, about.slice(0, 3).map(x => lc(x[lang][0])).join(', ')),
+            canonical: p.url, alt, body,
+            jsonld: { '@context': 'https://schema.org', '@graph': [crumbsLd(crumbs), {
+                '@type': 'ItemList', name: R.h1(w), numberOfItems: about.length,
+                itemListElement: about.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + x.url[lang], name: x[lang][0] })),
+            }] },
+        }));
+        if (paired) { if (lang === 'es') pages.push({ es: p.url, en: alt.en }); }
+        else pages.push({ solo: p.url });
+    }
+
+    // Animales más pesados
+    const EXTINCT = ['🦕', '🦖', '🦣'], NOT_ANIMAL = ['🪴', '🪵'];
+    const isAnimal = x => { const c = x.e.codePointAt(0); return !NOT_ANIMAL.includes(x.e) && ((c >= 0x1F400 && c <= 0x1F43F) || (c >= 0x1F980 && c <= 0x1F9AE) || (c >= 0x1FAB0 && c <= 0x1FABF) || c === 0x1F577); };
+    const animals = items.filter(isAnimal).sort((a, b) => b.g - a.g || a.i - b.i);
+    const living = animals.filter(x => !EXTINCT.includes(x.e));
+    const top = living.slice(0, 25), gone = animals.filter(x => EXTINCT.includes(x.e)), tiny = living.slice(-8).reverse();
+    {
+        const crumbs = [[t.home, t.game], [R.crumb, R.hub], [R.animals.crumb, R.animalsUrl]];
+        const body = `${crumbsHtml(crumbs)}
+        <article>
+            <div class="hero-emoji" aria-hidden="true">🐋</div>
+            <h1>${esc(R.animalsH1)}</h1>
+            <p>${esc(R.animalsIntro)}</p>
+            <h2>${esc(R.animalsTop)}</h2>
+            <ol class="scale">${top.map((x, i) => `<li><a href="${x.url[lang]}"><span>${i + 1}. ${x.e} ${esc(x[lang][0])} <small>· ${esc(x[lang][1])}</small></span><b>${esc(main(x.g, lang))}</b></a></li>`).join('')}</ol>
+${quizCta(lang)}
+            <h2>${esc(R.extinct)}</h2>
+            <p>${esc(R.extinctP)}</p>
+            <ol class="scale">${gone.map(x => row(x, lang)).join('')}</ol>
+            <h2>${esc(R.lightest)}</h2>
+            <p>${esc(R.lightestP)}</p>
+            <ol class="scale">${tiny.map(x => row(x, lang)).join('')}</ol>
+${refNav(lang, R.animalsUrl)}
+            <p class="more"><a href="${t.hub}">${esc(t.fullTable)} →</a></p>
+        </article>`;
+        write(R.animalsUrl.slice(1) + 'index.html', contentPage({
+            lang, title: R.animalsTitle, desc: R.animalsDesc, canonical: R.animalsUrl, alt: { es: REF.es.animalsUrl, en: REF.en.animalsUrl }, body,
+            jsonld: { '@context': 'https://schema.org', '@graph': [crumbsLd(crumbs), {
+                '@type': 'ItemList', name: R.animalsH1, numberOfItems: top.length,
+                itemListElement: top.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + x.url[lang], name: x[lang][0] })),
+            }] },
+        }));
+    }
+
+    // Kilos a libras
+    {
+        const loc = t.locale, nf = (v, d = 2) => new Intl.NumberFormat(loc, { maximumFractionDigits: d }).format(v);
+        const like = g => { const x = [...items].sort((a, b) => Math.abs(Math.log(a.g / g)) - Math.abs(Math.log(b.g / g)))[0]; return Math.abs(Math.log(x.g / g)) <= Math.log(1.35) ? `<a href="${x.url[lang]}">${x.e} ${esc(x[lang][0])}</a>` : '—'; };
+        const kgRows = [0.1, 0.25, 0.5, 1, 2, 3, 5, 10, 20, 30, 50, 75, 100, 200, 500, 1000].map(k => `<tr><td>${nf(k)} kg</td><td>${nf(k / (LB / 1000))} lb</td><td>${like(k * 1000)}</td></tr>`).join('');
+        const lbRows = [1, 2, 5, 10, 15, 20, 50, 100, 150, 200, 250, 500, 1000, 2000].map(l => `<tr><td>${nf(l)} lb</td><td>${nf(l * LB / 1000)} kg</td><td>${like(l * LB)}</td></tr>`).join('');
+        const table = (cols, rows) => `<div class="wtable-wrap"><table class="wtable"><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+        const crumbs = [[t.home, t.game], [R.crumb, R.hub], [R.kg.crumb, R.kgUrl]];
+        const first = lang === 'es' ? [R.kgH2, R.kgCols, kgRows, R.lbH2, R.lbCols, lbRows] : [R.lbH2, R.lbCols, lbRows, R.kgH2, R.kgCols, kgRows];
+        const body = `${crumbsHtml(crumbs)}
+        <article>
+            <h1>${esc(R.kgH1)}</h1>
+            <p class="verdict">${R.kgIntro}</p>
+            <h2>${esc(first[0])}</h2>
+            ${table(first[1], first[2])}
+${quizCta(lang)}
+            <h2>${esc(first[3])}</h2>
+            ${table(first[4], first[5])}
+            <p>${esc(R.ozP)}</p>
+${refNav(lang, R.kgUrl)}
+        </article>`;
+        write(R.kgUrl.slice(1) + 'index.html', contentPage({
+            lang, title: R.kgTitle, desc: R.kgDesc, canonical: R.kgUrl, alt: { es: REF.es.kgUrl, en: REF.en.kgUrl }, body,
+            jsonld: { '@context': 'https://schema.org', '@graph': [crumbsLd(crumbs)] },
+        }));
+    }
+
+    // Índice
+    {
+        const crumbs = [[t.home, t.game], [R.crumb, R.hub]];
+        const body = `${crumbsHtml(crumbs)}
+        <article>
+            <h1>${esc(R.hubH1)}</h1>
+            <p>${esc(R.hubIntro)}</p>
+            <h2>${esc(R.hubSets)}</h2>
+            <ul class="pairs">${R.pages.map(p => `<li><a href="${p.url}">${esc(R.h1(p.label))}</a></li>`).join('')}</ul>
+            <h2>${esc(R.hubOther)}</h2>
+            <ul class="pairs"><li><a href="${R.animalsUrl}">🐋 ${esc(R.animalsH1)}</a></li><li><a href="${R.kgUrl}">⚖️ ${esc(R.kgH1)}</a></li><li><a href="${t.hub}">📋 ${esc(t.hubH1)}</a></li><li><a href="${t.pairHub}">🆚 ${esc(t.pairHubH1)}</a></li></ul>
+${cta(lang)}
+        </article>`;
+        write(R.hub.slice(1) + 'index.html', contentPage({
+            lang, title: R.hubTitle, desc: R.hubDesc, canonical: R.hub, alt: { es: REF.es.hub, en: REF.en.hub }, body,
+            jsonld: { '@context': 'https://schema.org', '@graph': [crumbsLd(crumbs)] },
+        }));
+    }
+}
+pages.push({ es: REF.es.animalsUrl, en: REF.en.animalsUrl }, { es: REF.es.kgUrl, en: REF.en.kgUrl }, { es: REF.es.hub, en: REF.en.hub });
 
 // ---------- Tabla de pesos ----------
 for (const lang of ['es', 'en']) {
@@ -678,7 +918,8 @@ function seoBlock(lang, hidden) {
                 <h2>¿Cuánto pesa…?</h2>
                 <p>Consulta el peso de los más de 300 animales y objetos del juego en la <a href="${L.es.hub}">tabla de pesos</a>. Algunos de los más buscados:</p>
                 <ul class="links">${pop}</ul>
-                <p>¿Y entre dos cosas? Descubre <a href="${L.es.pairHub}">qué pesa más</a>: un león o un tigre, un elefante o un coche, un oso polar o un piano de cola…</p>${HAS_LEGAL ? `
+                <p>¿Y entre dos cosas? Descubre <a href="${L.es.pairHub}">qué pesa más</a>: un león o un tigre, un elefante o un coche, un oso polar o un piano de cola…</p>
+                <p>¿Te cuesta imaginar un peso? Mira <a href="${REF.es.hub}">cosas que pesan 1 kilo, 100 gramos o 1 tonelada</a>, el ranking de <a href="${REF.es.animalsUrl}">los animales más pesados del mundo</a> y la tabla de <a href="${REF.es.kgUrl}">kilos a libras</a>.</p>${HAS_LEGAL ? `
                 <p class="legal"><a href="${LEGAL_URL.privacy.es}">Privacidad y cookies</a> · <a href="${LEGAL_URL.notice.es}">Aviso legal</a></p>` : ''}
             </section>`;
     const en = `
@@ -695,7 +936,8 @@ function seoBlock(lang, hidden) {
                 <h2>How much does it weigh?</h2>
                 <p>Look up the weight of all 300+ animals and objects in the game in the <a href="${L.en.hub}">weight chart</a>. Some of the most searched:</p>
                 <ul class="links">${pop}</ul>
-                <p>What about two things at once? Find out <a href="${L.en.pairHub}">which is heavier</a>: a lion or a tiger, an elephant or a car, a polar bear or a grand piano…</p>${HAS_LEGAL ? `
+                <p>What about two things at once? Find out <a href="${L.en.pairHub}">which is heavier</a>: a lion or a tiger, an elephant or a car, a polar bear or a grand piano…</p>
+                <p>Hard to picture a weight? See <a href="${REF.en.hub}">things that weigh 1 pound, 1 kilogram or 1 ton</a>, the <a href="${REF.en.animalsUrl}">heaviest animals in the world</a> and a <a href="${REF.en.kgUrl}">kg to lbs chart</a>.</p>${HAS_LEGAL ? `
                 <p class="legal"><a href="${LEGAL_URL.privacy.en}">Privacy and cookies</a> · <a href="${LEGAL_URL.notice.en}">Legal notice</a></p>` : ''}
             </section>`;
     return lang === 'es' ? es : en;
@@ -778,6 +1020,7 @@ const urlEntry = (loc, p) => `  <url>
   </url>`;
 const urls = [];
 for (const p of pages) {
+    if (p.solo) { urls.push(`  <url>\n    <loc>${SITE}${p.solo}</loc>\n    <lastmod>${TODAY}</lastmod>\n  </url>`); continue; }
     if (p.x) urls.push(urlEntry(p.x, p));
     urls.push(urlEntry(p.es, p), urlEntry(p.en, p));
 }
