@@ -87,7 +87,7 @@ Reddit es muy estricto con la publicidad: cuenta propia con algo de historial, *
 **r/WebGames** (juegos de navegador)
 
 ```
-Title: Guess the Mass – guess the weight of 140 animals and things, from a mosquito to a blue whale
+Title: Guess the Mass – guess the weight of 300+ animals and things, from a mosquito to a blue whale
 
 Link: https://guessthemass.com
 ```
@@ -125,4 +125,4 @@ I'd love feedback: was anything confusing? Which weight surprised you the most?
 - Publica por la tarde-noche (19:00–22:00), que es cuando más gente mira.
 - Contesta a todos los comentarios las primeras horas.
 - El mismo vídeo se puede subir a TikTok, Instagram Reels y YouTube Shorts.
-- Si un vídeo va bien, se pueden hacer muchos más con los 140 objetos del juego (cambiando la semilla en `tools/make-social.cjs`).
+- Si un vídeo va bien, se pueden hacer muchos más con los más de 300 objetos del juego (cambiando la semilla en `tools/make-social.cjs`).

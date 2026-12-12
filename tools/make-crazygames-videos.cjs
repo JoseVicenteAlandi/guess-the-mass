@@ -46,7 +46,7 @@ const LANDSCAPE_BG = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
   .q { font-family: Unbounded; font-weight: 900; font-size: 64px; line-height: 1.05; color: #C6FF3D; }
   .emo { font-size: 110px; margin-bottom: 18px; }
 </style></head><body>
-  <div class="side l"><h1>Guess<br>the Mass</h1><p>Guess the weight of 140 animals and things</p></div>
+  <div class="side l"><h1>Guess<br>the Mass</h1><p>Guess the weight of 300+ animals and things</p></div>
   <div class="phone"></div>
   <div class="side r"><div class="emo">🐘 🐭</div><div class="q">How heavy is it?</div><p>From a mosquito to a blue whale</p></div>
 </body></html>`;

@@ -56,7 +56,7 @@ const OUTRO = page(1080, 1920, `<div style="position:absolute;inset:0;display:fl
   background:radial-gradient(90% 60% at 50% 42%, #4A1F78 0%, #221447 55%, #0E0B1F 100%)">
   <div class="brand" style="font-size:54px"><i style="width:84px;height:84px;font-size:50px">⚖</i>Guess the Mass</div>
   <h1 style="font-size:84px;color:#F5F3FF">¿Cuántas<br>acertaste? 👇</h1>
-  <div class="sub" style="font-size:46px;margin:0">Juega gratis con 140 animales y cosas</div>
+  <div class="sub" style="font-size:46px;margin:0">Juega gratis con más de 300 animales y cosas</div>
   <div class="url">guessthemass.com</div></div>`);
 // Imagen de Instagram: rótulo + captura del juego
 const POST = (img, title, sub) => page(1080, 1350, `<div class="banner" style="height:250px"><h1 style="font-size:78px">${title}</h1><div class="sub" style="font-size:36px">${sub}</div></div>

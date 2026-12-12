@@ -18,9 +18,12 @@ Minijuego para adivinar el peso de las cosas: animales, comida, objetos y vehíc
 - **Reto del día:** los mismos 10 objetos para todo el mundo ese día (se sacan de la fecha, sin servidor).
 - **Retar a un amigo:** comparte un enlace con tu puntuación; tu amigo juega con los mismos 10 objetos.
 - **Ranking online:** al acabar ves tu posición («Top X %»); con un apodo, además, sales en la lista. Hay ranking de siempre y el del reto de hoy. La API está en `server/` (PHP + MySQL) y recalcula cada puntuación a partir de las respuestas. Si no responde, el juego funciona igual.
+- **Cuentas sin contraseña y avatar:** con un apodo se crea una cuenta; para entrar desde otro dispositivo se usa un código de cuenta (XXXX-XXXX-XXXX-XXXX). El avatar se personaliza con piezas (color, ojos, boca, sombrero, gafas, extra y fondo) que se desbloquean subiendo de nivel. Sale al lado del nombre en el ranking.
+- **Ranking mundial y por países:** cada jugador elige su país en el perfil.
+- **Salas privadas («Jugar con amigos»):** de 2 a 8 personas juegan los mismos 10 objetos a la vez, con marcador en directo y revancha. Se entra con un código de 4 letras o con el enlace `?sala=CODIGO`. Funciona preguntando al servidor cada 1,5-2,5 s (sin WebSockets).
 - Sonidos (se pueden quitar) y confeti al acertar y al batir el récord.
 
-El progreso se guarda en el navegador; solo el ranking va al servidor.
+El progreso se guarda en el navegador; al servidor solo van el ranking, la cuenta (apodo, país, avatar y experiencia) y las salas.
 
 ## Modo «¿Cuál pesa más?»
 
@@ -85,5 +88,5 @@ node tools/build-crazygames.mjs --itch  # versión para itch.io (sin SDK) en dis
 node tools/make-social.cjs  # vídeos e imágenes para redes sociales en dist/social/ (textos en docs/redes-sociales.md)
 ```
 
-La versión del portal no tiene ranking online, enlaces externos ni botones de compartir, y usa el SDK de CrazyGames
+La versión del portal no tiene ranking online, cuentas, salas, enlaces externos ni botones de compartir (el avatar sí), y usa el SDK de CrazyGames
 (aviso de inicio y fin de partida y anuncio entre partidas). `dist/` no se publica en guessthemass.com.

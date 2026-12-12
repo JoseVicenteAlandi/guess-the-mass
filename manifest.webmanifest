@@ -1,7 +1,7 @@
 {
   "name": "Guess the Mass",
   "short_name": "Guess the Mass",
-  "description": "Free online game: guess how much 140 animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.",
+  "description": "Free online game: guess how much 300+ animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

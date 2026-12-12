@@ -8,7 +8,7 @@
     <meta name="google" content="notranslate">
     <!--head:start-->
     <title>¿Cuánto pesa? Juego de adivinar el peso · Guess the Mass</title>
-    <meta name="description" content="Juego gratis online: adivina cuánto pesan 140 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.">
+    <meta name="description" content="Juego gratis online: adivina cuánto pesan más de 300 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.">
     <meta name="google-adsense-account" content="ca-pub-6782286935863094">
     <link rel="canonical" href="https://guessthemass.com/es/">
     <link rel="alternate" hreflang="es" href="https://guessthemass.com/es/">
@@ -18,16 +18,16 @@
     <meta property="og:site_name" content="Guess the Mass">
     <meta property="og:url" content="https://guessthemass.com/es/">
     <meta property="og:title" content="¿Cuánto pesa? Juego de adivinar el peso · Guess the Mass">
-    <meta property="og:description" content="Juego gratis online: adivina cuánto pesan 140 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.">
+    <meta property="og:description" content="Juego gratis online: adivina cuánto pesan más de 300 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.">
     <meta property="og:image" content="https://guessthemass.com/assets/og-es.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="¿Cuánto pesa? Juego de adivinar el peso · Guess the Mass">
-    <meta name="twitter:description" content="Juego gratis online: adivina cuánto pesan 140 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.">
+    <meta name="twitter:description" content="Juego gratis online: adivina cuánto pesan más de 300 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.">
     <meta name="twitter:image" content="https://guessthemass.com/assets/og-es.jpg">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://guessthemass.com/#website","url":"https://guessthemass.com/","name":"Guess the Mass","alternateName":["GuessTheMass","guessthemass.com"],"inLanguage":["es","en"]},{"@type":["VideoGame","WebApplication"],"name":"Guess the Mass","url":"https://guessthemass.com/es/","description":"Juego gratis online: adivina cuánto pesan 140 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.","image":"https://guessthemass.com/assets/og-es.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","genre":["Trivia","Quiz","Puzzle"],"inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isPartOf":{"@id":"https://guessthemass.com/#website"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://guessthemass.com/#website","url":"https://guessthemass.com/","name":"Guess the Mass","alternateName":["GuessTheMass","guessthemass.com"],"inLanguage":["es","en"]},{"@type":["VideoGame","WebApplication"],"name":"Guess the Mass","url":"https://guessthemass.com/es/","description":"Juego gratis online: adivina cuánto pesan más de 300 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.","image":"https://guessthemass.com/assets/og-es.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","genre":["Trivia","Quiz","Puzzle"],"inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isPartOf":{"@id":"https://guessthemass.com/#website"}}]}</script>
     <script>window.GTM_LANG = 'es'; window.GTM_ALT = { es: '/es/', en: '/en/' };</script>
     <!--head:end-->
     <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -229,8 +229,8 @@
 
         .daily {
             display: flex;
-            align-items: center;
-            gap: 14px;
+            flex-direction: column;
+            gap: 12px;
             width: 100%;
             text-align: left;
             border: 0;
@@ -238,11 +238,16 @@
             padding: 14px 16px;
             background: linear-gradient(120deg, var(--pink) 0%, var(--orange) 100%);
             color: #fff;
-            cursor: pointer;
-            transition: transform .1s;
         }
 
-        .daily:active { transform: scale(.98); }
+        .daily-head { display: flex; align-items: center; gap: 14px; }
+        .daily-go { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .daily-go button { border: 0; border-radius: 12px; padding: 9px 12px; background: rgba(14, 11, 31, .24); color: #fff; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 1px; transition: transform .1s, background .15s; }
+        .daily-go button:hover { background: rgba(14, 11, 31, .34); }
+        .daily-go button:active { transform: scale(.97); }
+        .daily-go b { font-family: var(--display); font-weight: 800; font-size: 13px; }
+        .daily-go small { font-size: 12px; font-weight: 600; color: #FFF0F7; }
+        .daily-go button.done small { color: #fff; }
         .daily-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(14, 11, 31, .22); display: grid; place-items: center; flex-shrink: 0; }
         .daily-title { font-family: var(--display); font-weight: 800; font-size: 15px; }
         .daily-desc { font-size: 13px; color: #FFF0F7; }
@@ -642,8 +647,26 @@
             .logo-text { font-size: 14px; }
             .streak-chip { padding: 5px 9px 5px 7px; font-size: 12px; }
         }
+        @media (max-width: 385px) { .logo-text { display: none; } }
         .rank-card { border-radius: 20px; padding: 14px; background: rgba(124, 198, 254, .08); border: 1px solid rgba(124, 198, 254, .35); display: flex; flex-direction: column; gap: 10px; }
         .rank-card.hidden { display: none; }
+
+        /* Gráficas del reto del día (barras de hoy + media de los últimos 30 días) */
+        .day-chart { border-radius: 20px; padding: 14px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+        .day-chart.hidden { display: none; }
+        .day-chart h3 { margin: 0; font-family: var(--display); font-size: 14px; font-weight: 800; }
+        .day-chart h3 + .dc-sum { margin-top: -2px; }
+        .dc-sum { font-size: 12px; color: var(--muted); min-height: 16px; }
+        .dc-sum b { color: var(--text); }
+        .day-chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+        .day-chart svg text { font-family: var(--body, Inter, sans-serif); font-size: 10px; fill: var(--muted); }
+        .day-chart svg text.you { fill: var(--text); font-weight: 800; font-size: 11px; }
+        .dc-sep { height: 1px; background: var(--line); margin: 8px 0 4px; }
+        .day-chart details { font-size: 12px; color: var(--muted); }
+        .day-chart summary { cursor: pointer; }
+        .day-chart table { width: 100%; border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+        .day-chart th, .day-chart td { text-align: right; padding: 3px 4px; border-bottom: 1px solid var(--line); }
+        .day-chart th:first-child, .day-chart td:first-child { text-align: left; }
         .rank-head { display: flex; align-items: center; gap: 12px; }
         .rank-big { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--sky); white-space: nowrap; }
         .rank-lines { flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; color: #DCEFFF; }
@@ -674,6 +697,77 @@
         .rd-list .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
         .rd-list .sc { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; }
         .rd-msg { text-align: center; color: var(--muted); font-size: 14px; padding: 24px 8px; list-style: none; }
+
+        /* ---------- Avatar, perfil y salas ---------- */
+        svg.avatar { display: block; border-radius: 50%; flex-shrink: 0; }
+        svg.avatar.ghost { opacity: .35; }
+        .av-btn { padding: 0; overflow: hidden; }
+        .av-btn svg.avatar { width: 100%; height: 100%; }
+        .friends-btn { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); color: var(--text); cursor: pointer; font: inherit; }
+        .friends-btn:hover { background: var(--card-2); }
+        .fr-tx { flex: 1; min-width: 0; }
+        .fr-tx b { display: block; font-family: var(--display); font-weight: 800; font-size: 15px; }
+        .fr-tx small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+        .fr-ic { width: 40px; height: 40px; border-radius: 12px; background: rgba(124, 198, 254, .15); display: grid; place-items: center; flex-shrink: 0; }
+        .fr-go { font-size: 24px; color: var(--muted); line-height: 1; }
+        .pf-wrap { overflow-y: auto; }
+        .pf-top { display: flex; gap: 14px; align-items: center; }
+        .pf-preview svg { width: 88px; height: 88px; }
+        .pf-fields { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+        .pf-lv { font-size: 12px; color: var(--muted); line-height: 1.35; }
+        .pf-lv b { color: var(--text); }
+        .pf-input { width: 100%; font: 700 15px 'Inter', sans-serif; color: var(--text); background: var(--ink); border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px; min-height: 42px; padding: 0 12px; }
+        .pf-input:focus { outline: none; border-color: var(--sky); }
+        .pf-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; flex-shrink: 0; }
+        .pf-tabs button { flex-shrink: 0; border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 12px; min-height: 32px; cursor: pointer; }
+        .pf-tabs button.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+        .pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; padding: 2px; flex-shrink: 0; }
+        .pf-grid button { position: relative; border: 2px solid transparent; background: rgba(255, 255, 255, .05); border-radius: 16px; padding: 6px; cursor: pointer; display: grid; place-items: center; }
+        .pf-grid button svg { width: 100%; height: auto; max-width: 56px; }
+        .pf-grid button.on { border-color: var(--lime); background: rgba(198, 255, 61, .1); }
+        .pf-grid button.locked svg { opacity: .3; filter: grayscale(1); }
+        .pf-grid .lk { position: absolute; left: 0; right: 0; bottom: 50%; transform: translateY(50%); text-align: center; font-size: 11px; font-weight: 800; color: var(--text); }
+        .pf-msg { font-size: 13px; color: var(--muted); min-height: 0; }
+        .pf-msg:empty { display: none; }
+        .pf-msg.err { color: var(--red); }
+        .pf-acc { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .pf-help { font-size: 13px; color: var(--muted); line-height: 1.4; }
+        .pf-code { display: flex; gap: 8px; align-items: center; }
+        .pf-code code { flex: 1; min-width: 0; font: 800 13px var(--display); letter-spacing: 0; white-space: nowrap; overflow-x: auto; color: var(--text); background: var(--ink); border-radius: 10px; padding: 10px 8px; text-align: center; user-select: all; }
+        .pf-code .ghost-btn { min-height: 40px; padding: 0 14px; }
+        .pf-acc .text-btn { align-self: flex-start; padding-left: 0; }
+        .rd-list .nm, .side-top .nm { display: flex; align-items: center; gap: 8px; }
+        .rd-list .nm .tx, .side-top .nm .tx { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+        .rank-me { display: inline-flex; align-items: center; gap: 6px; }
+        .end-unlock { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+        .eu-av { display: flex; }
+        .eu-av svg + svg { margin-left: -10px; }
+        .eu-tx { flex: 1; min-width: 0; font-size: 13px; display: flex; flex-direction: column; align-items: flex-start; }
+        .eu-tx .text-btn { padding: 2px 0; color: var(--lime); }
+        .rm-intro { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.4; }
+        .rm-box { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 18px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+        .rm-box .seg { align-self: flex-start; }
+        .rm-center { text-align: center; align-items: center; }
+        .rm-code-in { text-transform: uppercase; letter-spacing: .3em; text-align: center; font-family: var(--display) !important; }
+        .room-code { font: 900 44px var(--display); letter-spacing: .14em; color: var(--lime); line-height: 1.1; }
+        .room-count { font: 900 72px var(--display); color: var(--lime); line-height: 1; padding: 8px 0; }
+        .room-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+        .room-list li { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 14px; background: rgba(255, 255, 255, .05); font-size: 14px; font-weight: 600; }
+        .room-list li.me { outline: 1px solid rgba(198, 255, 61, .5); background: rgba(198, 255, 61, .1); }
+        .room-list .tx { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .room-list .pos { font-family: var(--display); font-weight: 800; color: var(--muted); width: 1.2em; }
+        .room-list .sc { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .room-list .sc small { font-family: 'Inter', sans-serif; font-weight: 600; color: var(--muted); font-size: 11px; }
+        .room-list .tag { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+        .room-card { background: rgba(198, 255, 61, .06); border-color: rgba(198, 255, 61, .35); }
+        .room-card .rm-head { font-size: 20px; color: var(--lime); white-space: normal; }
+        .rm-actions { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .rm-actions .cta { width: 100%; }
+        .room-live { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 2px 0 8px; }
+        .room-live span { display: flex; align-items: center; gap: 5px; padding: 3px 10px 3px 3px; border-radius: 999px; background: rgba(255, 255, 255, .07); font-size: 12px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+        .room-live span.me { background: rgba(198, 255, 61, .16); }
+        .room-live span.away { opacity: .5; }
+        .room-live i { font-style: normal; }
 
         .text-btn { background: none; border: 0; color: var(--muted); font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px; }
 
@@ -735,6 +829,7 @@
                     <button type="button" class="icon-btn" id="btn-rank-home" data-i18n-aria="rankTitle">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path></svg>
                     </button>
+                    <button type="button" class="icon-btn av-btn" id="btn-profile" data-i18n-aria="profileTitle"></button>
                 </div>
             </div>
 
@@ -756,19 +851,25 @@
                 <div class="small-muted" id="level-next" style="margin-top:8px"></div>
             </div>
 
-            <button type="button" class="daily" id="btn-daily">
-                <span class="daily-icon">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
-                </span>
-                <span style="flex:1;min-width:0">
-                    <span class="daily-title" data-i18n="daily" style="display:block"></span>
-                    <span class="daily-desc" id="daily-desc" style="display:block"></span>
-                </span>
-                <span class="daily-time">
-                    <small data-i18n="endsIn"></small>
-                    <b id="daily-countdown">--:--:--</b>
-                </span>
-            </button>
+            <div class="daily" id="daily-card">
+                <div class="daily-head">
+                    <span class="daily-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+                    </span>
+                    <span style="flex:1;min-width:0">
+                        <span class="daily-title" data-i18n="daily" style="display:block"></span>
+                        <span class="daily-desc" id="daily-desc" style="display:block"></span>
+                    </span>
+                    <span class="daily-time">
+                        <small data-i18n="endsIn"></small>
+                        <b id="daily-countdown">--:--:--</b>
+                    </span>
+                </div>
+                <div class="daily-go">
+                    <button type="button" id="btn-daily" data-daily="classic"><b data-i18n="modeClassic"></b><small id="daily-st-classic"></small></button>
+                    <button type="button" id="btn-daily-duel" data-daily="duel"><b data-i18n="modeDuel"></b><small id="daily-st-duel"></small></button>
+                </div>
+            </div>
 
             <div class="live-today hidden" id="live-today"><span class="live-dot" aria-hidden="true"></span><span id="live-text"></span></div>
 
@@ -787,6 +888,12 @@
                     <span class="mode-best" id="best-duel"></span>
                 </button>
             </div>
+
+            <button type="button" class="friends-btn" id="btn-rooms">
+                <span class="fr-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7CC6FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"></path></svg></span>
+                <span class="fr-tx"><b data-i18n="roomsBtn"></b><small data-i18n="roomsBtnDesc"></small></span>
+                <span class="fr-go" aria-hidden="true">›</span>
+            </button>
 
             <div class="chips" id="home-chips"></div>
 
@@ -852,7 +959,7 @@
                 <details><summary>¿De dónde salen los pesos?</summary><p>Son pesos medios aproximados. Un animal o un modelo concreto puede pesar algo más o algo menos.</p></details>
                 <details><summary>¿Puedo jugar en kilos o en libras?</summary><p>Sí: puedes cambiar entre kg y lb en el inicio, y también jugar en inglés.</p></details>
                 <h2>¿Cuánto pesa…?</h2>
-                <p>Consulta el peso de los 140 animales y objetos del juego en la <a href="/es/cuanto-pesa/">tabla de pesos</a>. Algunos de los más buscados:</p>
+                <p>Consulta el peso de los más de 300 animales y objetos del juego en la <a href="/es/cuanto-pesa/">tabla de pesos</a>. Algunos de los más buscados:</p>
                 <ul class="links"><li><a href="/es/cuanto-pesa/elefante-africano/">🐘 Elefante africano</a></li><li><a href="/es/cuanto-pesa/ballena-azul/">🐋 Ballena azul</a></li><li><a href="/es/cuanto-pesa/cerebro-humano/">🧠 Cerebro humano</a></li><li><a href="/es/cuanto-pesa/corazon-humano/">🫀 Corazón humano</a></li><li><a href="/es/cuanto-pesa/coche/">🚗 Coche</a></li><li><a href="/es/cuanto-pesa/oso-polar/">🐻‍❄️ Oso polar</a></li><li><a href="/es/cuanto-pesa/jirafa/">🦒 Jirafa</a></li><li><a href="/es/cuanto-pesa/tiranosaurio-rex/">🦖 Tiranosaurio rex</a></li><li><a href="/es/cuanto-pesa/caballo/">🐎 Caballo</a></li><li><a href="/es/cuanto-pesa/vaca/">🐄 Vaca</a></li><li><a href="/es/cuanto-pesa/avion-airbus-a320/">✈️ Avión Airbus A320</a></li><li><a href="/es/cuanto-pesa/estatua-de-la-libertad/">🗽 Estatua de la Libertad</a></li></ul>
                 <p>¿Y entre dos cosas? Descubre <a href="/es/que-pesa-mas/">qué pesa más</a>: un león o un tigre, un elefante o un coche, un oso polar o un piano de cola…</p>
                 <p class="legal"><a href="/es/privacidad/">Privacidad y cookies</a> · <a href="/es/aviso-legal/">Aviso legal</a></p>
@@ -1074,7 +1181,11 @@
 
             <div class="note challenge hidden" id="end-challenge"></div>
 
+            <div class="rank-card room-card hidden" id="room-card" aria-live="polite"></div>
+
             <div class="rank-card hidden" id="rank-card" aria-live="polite"></div>
+
+            <div class="day-chart hidden" id="day-chart"></div>
 
             <div class="level-card">
                 <div class="level-card-top">
@@ -1088,6 +1199,7 @@
                 </div>
                 <div class="xp-bar" style="margin-top:12px"><span id="end-xp-fill" style="width:0%"></span></div>
                 <div class="small-muted" id="end-xp-text" style="margin-top:6px"></div>
+                <div class="end-unlock hidden" id="end-unlock"></div>
             </div>
 
             <div class="stats">
@@ -1140,15 +1252,23 @@
                     <button type="button" data-rd-scope="all" data-i18n="tabAll"></button>
                     <button type="button" data-rd-scope="daily" data-i18n="tabToday"></button>
                 </div>
+                <div class="seg" role="group" id="rd-where">
+                    <button type="button" data-rd-where="world" data-i18n="rdWorld"></button>
+                    <button type="button" data-rd-where="country" id="rd-country"></button>
+                </div>
             </div>
             <ol class="rd-list" id="rd-list"></ol>
             <div class="rank-muted" id="rd-foot"></div>
         </div>
     </dialog>
 
+    <dialog class="rank-dialog" id="profile-dialog"></dialog>
+    <dialog class="rank-dialog" id="room-dialog"></dialog>
+
     <div class="floaters" id="floaters" aria-hidden="true"></div>
     <div class="confetti" id="confetti" aria-hidden="true"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="room-live hidden" id="room-live"></div>
 
     <script>
         // Mudanza a guessthemass.com: quien entra por la dirección antigua (github.io) pasa a la nueva
@@ -1338,13 +1458,177 @@
                 { e: '🚛', g: 40000000, es: ['Camión cargado', 'Un tráiler lleno', 'En gran parte de Europa el límite es de 40 o 44 toneladas.'], en: ['Loaded lorry', 'A fully loaded articulated lorry', 'Across much of Europe the limit is 40 or 44 tonnes.'] },
                 { e: '🚂', g: 120000000, es: ['Locomotora', 'Una locomotora diésel de mercancías', 'Las de vapor gastaban toneladas de carbón y agua en cada viaje.'], en: ['Locomotive', 'A diesel freight locomotive', 'Steam engines burned through tonnes of coal and water on every trip.'] },
                 { e: '🗽', g: 225000000, es: ['Estatua de la Libertad', 'La estatua de Nueva York, sin el pedestal', 'Fue un regalo de Francia y llegó por mar en 350 piezas.'], en: ['Statue of Liberty', 'The New York statue, without its pedestal', 'It was a gift from France and arrived by sea in 350 pieces.'] },
+                { e: '🍒', g: 8, es: ['Cereza', 'Una cereza con su hueso', 'Un cerezo adulto puede dar miles de cerezas en una temporada.'], en: ['Cherry', 'A cherry with its stone', 'A grown cherry tree can produce thousands of cherries in a season.'] },
+                { e: '🫐', g: 1.5, es: ['Arándano', 'Un arándano azul', 'Hacen falta unos 650 arándanos para llegar a {w:1000}.'], en: ['Blueberry', 'A single blueberry', 'It takes about 650 blueberries to reach {w:1000}.'] },
+                { e: '🍐', g: 180, es: ['Pera', 'Una pera mediana', 'Las peras maduran mejor fuera del árbol que colgadas de él.'], en: ['Pear', 'A medium pear', 'Pears ripen better off the tree than on it.'] },
+                { e: '🍑', g: 150, es: ['Melocotón', 'Un melocotón mediano', 'Viene de China, aunque su nombre científico (Prunus persica) dice «de Persia».'], en: ['Peach', 'A medium peach', 'It comes from China, even though its scientific name (Prunus persica) says "from Persia".'] },
+                { e: '🍈', g: 1500, es: ['Melón', 'Un melón mediano', 'Cerca del 90 % de su peso es agua.'], en: ['Melon', 'A medium melon', 'About 90% of its weight is water.'] },
+                { e: '🍅', g: 120, es: ['Tomate', 'Un tomate mediano', 'Para la botánica es una fruta, no una verdura.'], en: ['Tomato', 'A medium tomato', 'To a botanist it is a fruit, not a vegetable.'] },
+                { e: '🥒', g: 300, es: ['Pepino', 'Un pepino entero', 'Alrededor del 95 % de un pepino es agua.'], en: ['Cucumber', 'A whole cucumber', 'About 95% of a cucumber is water.'] },
+                { e: '🧅', g: 150, es: ['Cebolla', 'Una cebolla mediana', 'Hace llorar por un gas que suelta al cortarla.'], en: ['Onion', 'A medium onion', 'It makes you cry because of a gas it releases when cut.'] },
+                { e: '🧄', g: 50, es: ['Cabeza de ajo', 'Una cabeza de ajo entera', 'Suele tener entre 10 y 20 dientes.'], en: ['Garlic bulb', 'A whole bulb of garlic', 'It usually has 10 to 20 cloves.'] },
+                { e: '🌽', g: 250, es: ['Mazorca de maíz', 'Una mazorca sin hojas', 'Casi siempre tiene un número par de filas de granos.'], en: ['Corn cob', 'A husked ear of corn', 'It almost always has an even number of rows of kernels.'] },
+                { e: '🥦', g: 350, es: ['Brócoli', 'Una cabeza de brócoli', 'Lo que comemos son flores que todavía no se han abierto.'], en: ['Broccoli', 'A head of broccoli', 'What we eat are flowers that have not opened yet.'] },
+                { e: '🍆', g: 300, es: ['Berenjena', 'Una berenjena mediana', 'Para la botánica es una baya, como el tomate.'], en: ['Aubergine', 'A medium aubergine', 'Botanically it is a berry, like the tomato.'] },
+                { e: '🌶️', g: 7, es: ['Guindilla', 'Una guindilla roja', 'Su picor se mide en la escala Scoville.'], en: ['Chilli pepper', 'A red chilli', 'Its heat is measured on the Scoville scale.'] },
+                { e: '🫑', g: 170, es: ['Pimiento', 'Un pimiento morrón', 'Un pimiento rojo es un pimiento verde que ha madurado.'], en: ['Bell pepper', 'A sweet bell pepper', 'A red pepper is simply a green one that has ripened.'] },
+                { e: '🥬', g: 500, es: ['Lechuga', 'Una lechuga entera', 'Más del 95 % de su peso es agua.'], en: ['Lettuce', 'A whole head of lettuce', 'Over 95% of its weight is water.'] },
+                { e: '🥭', g: 300, es: ['Mango', 'Un mango mediano', 'Es la fruta nacional de la India.'], en: ['Mango', 'A medium mango', 'It is the national fruit of India.'] },
+                { e: '🍠', g: 300, es: ['Boniato', 'Un boniato mediano', 'Aunque se llame también patata dulce, no es pariente de la patata.'], en: ['Sweet potato', 'A medium sweet potato', 'Despite the name, it is not closely related to the potato.'] },
+                { e: '🍄', g: 20, es: ['Champiñón', 'Un champiñón mediano', 'Las setas están más cerca de los animales que de las plantas.'], en: ['Mushroom', 'A button mushroom', 'Fungi are closer relatives of animals than of plants.'] },
+                { e: '🫒', g: 4, es: ['Aceituna', 'Una aceituna verde', 'España produce cerca de la mitad del aceite de oliva del mundo.'], en: ['Olive', 'A green olive', 'Spain produces close to half of the world\'s olive oil.'] },
+                { e: '🥜', g: 1, es: ['Cacahuete', 'Un cacahuete pelado', 'No es un fruto seco: es una legumbre, como las lentejas.'], en: ['Peanut', 'A shelled peanut', 'It is not a nut but a legume, like lentils.'] },
+                { e: '🍞', g: 500, es: ['Pan de molde', 'Un paquete de pan de molde', 'Un paquete normal trae unas 20 rebanadas.'], en: ['Sliced loaf', 'A packet of sliced bread', 'A standard packet holds about 20 slices.'] },
+                { e: '🧈', g: 250, es: ['Mantequilla', 'Una pastilla de mantequilla', 'Hacen falta unos 20 litros de leche para hacer {w:1000} de mantequilla.'], en: ['Butter', 'A block of butter', 'It takes about 20 litres of milk to make {w:1000} of butter.'] },
+                { e: '🧇', g: 75, es: ['Gofre', 'Un gofre belga', 'Su nombre viene de una palabra neerlandesa que significa «panal».'], en: ['Waffle', 'A Belgian waffle', 'Its name comes from a Dutch word meaning "honeycomb".'] },
+                { e: '🥓', g: 25, es: ['Loncha de beicon', 'Una loncha de beicon cruda', 'Al freírla pierde casi la mitad de su peso en grasa y agua.'], en: ['Bacon rasher', 'A raw rasher of bacon', 'Frying makes it lose nearly half its weight in fat and water.'] },
+                { e: '🍗', g: 150, es: ['Muslo de pollo', 'Un muslo de pollo con hueso', 'El pollo es la carne más consumida del mundo.'], en: ['Chicken drumstick', 'A chicken leg on the bone', 'Chicken is the most eaten meat in the world.'] },
+                { e: '🥩', g: 250, es: ['Filete', 'Un filete de ternera', 'La carne pierde alrededor de una cuarta parte de su peso al cocinarse.'], en: ['Steak', 'A beef steak', 'Meat loses about a quarter of its weight when cooked.'] },
+                { e: '🌭', g: 120, es: ['Perrito caliente', 'Un perrito con su pan', 'Se cree que el nombre en inglés nació en Estados Unidos hacia 1890.'], en: ['Hot dog', 'A hot dog in its bun', 'The name "hot dog" is thought to date from 1890s America.'] },
+                { e: '🌯', g: 400, es: ['Burrito', 'Un burrito grande', 'En español «burrito» significa burro pequeño.'], en: ['Burrito', 'A big burrito', 'In Spanish, "burrito" means "little donkey".'] },
+                { e: '🌮', g: 100, es: ['Taco', 'Un taco de carne', 'En México se comen sobre todo con tortilla de maíz.'], en: ['Taco', 'A meat taco', 'In Mexico they are mostly made with corn tortillas.'] },
+                { e: '🥪', g: 200, es: ['Sándwich', 'Un sándwich mixto', 'Debe su nombre al conde de Sandwich, que comía sin dejar de jugar a las cartas.'], en: ['Sandwich', 'A ham and cheese sandwich', 'It is named after the Earl of Sandwich, who ate without leaving the card table.'] },
+                { e: '🍟', g: 115, es: ['Patatas fritas', 'Una ración mediana de patatas fritas', 'Bélgica y Francia todavía discuten quién las inventó.'], en: ['French fries', 'A medium portion of fries', 'Belgium and France still argue about who invented them.'] },
+                { e: '🍿', g: 100, es: ['Palomitas', 'Una bolsa de palomitas de microondas', 'El grano explota porque el agua de dentro se convierte en vapor.'], en: ['Popcorn', 'A bag of microwave popcorn', 'The kernel pops because the water inside turns to steam.'] },
+                { e: '🥨', g: 120, es: ['Pretzel', 'Un pretzel grande', 'Su forma se suele asociar a unos brazos cruzados rezando.'], en: ['Pretzel', 'A large soft pretzel', 'Its shape is often said to imitate arms crossed in prayer.'] },
+                { e: '🧁', g: 60, es: ['Magdalena', 'Una magdalena con cobertura', 'El molde de papel evita que se pegue y la mantiene tierna.'], en: ['Cupcake', 'A frosted cupcake', 'The paper case stops it sticking and keeps it moist.'] },
+                { e: '🍰', g: 120, es: ['Trozo de tarta', 'Una porción de tarta', 'Una tarta redonda suele dar entre 8 y 12 porciones.'], en: ['Slice of cake', 'One slice of cake', 'A round cake usually gives 8 to 12 slices.'] },
+                { e: '🎂', g: 1500, es: ['Tarta de cumpleaños', 'Una tarta para 10 personas', 'La costumbre de ponerle velas viene de Alemania.'], en: ['Birthday cake', 'A cake for 10 people', 'Putting candles on it is a custom that comes from Germany.'] },
+                { e: '🥧', g: 1000, es: ['Tarta de manzana', 'Una tarta de manzana entera', 'Lleva unas 5 o 6 manzanas.'], en: ['Apple pie', 'A whole apple pie', 'It takes about 5 or 6 apples.'] },
+                { e: '🍦', g: 120, es: ['Cucurucho de helado', 'Un cucurucho con una bola', 'El cucurucho de galleta se hizo famoso en Estados Unidos a principios del siglo XX.'], en: ['Ice cream cone', 'A cone with one scoop', 'The edible cone became famous in the US in the early 1900s.'] },
+                { e: '🍪', g: 15, es: ['Galleta', 'Una galleta con pepitas de chocolate', 'La de pepitas de chocolate se inventó en Estados Unidos en los años 30.'], en: ['Cookie', 'A chocolate chip cookie', 'The chocolate chip cookie was invented in the US in the 1930s.'] },
+                { e: '🍬', g: 5, es: ['Caramelo', 'Un caramelo con envoltorio', 'La mayor parte de su peso es azúcar.'], en: ['Sweet', 'A wrapped hard sweet', 'Almost all of its weight is sugar.'] },
+                { e: '🍭', g: 15, es: ['Piruleta', 'Una piruleta redonda', 'El palito de papel sustituyó a los de madera.'], en: ['Lollipop', 'A round lollipop', 'Paper sticks replaced wooden ones.'] },
+                { e: '🍣', g: 30, es: ['Nigiri', 'Una pieza de sushi', 'El arroz del sushi se aliña con vinagre, azúcar y sal.'], en: ['Nigiri', 'One piece of sushi', 'Sushi rice is seasoned with vinegar, sugar and salt.'] },
+                { e: '🍙', g: 100, es: ['Onigiri', 'Una bola de arroz japonesa', 'En Japón se venden en todas las tiendas de 24 horas.'], en: ['Onigiri', 'A Japanese rice ball', 'In Japan they are sold in every convenience store.'] },
+                { e: '🥟', g: 40, es: ['Empanadilla', 'Una empanadilla de atún', 'Hay versiones de empanadilla en casi todas las cocinas del mundo.'], en: ['Dumpling', 'A tuna pasty', 'Almost every cuisine in the world has its own kind of dumpling.'] },
+                { e: '🍝', g: 350, es: ['Plato de espaguetis', 'Un plato de espaguetis con tomate', 'Un espagueti seco mide unos 25 cm.'], en: ['Plate of spaghetti', 'A plate of spaghetti with tomato sauce', 'A dry spaghetti strand is about 25 cm long.'] },
+                { e: '🥘', g: 1500, es: ['Paella para cuatro', 'La paella, sin la paellera', 'La valenciana de verdad lleva pollo, conejo y judías verdes.'], en: ['Paella for four', 'The paella, without the pan', 'Real Valencian paella has chicken, rabbit and green beans.'] },
+                { e: '🥙', g: 450, es: ['Kebab', 'Un dürüm de kebab', 'La carne se asa en un asador vertical que gira.'], en: ['Kebab wrap', 'A doner kebab wrap', 'The meat is roasted on a turning vertical spit.'] },
+                { e: '🍼', g: 290, es: ['Biberón lleno', 'Un biberón con 240 ml de leche', 'Un recién nacido toma unas 8 tomas al día.'], en: ['Full baby bottle', 'A bottle with 240 ml of milk', 'A newborn feeds about 8 times a day.'] },
+                { e: '🧃', g: 210, es: ['Brik de zumo', 'Un brik pequeño de zumo', 'El brik se inventó en Suecia en los años 50.'], en: ['Juice box', 'A small carton of juice', 'The drinks carton was invented in Sweden in the 1950s.'] },
+                { e: '🥫', g: 450, es: ['Lata de tomate', 'Una lata de conserva llena', 'La lata de conserva se inventó para alimentar a los ejércitos de Napoleón.'], en: ['Tin of tomatoes', 'A full tin of food', 'Tinned food was invented to feed Napoleon\'s armies.'] },
+                { e: '🍾', g: 1600, es: ['Botella de cava', 'Una botella de 75 cl llena', 'La presión dentro es unas 3 veces la de una rueda de coche.'], en: ['Bottle of bubbly', 'A full 75 cl bottle', 'The pressure inside is about 3 times that of a car tyre.'] },
+                { e: '🍯', g: 700, es: ['Tarro de miel', 'Un tarro de medio kilo de miel, con el cristal', 'La miel no se estropea: se ha encontrado comestible en tumbas egipcias.'], en: ['Jar of honey', 'A 500 g jar of honey, glass included', 'Honey never spoils: edible honey has been found in Egyptian tombs.'] },
+                { e: '🧊', g: 20, es: ['Cubito de hielo', 'Un cubito de hielo normal', 'El hielo flota porque es un 9 % menos denso que el agua.'], en: ['Ice cube', 'A regular ice cube', 'Ice floats because it is about 9% less dense than water.'] },
+                { e: '🍳', g: 1200, es: ['Sartén', 'Una sartén de 28 cm', 'Las de hierro fundido pueden pesar el doble.'], en: ['Frying pan', 'A 28 cm frying pan', 'Cast-iron ones can weigh twice as much.'] },
+                { e: '🥄', g: 45, es: ['Cuchara', 'Una cuchara sopera de acero', 'Las primeras cucharas se hacían con conchas y madera.'], en: ['Spoon', 'A steel tablespoon', 'The first spoons were made from shells and wood.'] },
+                { e: '🔪', g: 200, es: ['Cuchillo de cocina', 'Un cuchillo de chef', 'El acero inoxidable se inventó a principios del siglo XX.'], en: ['Kitchen knife', 'A chef\'s knife', 'Stainless steel was invented in the early 20th century.'] },
+                { e: '🫖', g: 700, es: ['Tetera', 'Una tetera de cerámica vacía', 'El té es la bebida más consumida del mundo después del agua.'], en: ['Teapot', 'An empty ceramic teapot', 'Tea is the most drunk beverage in the world after water.'] },
+                { e: '🧂', g: 100, es: ['Salero', 'Un salero lleno', 'Antiguamente la sal era tan valiosa que se usaba para pagar.'], en: ['Salt shaker', 'A full salt shaker', 'Salt was once so valuable it was used as payment.'] },
+                { e: '🚽', g: 35000, es: ['Inodoro', 'Un inodoro de cerámica', 'Una cisterna moderna gasta 6 litros o menos por descarga.'], en: ['Toilet', 'A ceramic toilet', 'A modern cistern uses 6 litres or less per flush.'] },
+                { e: '🧹', g: 600, es: ['Escoba', 'Una escoba de cocina', 'En las películas, las brujas vuelan en escoba desde hace siglos.'], en: ['Broom', 'A kitchen broom', 'Witches have been flying on brooms in stories for centuries.'] },
+                { e: '🪣', g: 10500, es: ['Cubo de agua lleno', 'Un cubo de fregar con 10 litros', 'Un litro de agua pesa casi exactamente {w:1000}.'], en: ['Full bucket', 'A mop bucket holding 10 litres', 'A litre of water weighs almost exactly {w:1000}.'] },
+                { e: '🧽', g: 10, es: ['Estropajo', 'Una esponja de cocina', 'Las esponjas naturales son animales marinos.'], en: ['Sponge', 'A kitchen sponge', 'Natural sponges are sea animals.'] },
+                { e: '🧴', g: 430, es: ['Bote de champú', 'Un bote de 400 ml', 'El champú líquido moderno apareció en los años 20.'], en: ['Shampoo bottle', 'A 400 ml bottle', 'Modern liquid shampoo appeared in the 1920s.'] },
+                { e: '🧼', g: 100, es: ['Pastilla de jabón', 'Una pastilla de jabón nueva', 'Ya se hacía jabón en Mesopotamia hace casi 5.000 años.'], en: ['Bar of soap', 'A new bar of soap', 'Soap was already made in Mesopotamia almost 5,000 years ago.'] },
+                { e: '💡', g: 30, es: ['Bombilla', 'Una bombilla LED', 'Gasta hasta un 80 % menos que una bombilla de las antiguas.'], en: ['Light bulb', 'An LED bulb', 'It uses up to 80% less energy than an old incandescent bulb.'] },
+                { e: '🔦', g: 150, es: ['Linterna', 'Una linterna con pilas', 'Las primeras linternas eléctricas se vendieron en 1899.'], en: ['Torch', 'A battery torch', 'The first electric torches went on sale in 1899.'] },
+                { e: '⏰', g: 200, es: ['Despertador', 'Un despertador de mesa', 'Antes de los despertadores había gente que te despertaba dando golpes en la ventana.'], en: ['Alarm clock', 'A bedside alarm clock', 'Before alarm clocks, some people were paid to knock on windows to wake others.'] },
+                { e: '🛋️', g: 70000, es: ['Sofá', 'Un sofá de tres plazas', 'Dentro lleva un armazón de madera, muelles y espuma.'], en: ['Sofa', 'A three-seater sofa', 'Inside it has a wooden frame, springs and foam.'] },
+                { e: '🚪', g: 20000, es: ['Puerta', 'Una puerta de interior de madera', 'Las de interior suelen ser huecas por dentro para pesar menos.'], en: ['Door', 'A wooden interior door', 'Interior doors are often hollow to keep them light.'] },
+                { e: '🧯', g: 9500, es: ['Extintor', 'Un extintor de polvo de 6 kg, lleno', 'Los 6 kg son solo el polvo: con la botella pesa bastante más.'], en: ['Fire extinguisher', 'A full 6 kg powder extinguisher', 'The 6 kg is only the powder: with the cylinder it weighs much more.'] },
+                { e: '🪴', g: 3000, es: ['Planta en maceta', 'Una planta mediana con su tierra', 'Al regarla puede ganar casi un kilo.'], en: ['Potted plant', 'A medium plant with its soil', 'Watering it can add almost a kilo.'] },
+                { e: '📦', g: 500, es: ['Caja de mudanza', 'Una caja de cartón vacía', 'El cartón ondulado se patentó en el siglo XIX.'], en: ['Moving box', 'An empty cardboard box', 'Corrugated cardboard was patented in the 19th century.'] },
+                { e: '🎄', g: 25000, es: ['Árbol de Navidad', 'Un abeto natural de 2 metros', 'Los primeros árboles de Navidad decorados aparecieron en Alemania en el siglo XVI.'], en: ['Christmas tree', 'A real 2-metre fir tree', 'The first decorated Christmas trees appeared in Germany in the 16th century.'] },
+                { e: '🪵', g: 2000, es: ['Tronco de leña', 'Un tronco para la chimenea', 'La leña seca da mucho más calor que la húmeda.'], en: ['Log', 'A log for the fireplace', 'Dry firewood gives off much more heat than damp wood.'] },
+                { e: '🔩', g: 10, es: ['Tornillo con tuerca', 'Un tornillo de 6 cm con su tuerca', 'La Torre Eiffel se montó con unos 2,5 millones de remaches.'], en: ['Nut and bolt', 'A 6 cm bolt with its nut', 'The Eiffel Tower was assembled with about 2.5 million rivets.'] },
+                { e: '🪛', g: 100, es: ['Destornillador', 'Un destornillador normal', 'El de cabeza de estrella (Phillips) se popularizó en los años 30.'], en: ['Screwdriver', 'A regular screwdriver', 'The cross-head (Phillips) screwdriver caught on in the 1930s.'] },
+                { e: '🔧', g: 300, es: ['Llave inglesa', 'Una llave inglesa mediana', 'La versión regulable se patentó en el siglo XIX.'], en: ['Spanner', 'A medium adjustable spanner', 'The adjustable version was patented in the 19th century.'] },
+                { e: '🪚', g: 600, es: ['Serrucho', 'Un serrucho de carpintero', 'Los dientes están doblados un poco hacia los lados para que no se atasque.'], en: ['Hand saw', 'A carpenter\'s saw', 'The teeth are bent slightly sideways so it does not get stuck.'] },
+                { e: '🧰', g: 8000, es: ['Caja de herramientas', 'Una caja de herramientas llena', 'Lo que más pesa suelen ser los martillos y las llaves.'], en: ['Toolbox', 'A full toolbox', 'Hammers and spanners are usually the heaviest things inside.'] },
+                { e: '🪜', g: 6000, es: ['Escalera de mano', 'Una escalera de aluminio de 5 peldaños', 'El aluminio pesa casi tres veces menos que el acero.'], en: ['Stepladder', 'A 5-step aluminium ladder', 'Aluminium weighs almost three times less than steel.'] },
+                { e: '🧲', g: 5, es: ['Imán de nevera', 'Un imán de recuerdo', 'La Tierra entera funciona como un imán gigante.'], en: ['Fridge magnet', 'A souvenir magnet', 'The whole Earth behaves like a giant magnet.'] },
+                { e: '🖊️', g: 5, es: ['Bolígrafo', 'Un boli de plástico', 'Un boli normal puede escribir una línea de unos 2 km.'], en: ['Ballpoint pen', 'A plastic ballpoint', 'An ordinary ballpoint can write a line about 2 km long.'] },
+                { e: '✂️', g: 80, es: ['Tijeras', 'Unas tijeras de oficina', 'Ya había tijeras en el antiguo Egipto.'], en: ['Scissors', 'A pair of office scissors', 'Scissors already existed in ancient Egypt.'] },
+                { e: '📄', g: 5, es: ['Folio', 'Una hoja de papel A4', 'El papel normal pesa 80 g por metro cuadrado.'], en: ['Sheet of paper', 'One sheet of A4 paper', 'Ordinary paper weighs 80 g per square metre.'] },
+                { e: '📓', g: 300, es: ['Cuaderno', 'Un cuaderno A4 de 80 hojas', 'Un árbol da papel para miles de folios.'], en: ['Notebook', 'An 80-sheet A4 notebook', 'One tree makes paper for thousands of sheets.'] },
+                { e: '🖍️', g: 5, es: ['Cera de colores', 'Una cera de colorear', 'Las ceras de colores llevan sobre todo parafina.'], en: ['Crayon', 'A wax crayon', 'Crayons are made mostly of paraffin wax.'] },
+                { e: '🎒', g: 5000, es: ['Mochila del cole', 'Una mochila escolar llena', 'Se recomienda que no pese más del 10 % de lo que pesa el niño.'], en: ['School bag', 'A full school backpack', 'It is advised not to exceed 10% of the child\'s body weight.'] },
+                { e: '🗞️', g: 250, es: ['Periódico', 'Un periódico de diario', 'Se hacen sobre todo con papel reciclado.'], en: ['Newspaper', 'A weekday newspaper', 'Newsprint is mostly made from recycled paper.'] },
+                { e: '✉️', g: 10, es: ['Carta', 'Un sobre con un folio dentro', 'El primer sello de correos se emitió en Reino Unido en 1840.'], en: ['Letter', 'An envelope with one sheet inside', 'The first postage stamp was issued in the UK in 1840.'] },
+                { e: '💶', g: 0.8, es: ['Billete', 'Un billete de euro', 'Los billetes de euro son de algodón, no de papel de árbol.'], en: ['Banknote', 'A euro banknote', 'Euro banknotes are made of cotton, not wood paper.'] },
+                { e: '🃏', g: 100, es: ['Baraja de cartas', 'Una baraja completa', 'La baraja española tiene 40 o 48 cartas; la francesa, 52 más los comodines.'], en: ['Deck of cards', 'A full deck', 'A standard deck has 52 cards plus jokers.'] },
+                { e: '💿', g: 16, es: ['CD', 'Un disco compacto sin caja', 'En un CD caben unos 80 minutos de música.'], en: ['CD', 'A compact disc without its case', 'A CD holds about 80 minutes of music.'] },
+                { e: '🖥️', g: 4000, es: ['Monitor', 'Una pantalla de ordenador de 24"', 'Los monitores de tubo antiguos podían pesar más de {w:15000}.'], en: ['Monitor', 'A 24" computer screen', 'Old tube monitors could weigh more than {w:15000}.'] },
+                { e: '⌨️', g: 700, es: ['Teclado', 'Un teclado de ordenador', 'El orden QWERTY viene de las máquinas de escribir del siglo XIX.'], en: ['Keyboard', 'A computer keyboard', 'The QWERTY layout comes from 19th-century typewriters.'] },
+                { e: '🖱️', g: 90, es: ['Ratón de ordenador', 'Un ratón con cable', 'El primer ratón, de 1964, era de madera.'], en: ['Computer mouse', 'A wired mouse', 'The first mouse, from 1964, was made of wood.'] },
+                { e: '🖨️', g: 5000, es: ['Impresora', 'Una impresora de casa', 'Gramo a gramo, la tinta de impresora cuesta más que muchos perfumes.'], en: ['Printer', 'A home printer', 'Gram for gram, printer ink costs more than many perfumes.'] },
+                { e: '☎️', g: 1500, es: ['Teléfono de disco', 'Un teléfono fijo antiguo', 'Marcar un número largo podía llevar más de 10 segundos.'], en: ['Rotary phone', 'An old landline phone', 'Dialling a long number could take more than 10 seconds.'] },
+                { e: '🎤', g: 300, es: ['Micrófono', 'Un micrófono de mano', 'Los de escenario están hechos para aguantar caídas y golpes.'], en: ['Microphone', 'A handheld microphone', 'Stage mics are built to survive drops and knocks.'] },
+                { e: '👕', g: 150, es: ['Camiseta', 'Una camiseta de algodón', 'Para cultivar el algodón de una camiseta hacen falta miles de litros de agua.'], en: ['T-shirt', 'A cotton T-shirt', 'Growing the cotton for one T-shirt takes thousands of litres of water.'] },
+                { e: '👖', g: 600, es: ['Vaqueros', 'Unos pantalones vaqueros', 'Los remaches se pusieron para que no se rompieran los bolsillos.'], en: ['Jeans', 'A pair of jeans', 'The rivets were added so the pockets would not tear.'] },
+                { e: '🧥', g: 1500, es: ['Abrigo', 'Un abrigo de invierno', 'Abriga porque atrapa aire, que es un mal conductor del calor.'], en: ['Coat', 'A winter coat', 'It keeps you warm by trapping air, a poor conductor of heat.'] },
+                { e: '👗', g: 300, es: ['Vestido', 'Un vestido de verano', 'El algodón y el lino son los tejidos más frescos.'], en: ['Dress', 'A summer dress', 'Cotton and linen are the coolest fabrics.'] },
+                { e: '👠', g: 300, es: ['Zapato de tacón', 'Un zapato de tacón alto', 'Al principio los tacones los llevaban los hombres para montar a caballo.'], en: ['High heel', 'One high-heeled shoe', 'Heels were first worn by men, for horse riding.'] },
+                { e: '🥾', g: 700, es: ['Bota de montaña', 'Una bota de montaña', 'Dicen que un kilo en los pies cansa como cinco en la espalda.'], en: ['Hiking boot', 'One hiking boot', 'Hikers say a kilo on your feet tires you like five on your back.'] },
+                { e: '🧢', g: 90, es: ['Gorra', 'Una gorra de béisbol', 'La visera se pensó para quitar el sol de los ojos al batear.'], en: ['Cap', 'A baseball cap', 'The peak was designed to keep the sun out of batters\' eyes.'] },
+                { e: '🧦', g: 25, es: ['Calcetín', 'Un calcetín de algodón', 'Se calcula que perdemos varios calcetines al año en la lavadora.'], en: ['Sock', 'One cotton sock', 'We are said to lose several socks a year in the washing machine.'] },
+                { e: '🧤', g: 100, es: ['Guantes', 'Un par de guantes de lana', 'La lana abriga incluso mojada.'], en: ['Gloves', 'A pair of wool gloves', 'Wool keeps you warm even when wet.'] },
+                { e: '🧣', g: 200, es: ['Bufanda', 'Una bufanda de lana', 'En el fútbol se usan bufandas de los equipos desde hace más de un siglo.'], en: ['Scarf', 'A wool scarf', 'Football fans have worn team scarves for over a century.'] },
+                { e: '👜', g: 700, es: ['Bolso', 'Un bolso de piel vacío', 'Antes de los bolsillos, todo se llevaba en bolsitas atadas al cinturón.'], en: ['Handbag', 'An empty leather handbag', 'Before pockets, people carried things in pouches tied to their belt.'] },
+                { e: '🩴', g: 120, es: ['Chancla', 'Una chancla de goma', 'Ya se llevaban sandalias parecidas en el antiguo Egipto.'], en: ['Flip-flop', 'One rubber flip-flop', 'Similar sandals were already worn in ancient Egypt.'] },
+                { e: '💼', g: 1500, es: ['Maletín', 'Un maletín de piel vacío', 'Hay maletines con cerradura de combinación desde hace más de 100 años.'], en: ['Briefcase', 'An empty leather briefcase', 'Briefcases with combination locks have existed for over 100 years.'] },
+                { e: '🏐', g: 270, es: ['Balón de voleibol', 'Un balón oficial', 'El voleibol se inventó en 1895 como un deporte más suave que el baloncesto.'], en: ['Volleyball', 'An official ball', 'Volleyball was invented in 1895 as a gentler game than basketball.'] },
+                { e: '🏈', g: 410, es: ['Balón de rugby americano', 'Un balón de fútbol americano', 'Su forma ovalada hace que sea más fácil lanzarlo en espiral.'], en: ['American football', 'An American football', 'Its pointed shape makes it easier to throw in a spiral.'] },
+                { e: '⚾', g: 145, es: ['Pelota de béisbol', 'Una pelota oficial', 'Tiene 108 puntadas dobles de hilo rojo.'], en: ['Baseball', 'An official baseball', 'It has 108 double stitches of red thread.'] },
+                { e: '🎱', g: 170, es: ['Bola de billar', 'Una bola de billar', 'Antes se fabricaban con marfil de elefante.'], en: ['Pool ball', 'A billiard ball', 'They used to be made from elephant ivory.'] },
+                { e: '🏸', g: 5, es: ['Volante de bádminton', 'Un volante de plumas', 'Lleva 16 plumas de ganso.'], en: ['Shuttlecock', 'A feather shuttlecock', 'It has 16 goose feathers.'] },
+                { e: '🥊', g: 340, es: ['Guante de boxeo', 'Un guante de 12 onzas', 'Se miden en onzas: los de entrenamiento suelen ser de 12 a 16.'], en: ['Boxing glove', 'A 12-ounce glove', 'They are sized in ounces: training gloves are usually 12 to 16.'] },
+                { e: '🪁', g: 150, es: ['Cometa', 'Una cometa de tela', 'En China se volaban cometas hace más de 2.000 años.'], en: ['Kite', 'A fabric kite', 'Kites were flown in China over 2,000 years ago.'] },
+                { e: '🥏', g: 175, es: ['Frisbee', 'Un disco de ultimate', 'El ultimate se juega sin árbitro: los jugadores se arbitran solos.'], en: ['Frisbee', 'An ultimate disc', 'Ultimate is played without referees: players call their own fouls.'] },
+                { e: '🎯', g: 5000, es: ['Diana de dardos', 'Una diana de sisal', 'Los números de una diana no siguen el orden: están puestos para castigar los fallos.'], en: ['Dartboard', 'A sisal dartboard', 'The numbers are out of order on purpose, to punish inaccurate throws.'] },
+                { e: '🛶', g: 25000, es: ['Kayak', 'Un kayak de plástico de una plaza', 'Los inventaron los pueblos inuit para cazar.'], en: ['Kayak', 'A one-person plastic kayak', 'Kayaks were invented by Inuit peoples for hunting.'] },
+                { e: '🪀', g: 50, es: ['Yoyó', 'Un yoyó de plástico', 'Es uno de los juguetes más antiguos: ya existía en la antigua Grecia.'], en: ['Yo-yo', 'A plastic yo-yo', 'It is one of the oldest toys: it existed in ancient Greece.'] },
+                { e: '🥁', g: 35000, es: ['Batería', 'Una batería completa con platos', 'El bombo es el tambor más grande y se toca con el pie.'], en: ['Drum kit', 'A full drum kit with cymbals', 'The bass drum is the biggest and is played with the foot.'] },
+                { e: '🎷', g: 2500, es: ['Saxofón', 'Un saxofón alto', 'Lo inventó el belga Adolphe Sax hacia 1840.'], en: ['Saxophone', 'An alto saxophone', 'It was invented by the Belgian Adolphe Sax around 1840.'] },
+                { e: '🪕', g: 2500, es: ['Banjo', 'Un banjo de cinco cuerdas', 'Viene de instrumentos que llevaron a América los esclavos africanos.'], en: ['Banjo', 'A five-string banjo', 'It descends from instruments brought to America by enslaved Africans.'] },
+                { e: '🐀', g: 300, es: ['Rata', 'Una rata parda adulta', 'Puede colarse por un agujero del tamaño de una moneda.'], en: ['Rat', 'An adult brown rat', 'It can squeeze through a hole the size of a coin.'] },
+                { e: '🐟', g: 50, es: ['Sardina', 'Una sardina fresca', 'Las sardinas nadan en bancos de millones de peces.'], en: ['Sardine', 'A fresh sardine', 'Sardines swim in shoals of millions of fish.'] },
+                { e: '🦐', g: 15, es: ['Gamba', 'Una gamba con cáscara', 'Su corazón está en la cabeza.'], en: ['Prawn', 'A whole prawn', 'Its heart is in its head.'] },
+                { e: '🦀', g: 400, es: ['Cangrejo', 'Un cangrejo de mar', 'Muchos cangrejos caminan de lado porque así doblan mejor las patas.'], en: ['Crab', 'A sea crab', 'Many crabs walk sideways because that is how their legs bend best.'] },
+                { e: '🦑', g: 300, es: ['Calamar', 'Un calamar entero', 'Tiene tres corazones y sangre azul.'], en: ['Squid', 'A whole squid', 'It has three hearts and blue blood.'] },
+                { e: '🦜', g: 450, es: ['Loro gris', 'Un loro gris africano', 'Puede vivir más de 50 años.'], en: ['Grey parrot', 'An African grey parrot', 'It can live for more than 50 years.'] },
+                { e: '🕊️', g: 350, es: ['Paloma', 'Una paloma de ciudad', 'Las palomas mensajeras vuelven a casa desde cientos de kilómetros.'], en: ['Pigeon', 'A city pigeon', 'Homing pigeons find their way back from hundreds of kilometres away.'] },
+                { e: '🐥', g: 40, es: ['Pollito', 'Un pollito recién nacido', 'Puede caminar y comer solo pocas horas después de salir del huevo.'], en: ['Chick', 'A newly hatched chick', 'It can walk and feed itself a few hours after hatching.'] },
+                { e: '🦚', g: 5000, es: ['Pavo real', 'Un pavo real macho', 'Su cola puede tener más de 200 plumas.'], en: ['Peacock', 'A male peacock', 'Its train can have more than 200 feathers.'] },
+                { e: '🦦', g: 8000, es: ['Nutria', 'Una nutria europea', 'Tiene uno de los pelajes más densos del mundo animal.'], en: ['Otter', 'A Eurasian otter', 'Otters have some of the densest fur of any animal.'] },
+                { e: '🦨', g: 3000, es: ['Mofeta', 'Una mofeta adulta', 'Su olor se nota a más de un kilómetro.'], en: ['Skunk', 'An adult skunk', 'Its smell can be noticed more than a kilometre away.'] },
+                { e: '🦡', g: 10000, es: ['Tejón', 'Un tejón europeo', 'Viven en familia en madrigueras con muchos túneles.'], en: ['Badger', 'A European badger', 'They live in family groups in burrows with many tunnels.'] },
+                { e: '🦫', g: 20000, es: ['Castor', 'Un castor adulto', 'Sus dientes no paran de crecer en toda su vida.'], en: ['Beaver', 'An adult beaver', 'Its teeth never stop growing.'] },
+                { e: '🐒', g: 8000, es: ['Macaco', 'Un macaco adulto', 'Los macacos de Gibraltar son los únicos monos salvajes de Europa.'], en: ['Macaque', 'An adult macaque', 'The Barbary macaques of Gibraltar are Europe\'s only wild monkeys.'] },
+                { e: '🐨', g: 9000, es: ['Koala', 'Un koala adulto', 'Duerme hasta 20 horas al día.'], en: ['Koala', 'An adult koala', 'It sleeps up to 20 hours a day.'] },
+                { e: '🦥', g: 5000, es: ['Perezoso', 'Un perezoso de tres dedos', 'Baja del árbol solo una vez a la semana.'], en: ['Sloth', 'A three-toed sloth', 'It climbs down from its tree only about once a week.'] },
+                { e: '🦧', g: 75000, es: ['Orangután', 'Un orangután macho', 'Su nombre significa «persona del bosque» en malayo.'], en: ['Orangutan', 'A male orangutan', 'Its name means "person of the forest" in Malay.'] },
+                { e: '🐻', g: 250000, es: ['Oso pardo', 'Un oso pardo macho', 'En la cordillera Cantábrica quedan unos cuantos centenares.'], en: ['Brown bear', 'A male brown bear', 'Some can run at more than 50 km/h.'] },
+                { e: '🐆', g: 60000, es: ['Leopardo', 'Un leopardo macho', 'Sube a los árboles presas más pesadas que él.'], en: ['Leopard', 'A male leopard', 'It hauls prey heavier than itself up into trees.'] },
+                { e: '🦓', g: 350000, es: ['Cebra', 'Una cebra adulta', 'No hay dos cebras con las mismas rayas.'], en: ['Zebra', 'An adult zebra', 'No two zebras have the same stripes.'] },
+                { e: '🦙', g: 150000, es: ['Llama', 'Una llama adulta', 'Cuando se enfada, escupe.'], en: ['Llama', 'An adult llama', 'When annoyed, it spits.'] },
+                { e: '🐃', g: 700000, es: ['Búfalo de agua', 'Un búfalo de agua adulto', 'Con su leche se hace la mozzarella de búfala.'], en: ['Water buffalo', 'An adult water buffalo', 'Its milk is used to make buffalo mozzarella.'] },
+                { e: '🦬', g: 900000, es: ['Bisonte', 'Un bisonte americano macho', 'Puede correr a más de 50 km/h.'], en: ['Bison', 'A male American bison', 'It can run at more than 50 km/h.'] },
+                { e: '🐂', g: 500000, es: ['Toro', 'Un toro adulto', 'Los toros no ven bien el rojo: les atrae el movimiento.'], en: ['Bull', 'An adult bull', 'Bulls cannot see red well: it is the movement that draws them.'] },
+                { e: '🦭', g: 100000, es: ['Foca', 'Una foca común', 'Puede aguantar la respiración casi media hora.'], en: ['Seal', 'A harbour seal', 'It can hold its breath for almost half an hour.'] },
+                { e: '🐳', g: 30000000, es: ['Ballena jorobada', 'Una ballena jorobada adulta', 'Los machos cantan canciones que pueden durar horas.'], en: ['Humpback whale', 'An adult humpback whale', 'Males sing songs that can go on for hours.'] },
+                { e: '🪱', g: 1, es: ['Lombriz', 'Una lombriz de tierra', 'No tiene ojos, pero nota la luz por la piel.'], en: ['Earthworm', 'An earthworm', 'It has no eyes but senses light through its skin.'] },
+                { e: '🦣', g: 6000000, es: ['Mamut lanudo', 'Un mamut lanudo adulto', 'Los últimos vivieron en una isla rusa hace unos 4.000 años.'], en: ['Woolly mammoth', 'An adult woolly mammoth', 'The last ones lived on a Russian island about 4,000 years ago.'] },
+                { e: '🦕', g: 15000000, es: ['Diplodocus', 'Un diplodocus adulto', 'Medía más de 25 metros, sobre todo cuello y cola.'], en: ['Diplodocus', 'An adult diplodocus', 'It was over 25 metres long, mostly neck and tail.'] },
+                { e: '🛵', g: 110000, es: ['Scooter', 'Una moto scooter de 125 cc', 'La Vespa italiana salió a la venta en 1946.'], en: ['Scooter', 'A 125 cc motor scooter', 'The Italian Vespa went on sale in 1946.'] },
+                { e: '🦽', g: 15000, es: ['Silla de ruedas', 'Una silla de ruedas manual', 'Las de baloncesto adaptado están hechas para girar muy rápido.'], en: ['Wheelchair', 'A manual wheelchair', 'Basketball wheelchairs are built to turn very fast.'] },
+                { e: '🛒', g: 15000, es: ['Carrito de la compra', 'Un carro de supermercado vacío', 'El carrito de supermercado se inventó en 1937.'], en: ['Shopping trolley', 'An empty supermarket trolley', 'The shopping trolley was invented in 1937.'] },
+                { e: '🛩️', g: 750000, es: ['Avioneta', 'Una avioneta de cuatro plazas, vacía', 'Es más ligera que muchos coches grandes.'], en: ['Light aircraft', 'An empty four-seater plane', 'It is lighter than many big cars.'] },
+                { e: '🛻', g: 2200000, es: ['Pick-up', 'Una camioneta pick-up', 'En Estados Unidos es uno de los coches más vendidos.'], en: ['Pickup truck', 'A pickup truck', 'In the US it is one of the best-selling vehicles.'] },
+                { e: '🚐', g: 2000000, es: ['Furgoneta', 'Una furgoneta de reparto', 'Con el carné normal se puede conducir hasta {w:3500000} en total.'], en: ['Van', 'A delivery van', 'In Europe a regular licence lets you drive up to {w:3500000} in total.'] },
+                { e: '🚑', g: 3500000, es: ['Ambulancia', 'Una ambulancia equipada', 'La palabra está escrita al revés en el morro para leerla por el retrovisor.'], en: ['Ambulance', 'A fitted ambulance', 'The word is written backwards on the bonnet so it reads right in a mirror.'] },
+                { e: '🚒', g: 15000000, es: ['Camión de bomberos', 'Un camión de bomberos con agua', 'Lleva miles de litros de agua en su depósito.'], en: ['Fire engine', 'A fire engine with its water', 'It carries thousands of litres of water in its tank.'] },
+                { e: '🚃', g: 30000000, es: ['Vagón de metro', 'Un vagón de metro vacío', 'En hora punta puede llevar más de 150 personas.'], en: ['Metro carriage', 'An empty underground carriage', 'At rush hour it can carry more than 150 people.'] },
+                { e: '🗿', g: 12000000, es: ['Moái', 'Una estatua de la isla de Pascua', 'Hay casi 900 moáis en la isla.'], en: ['Moai', 'An Easter Island statue', 'There are almost 900 moai on the island.'] },
             ];
 
             const T = {
                 es: {
                     locale: 'es-ES',
                     docTitle: '¿Cuánto pesa? Juego de adivinar el peso · Guess the Mass',
-                    docDesc: 'Juego gratis online: adivina cuánto pesan 140 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.',
+                    docDesc: 'Juego gratis online: adivina cuánto pesan más de 300 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.',
                     yourBest: 'Tu récord',
                     ofMax: n => `de ${n}`,
                     noBest: 'Aún sin récord. ¡Estrena uno!',
@@ -1355,7 +1639,9 @@
                     levels: ['Novato', 'Aprendiz', 'Tanteador', 'Buen pulso', 'Afinado', 'Ojo fino', 'Ojo clínico', 'Báscula humana', 'Balanza de precisión', 'Leyenda del peso'],
                     streakDays: n => n === 1 ? '1 día' : `${n} días`,
                     daily: 'Reto del día',
-                    dailyDesc: 'Los mismos 10 objetos para todos',
+                    dailyDesc: 'Los mismos objetos para todos, en los dos modos',
+                    dailyPlay: 'Jugar ›',
+                    dailyScore: n => `✓ ${n} puntos`,
                     dailyDone: n => `Hecho hoy: ${n} puntos`,
                     endsIn: 'Termina en',
                     pickMode: 'Elige modo',
@@ -1480,13 +1766,84 @@
                     rankLoading: 'Cargando…',
                     rankEmpty: 'Aún no hay nadie. ¡Sé el primero!',
                     rankGames: n => `${n} partidas jugadas`,
-                    rankDailyNote: 'El reto diario es del modo clásico.',
+                    chartTitle: 'Cómo le ha ido a la gente hoy',
+                    chartPeople: n => n == 1 ? '1 partida' : `${n} partidas`,
+                    chartAvg: n => `Media: ${n}`,
+                    chartYou: 'Tú',
+                    chartAvgShort: 'media',
+                    chartBin: (a, b, n) => `De ${a} a ${b} puntos: ${n === 1 ? '1 partida' : n + ' partidas'}`,
+                    chartDays: 'Media de cada día (últimos 30 días)',
+                    chartDay: (d, avg, n) => `${d}: media ${avg} (${n === 1 ? '1 partida' : n + ' partidas'})`,
+                    chartFew: 'Cuando haya más días jugados verás aquí cómo cambia la media.',
+                    chartTable: 'Ver como tabla',
+                    chartColDay: 'Día', chartColAvg: 'Media', chartColN: 'Partidas',
+                    profileTitle: 'Tu perfil',
+                    pfCountry: 'País',
+                    pfNoCountry: 'Sin país',
+                    pfParts: ['Color', 'Ojos', 'Boca', 'Sombrero', 'Gafas', 'Extra', 'Fondo'],
+                    pfLocked: n => `Nv. ${n}`,
+                    pfLockedToast: n => `Se desbloquea en el nivel ${n}`,
+                    pfNext: n => `Siguiente pieza nueva: nivel ${n}`,
+                    pfSave: 'Guardar',
+                    pfSaved: '¡Guardado!',
+                    pfHintNoAcc: 'Ponte un apodo y guarda: se crea tu cuenta (sin contraseña) y tu avatar sale en el ranking.',
+                    pfCreated: '¡Cuenta creada! Abajo tienes tu código: guárdalo.',
+                    pfCodeTitle: 'Tu código de cuenta',
+                    pfCodeHelp: 'Con este código entras desde otro móvil u ordenador. Guárdalo y no se lo pases a nadie.',
+                    pfCopy: 'Copiar',
+                    pfCodeCopied: 'Código copiado',
+                    pfHaveCode: '¿Ya tienes cuenta? Entra con tu código:',
+                    pfLogin: 'Entrar',
+                    pfBadCode: 'Ese código no existe. Revísalo.',
+                    pfLoggedIn: n => `¡Hola de nuevo, ${n}!`,
+                    pfLogout: 'Cerrar sesión en este dispositivo',
+                    pfLogoutAsk: 'Para volver a entrar necesitarás tu código de cuenta. ¿Seguro que quieres cerrar sesión?',
+                    pfNickTaken: 'Ese apodo ya lo tiene otra persona. Si es tuyo, entra con tu código.',
+                    pfOffline: 'No se ha podido conectar. Tu avatar se ha guardado en este dispositivo.',
+                    accReady: 'Tu cuenta está lista: toca tu avatar para personalizarlo',
+                    unlockNew: n => n === 1 ? '¡Pieza nueva para tu avatar!' : `¡${n} piezas nuevas para tu avatar!`,
+                    unlockGo: 'Personalizar',
+                    rdWorld: 'Mundial',
+                    roomsBtn: 'Jugar con amigos',
+                    roomsBtnDesc: 'Sala privada: 1 contra 1 o hasta 8 personas',
+                    roomsTitle: 'Jugar con amigos',
+                    roomsIntro: 'Crea una sala y pasa el código. Todos jugáis con los mismos objetos a la vez y gana quien más puntos saque.',
+                    roomNickAsk: 'Tu apodo:',
+                    roomCreate: 'Crear sala',
+                    roomJoinLabel: '¿Te han pasado un código? Escríbelo aquí:',
+                    roomJoin: 'Entrar',
+                    roomShare: 'Código de la sala',
+                    roomCopyLink: 'Copiar enlace para invitar',
+                    roomSendLink: 'Enviar invitación',
+                    roomShareText: c => `¡Juega conmigo a Guess the Mass! Entra en mi sala: ${c}`,
+                    roomMode: m => `Modo: <b>${m}</b>`,
+                    roomPlayers: n => `Jugadores: ${n} de 8`,
+                    roomHost: 'anfitrión',
+                    roomStart: 'Empezar partida',
+                    roomNeed2: 'Esperando a que entre alguien más…',
+                    roomWaitHost: 'Esperando a que el anfitrión empiece…',
+                    roomLeave: 'Salir de la sala',
+                    roomStarting: '¡Preparados!',
+                    roomErr: 'No se ha podido conectar con la sala. Prueba otra vez.',
+                    roomErrCode: 'Esa sala no existe o ya se ha cerrado.',
+                    roomErrStarted: 'La partida de esa sala ya ha empezado.',
+                    roomErrFull: 'Esa sala está llena (máximo 8).',
+                    roomResults: 'Resultados de la sala',
+                    roomPlaying: n => `jugando ${n}/10 ·`,
+                    roomLeft: 'se ha ido ·',
+                    roomWinner: n => `¡Gana ${n}!`,
+                    roomYouWin: '¡Has ganado!',
+                    roomTie: '¡Empate!',
+                    roomAgain: 'Revancha',
+                    roomAgainOther: m => `Revancha en «${m}»`,
+                    roomWaitOthers: 'Esperando a que terminen los demás…',
+                    roomWaitAgain: 'Esperando a que el anfitrión pida la revancha…',
                     close: 'Cerrar'
                 },
                 en: {
                     locale: 'en-US',
                     docTitle: 'Guess the Weight Game: How Heavy Is It? · Guess the Mass',
-                    docDesc: 'Free online game: guess how much 140 animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.',
+                    docDesc: 'Free online game: guess how much 300+ animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.',
                     yourBest: 'Your best',
                     ofMax: n => `out of ${n}`,
                     noBest: 'No record yet. Set one!',
@@ -1497,7 +1854,9 @@
                     levels: ['Rookie', 'Apprentice', 'Guesser', 'Steady hand', 'Fine-tuned', 'Sharp eye', 'Expert eye', 'Human scale', 'Precision balance', 'Weight legend'],
                     streakDays: n => n === 1 ? '1 day' : `${n} days`,
                     daily: 'Daily challenge',
-                    dailyDesc: 'Same 10 items for everyone',
+                    dailyDesc: 'Same items for everyone, in both modes',
+                    dailyPlay: 'Play ›',
+                    dailyScore: n => `✓ ${n} points`,
                     dailyDone: n => `Done today: ${n} points`,
                     endsIn: 'Ends in',
                     pickMode: 'Pick a mode',
@@ -1622,7 +1981,78 @@
                     rankLoading: 'Loading…',
                     rankEmpty: 'No one yet. Be the first!',
                     rankGames: n => `${n} games played`,
-                    rankDailyNote: "The daily challenge uses classic mode.",
+                    chartTitle: 'How everyone did today',
+                    chartPeople: n => n == 1 ? '1 game' : `${n} games`,
+                    chartAvg: n => `Average: ${n}`,
+                    chartYou: 'You',
+                    chartAvgShort: 'average',
+                    chartBin: (a, b, n) => `${a} to ${b} points: ${n === 1 ? '1 game' : n + ' games'}`,
+                    chartDays: 'Daily average (last 30 days)',
+                    chartDay: (d, avg, n) => `${d}: average ${avg} (${n === 1 ? '1 game' : n + ' games'})`,
+                    chartFew: 'Once more days have been played you will see how the average changes here.',
+                    chartTable: 'Show as table',
+                    chartColDay: 'Day', chartColAvg: 'Average', chartColN: 'Games',
+                    profileTitle: 'Your profile',
+                    pfCountry: 'Country',
+                    pfNoCountry: 'No country',
+                    pfParts: ['Color', 'Eyes', 'Mouth', 'Hat', 'Glasses', 'Extra', 'Background'],
+                    pfLocked: n => `Lv. ${n}`,
+                    pfLockedToast: n => `Unlocks at level ${n}`,
+                    pfNext: n => `Next new piece: level ${n}`,
+                    pfSave: 'Save',
+                    pfSaved: 'Saved!',
+                    pfHintNoAcc: 'Pick a nickname and save: your account is created (no password) and your avatar shows up on the leaderboard.',
+                    pfCreated: 'Account created! Your code is below: keep it safe.',
+                    pfCodeTitle: 'Your account code',
+                    pfCodeHelp: 'Use this code to log in on another phone or computer. Keep it safe and don’t share it.',
+                    pfCopy: 'Copy',
+                    pfCodeCopied: 'Code copied',
+                    pfHaveCode: 'Already have an account? Log in with your code:',
+                    pfLogin: 'Log in',
+                    pfBadCode: 'That code doesn’t exist. Check it.',
+                    pfLoggedIn: n => `Welcome back, ${n}!`,
+                    pfLogout: 'Log out on this device',
+                    pfLogoutAsk: 'You’ll need your account code to log back in. Log out?',
+                    pfNickTaken: 'That nickname is taken. If it’s yours, log in with your code.',
+                    pfOffline: 'Couldn’t connect. Your avatar was saved on this device.',
+                    accReady: 'Your account is ready: tap your avatar to customize it',
+                    unlockNew: n => n === 1 ? 'New piece for your avatar!' : `${n} new pieces for your avatar!`,
+                    unlockGo: 'Customize',
+                    rdWorld: 'World',
+                    roomsBtn: 'Play with friends',
+                    roomsBtnDesc: 'Private room: 1v1 or up to 8 players',
+                    roomsTitle: 'Play with friends',
+                    roomsIntro: 'Create a room and share the code. Everyone plays the same objects at the same time, and the highest score wins.',
+                    roomNickAsk: 'Your nickname:',
+                    roomCreate: 'Create room',
+                    roomJoinLabel: 'Got a code? Type it here:',
+                    roomJoin: 'Join',
+                    roomShare: 'Room code',
+                    roomCopyLink: 'Copy invite link',
+                    roomSendLink: 'Send invite',
+                    roomShareText: c => `Play Guess the Mass with me! Join my room: ${c}`,
+                    roomMode: m => `Mode: <b>${m}</b>`,
+                    roomPlayers: n => `Players: ${n} of 8`,
+                    roomHost: 'host',
+                    roomStart: 'Start game',
+                    roomNeed2: 'Waiting for someone else to join…',
+                    roomWaitHost: 'Waiting for the host to start…',
+                    roomLeave: 'Leave room',
+                    roomStarting: 'Get ready!',
+                    roomErr: 'Couldn’t reach the room. Try again.',
+                    roomErrCode: 'That room doesn’t exist or has closed.',
+                    roomErrStarted: 'That room’s game has already started.',
+                    roomErrFull: 'That room is full (8 max).',
+                    roomResults: 'Room results',
+                    roomPlaying: n => `playing ${n}/10 ·`,
+                    roomLeft: 'left ·',
+                    roomWinner: n => `${n} wins!`,
+                    roomYouWin: 'You win!',
+                    roomTie: 'It’s a tie!',
+                    roomAgain: 'Rematch',
+                    roomAgainOther: m => `Rematch in “${m}”`,
+                    roomWaitOthers: 'Waiting for the others to finish…',
+                    roomWaitAgain: 'Waiting for the host to call a rematch…',
                     close: 'Close'
                 }
             };
@@ -1643,7 +2073,8 @@
                 curve: { classic: 'cuantoPesa.curve.classic', duel: 'cuantoPesa.curve.duel' },
                 lang: 'cuantoPesa.lang', units: 'cuantoPesa.units', xp: 'cuantoPesa.xp',
                 streak: 'cuantoPesa.streak', daily: 'cuantoPesa.daily', stats: 'cuantoPesa.stats',
-                sound: 'cuantoPesa.sound', lastMode: 'cuantoPesa.lastMode', nick: 'cuantoPesa.nick'
+                sound: 'cuantoPesa.sound', lastMode: 'cuantoPesa.lastMode', nick: 'cuantoPesa.nick',
+                profile: 'cuantoPesa.profile', acct: 'cuantoPesa.acct', acctTry: 'cuantoPesa.acctTry'
             };
 
             function load(k, d) {
@@ -1748,7 +2179,14 @@
             const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
             const today = () => ymd(new Date());
             const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return ymd(d); };
-            const dailySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+            const dailySeed = (m = 'classic') => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate() + (m === 'duel' ? 100000000 : 0); };
+            // Reto del día: { date, classic, duel } (antes era { date, score }, solo del clásico)
+            function getDaily() {
+                const d = load(K.daily, null);
+                if (!d || d.date !== today()) return {};
+                if (d.score != null && d.classic == null) d.classic = d.score;
+                return d;
+            }
 
             const modeName = m => m === 'duel' ? t.modeDuel : t.modeClassic;
             const getBest = m => Number(load(K.best[m], 0)) || 0;
@@ -1772,7 +2210,7 @@
                 document.body.dataset.screen = nameS;
                 window.scrollTo(0, 0);
                 if (window.gtmHook && nameS !== 'game' && nameS !== 'duel') window.gtmHook('stop');
-                if (nameS === 'home') renderHome();
+                if (nameS === 'home') { if (room) roomClose(true); renderHome(); }
             }
 
             function toast(msg) {
@@ -1918,6 +2356,7 @@
 
             // ---------- Inicio ----------
             function renderHome() {
+                renderProfileBtn();
                 const last = load(K.lastMode, 'classic') === 'duel' ? 'duel' : 'classic';
                 const best = getBest(last);
                 const s = streakNow();
@@ -1935,8 +2374,12 @@
                 $('xp-fill').style.width = (into / XP_PER_LEVEL * 100) + '%';
                 $('level-next').innerHTML = t.toNext(fmtNum(XP_PER_LEVEL - into), escapeHtml(levelName(lv + 1)));
 
-                const d = load(K.daily, null);
-                $('daily-desc').textContent = d && d.date === today() ? t.dailyDone(fmtNum(d.score)) : t.dailyDesc;
+                const d = getDaily();
+                $('daily-desc').textContent = t.dailyDesc;
+                ['classic', 'duel'].forEach(m => {
+                    $('daily-st-' + m).textContent = d[m] != null ? t.dailyScore(fmtNum(d[m])) : t.dailyPlay;
+                    $(m === 'duel' ? 'btn-daily-duel' : 'btn-daily').classList.toggle('done', d[m] != null);
+                });
 
                 ['classic', 'duel'].forEach(m => {
                     const b = getBest(m);
@@ -1994,6 +2437,7 @@
                 lastResult = null; duelResult = null; endInfo = null;
                 save(K.lastMode, m);
                 sfx.tap();
+                if (variant !== 'room') $('room-live').classList.add('hidden');
                 if (m === 'duel') {
                     pairs = makePairs();
                     show('duel');
@@ -2008,7 +2452,7 @@
             $('btn-classic').addEventListener('click', () => startGame('classic'));
             $('btn-duel').addEventListener('click', () => startGame('duel'));
             $('btn-play').addEventListener('click', () => startGame(load(K.lastMode, 'classic') === 'duel' ? 'duel' : 'classic'));
-            $('btn-daily').addEventListener('click', () => startGame('classic', { variant: 'daily', seed: dailySeed() }));
+            $$('[data-daily]').forEach(b => b.addEventListener('click', () => startGame(b.dataset.daily, { variant: 'daily', seed: dailySeed(b.dataset.daily) })));
             $('btn-accept').addEventListener('click', () => startGame(challenge.mode, { variant: 'challenge', seed: challenge.seed }));
             $('btn-again').addEventListener('click', () => startGame(mode, variant === 'normal' ? {} : { variant, seed }));
             $$('[data-home]').forEach(b => b.addEventListener('click', () => { sfx.tap(); show('home'); }));
@@ -2060,6 +2504,7 @@
                 c.classList.toggle('on', combo >= 2);
                 s.querySelector('[data-combo-n]').textContent = '×' + combo;
                 s.querySelector('[data-next-text]').textContent = round + 1 >= ROUNDS ? t.seeResult : t.next;
+                if (variant === 'room') renderRoomLive();
             }
 
             function registerRound(entry) {
@@ -2072,6 +2517,7 @@
                 entry.combo = combo;
                 entry.xp = xp;
                 history.push(entry);
+                roomRoundDone();
                 const c = scr().querySelector('[data-combo]');
                 c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
                 if (pts >= NAILED) { sfx.perfect(); buzz([20, 40, 20]); confetti(40); }
@@ -2598,8 +3044,8 @@
                 }
 
                 if (variant === 'daily') {
-                    const d = load(K.daily, null);
-                    if (!d || d.date !== today()) save(K.daily, { date: today(), score });
+                    const d = getDaily();
+                    if (d[mode] == null) save(K.daily, { date: today(), classic: d.classic, duel: d.duel, [mode]: score });
                 }
 
                 let acc = 0;
@@ -2617,7 +3063,8 @@
                 endInfo.rank = null;
                 show('end');
                 renderEnd(true);
-                submitScore();
+                if (variant === 'room') roomFinish();
+                else submitScore();
             }
 
             function renderEnd(animate) {
@@ -2645,9 +3092,14 @@
                 } else ch.classList.add('hidden');
 
                 renderRank();
+                renderDayChart();
 
                 const lvB = levelOf(e.xpBefore), lvA = levelOf(e.xpAfter);
                 const into = e.xpAfter % XP_PER_LEVEL;
+                renderUnlocks(lvB, lvA);
+                renderRoomCard();
+                const inRoom = variant === 'room';
+                ['btn-again', 'btn-challenge'].forEach(id => $(id).classList.toggle('hidden', inRoom));
                 $('end-level-eyebrow').textContent = lvA > lvB ? t.levelUp(lvA) : `${t.levelNow(lvA)} · ${t.gainedXp(fmtNum(e.xpAfter - e.xpBefore))}`;
                 $('end-level-name').textContent = levelName(lvA);
                 $('end-xp-text').textContent = t.xpTo(fmtNum(into), lvA + 1);
@@ -2711,7 +3163,7 @@
                 const opts = body ? { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) } : {};
                 return fetch(`${API}?action=${action}${query}`, { ...opts, signal: ctrl.signal, cache: 'no-store' })
                     .then(r => r.json().catch(() => ({ ok: false })))
-                    .then(d => { if (!d || !d.ok) throw new Error((d && d.error) || 'api'); return d; })
+                    .then(d => { if (!d || !d.ok) { const er = new Error((d && d.error) || 'api'); er.code = d && d.code; throw er; } return d; })
                     .finally(() => clearTimeout(tm));
             }
 
@@ -2737,7 +3189,7 @@
                             const li = document.createElement('li');
                             li.innerHTML = '<span class="pos"></span><span class="nm"></span><span class="sc"></span>';
                             li.querySelector('.pos').textContent = i + 1;
-                            li.querySelector('.nm').textContent = row.nick;
+                            rankName(li.querySelector('.nm'), row);
                             li.querySelector('.sc').textContent = fmtNum(row.score);
                             list.appendChild(li);
                         });
@@ -2799,17 +3251,647 @@
                     .finally(() => { liveBusy = false; });
             }
 
+            // ================= Avatar =================
+            // Un personaje redondo hecho con capas SVG. Se guarda como 7 números: «color.ojos.boca.sombrero.gafas.complemento.fondo».
+            // Cada pieza se desbloquea al llegar a un nivel (AV_UNLOCK). La 0 de cada capa la tiene todo el mundo.
+            const AV_PARTS = ['c', 'e', 'm', 'h', 'g', 'a', 'b'];
+            const AV_COLORS = ['#C6FF3D', '#FF4FA3', '#7CC6FE', '#FF9F43', '#A78BFA', '#4ADE80', '#FFD166', '#FF6B6B', '#F5F3FF', '#C08457', 'gold', 'rainbow', 'galaxy'];
+            const AV_BGS = ['#2A1E52', '#5B2A86', '#1E3A8A', '#14532D', '#7C2D12', 'sunset', 'stars'];
+            const AV_COUNT = { c: AV_COLORS.length, e: 8, m: 8, h: 14, g: 7, a: 9, b: AV_BGS.length };
+            // nivel en el que se desbloquea cada pieza (lo que no sale aquí está desde el nivel 1)
+            const AV_UNLOCK = {
+                h1: 2, g1: 3, c4: 4, a1: 5, e2: 6, h2: 7, m2: 8, b2: 9, g2: 10, h3: 11, c5: 12, a2: 13, e3: 14, h4: 15, m3: 16, b3: 17,
+                g3: 18, a3: 19, h5: 20, c6: 21, e4: 22, a4: 23, h6: 24, b4: 25, g4: 26, m4: 27, c7: 28, a5: 29, h7: 30, e5: 31, g5: 32,
+                c8: 33, a6: 34, h8: 35, m5: 36, b5: 37, e6: 38, c9: 39, h9: 40, h10: 41, g6: 42, a7: 44, h11: 46, m6: 48, c10: 50,
+                h12: 55, e7: 60, b6: 65, h13: 70, m7: 75, c11: 80, a8: 90, c12: 100
+            };
+            const avUnlockLevel = (p, i) => (p === 'h' && i === 10 && new Date().getMonth() === 11) ? 1 : (AV_UNLOCK[p + i] || 1);
+            const AV_DEFAULT = '0.0.0.0.0.0.0';
+            function avParse(code) {
+                const n = String(code || '').split('.').map(Number);
+                const o = {};
+                AV_PARTS.forEach((p, i) => { const v = n[i]; o[p] = Number.isInteger(v) && v >= 0 && v < AV_COUNT[p] ? v : 0; });
+                return o;
+            }
+            const avCode = o => AV_PARTS.map(p => o[p] || 0).join('.');
+            // Piezas que se estrenan justo en este nivel (para avisar al subir)
+            const avNewAt = lv => Object.keys(AV_UNLOCK).filter(k => AV_UNLOCK[k] === lv);
+
+            let avSeq = 0;
+            function avatarSVG(code, size = 40) {
+                const o = avParse(code), id = 'av' + (++avSeq);
+                const col = AV_COLORS[o.c], bg = AV_BGS[o.b];
+                const darkBody = col === 'galaxy';
+                const ink = darkBody ? '#F5F3FF' : '#0E0B1F';
+                let defs = '', body = col, back = bg;
+                if (col === 'gold') { defs += `<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".5" stop-color="#FFD166"/><stop offset="1" stop-color="#E0A800"/></linearGradient>`; body = `url(#${id}g)`; }
+                if (col === 'rainbow') { defs += `<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset=".25" stop-color="#FFD166"/><stop offset=".5" stop-color="#4ADE80"/><stop offset=".75" stop-color="#7CC6FE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>`; body = `url(#${id}g)`; }
+                if (col === 'galaxy') { defs += `<radialGradient id="${id}g" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#7C3AED"/><stop offset=".6" stop-color="#312E81"/><stop offset="1" stop-color="#0B1026"/></radialGradient>`; body = `url(#${id}g)`; }
+                if (bg === 'sunset') { defs += `<linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4FA3"/><stop offset="1" stop-color="#FF9F43"/></linearGradient>`; back = `url(#${id}b)`; }
+                if (bg === 'stars') back = '#0B1026';
+                defs += `<clipPath id="${id}c"><circle cx="50" cy="50" r="50"/></clipPath>`;
+                const sw = 'stroke-linecap="round" stroke-linejoin="round"';
+                const star = (cx, cy, r, fill, stroke = 'none') => {
+                    let d = '';
+                    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1); }
+                    return `<path d="${d}Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5" ${sw}/>`;
+                };
+                const heart = (cx, cy, s, fill, extra = '') => `<path d="M${cx} ${cy + 5 * s}C${cx - 9 * s} ${cy - 1 * s} ${cx - 5 * s} ${cy - 8 * s} ${cx} ${cy - 3.5 * s}C${cx + 5 * s} ${cy - 8 * s} ${cx + 9 * s} ${cy - 1 * s} ${cx} ${cy + 5 * s}Z" fill="${fill}" ${extra}/>`;
+                let g = '';
+                // fondo
+                g += `<rect width="100" height="100" fill="${back}"/>`;
+                if (bg === 'stars') [[14, 18], [82, 14], [88, 46], [10, 60], [22, 86], [76, 84], [50, 8], [92, 72]].forEach(([x, y], i) => g += `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.2 : 1.8}" fill="#fff" opacity=".85"/>`);
+                g += `<g transform="translate(5 2) scale(.9)">`;  // el personaje, algo más pequeño para que quepan sombreros y complementos
+                // complemento que va detrás (cascos)
+                if (o.a === 4) g += `<path d="M18 60Q18 18 50 18Q82 18 82 60" fill="none" stroke="#1F1A33" stroke-width="6"/>`;
+                // cuerpo
+                g += `<circle cx="50" cy="60" r="31" fill="${body}"/>`;
+                g += `<ellipse cx="40" cy="44" rx="11" ry="7" fill="#fff" opacity=".28" transform="rotate(-25 40 44)"/>`;
+                g += `<path d="M21 66a31 31 0 0 0 58 0a31 24 0 0 1 -58 0Z" fill="#000" opacity=".1"/>`;
+                // ojos
+                const E = [[39, 56], [61, 56]];
+                const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="4.2" fill="${ink}"/><circle cx="${x + 1.4}" cy="${y - 1.5}" r="1.3" fill="#fff"/>`;
+                const arc = (x, y) => `<path d="M${x - 5} ${y + 1}q5 -6 10 0" fill="none" stroke="${ink}" stroke-width="3.4" ${sw}/>`;
+                switch (o.e) {
+                    case 0: g += E.map(([x, y]) => dot(x, y)).join(''); break;
+                    case 1: g += E.map(([x, y]) => arc(x, y)).join(''); break;
+                    case 2: g += E.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7.5" fill="#fff" stroke="${ink}" stroke-width="1.5"/><circle cx="${x + 1.5}" cy="${y + 1}" r="3.8" fill="#0E0B1F"/><circle cx="${x + 2.6}" cy="${y - .4}" r="1.2" fill="#fff"/>`).join(''); break;
+                    case 3: g += E.map(([x, y]) => `<path d="M${x - 5} ${y - 1}q5 5 10 0" fill="none" stroke="${ink}" stroke-width="3.2" ${sw}/>`).join(''); break;
+                    case 4: g += dot(39, 56) + arc(61, 56); break;
+                    case 5: g += E.map(([x, y]) => star(x, y, 6.5, '#FFD166', ink)).join(''); break;
+                    case 6: g += E.map(([x, y]) => heart(x, y, .9, '#FF4FA3', `stroke="${ink}" stroke-width="1.2"`)).join(''); break;
+                    case 7: g += E.map(([x, y]) => dot(x, y)).join('') + `<path d="M32 46l11 4M68 46l-11 4" stroke="${ink}" stroke-width="3.2" ${sw}/>`; break;
+                }
+                // boca
+                switch (o.m) {
+                    case 0: g += `<path d="M42 68q8 8 16 0" fill="none" stroke="${ink}" stroke-width="3.4" ${sw}/>`; break;
+                    case 1: g += `<path d="M40 67q10 13 20 0Z" fill="${ink}" stroke="${ink}" stroke-width="2" ${sw}/><path d="M45 73q5 3 10 0q-5 -3 -10 0Z" fill="#FF6B8B"/>`; break;
+                    case 2: g += `<ellipse cx="50" cy="71" rx="4" ry="5" fill="${ink}"/>`; break;
+                    case 3: g += `<path d="M46 71q4 8 8 0Z" fill="#FF6B8B" stroke="${ink}" stroke-width="1.5"/><path d="M42 68q8 7 16 0" fill="none" stroke="${ink}" stroke-width="3.4" ${sw}/>`; break;
+                    case 4: g += `<path d="M43 70h14" stroke="${ink}" stroke-width="3.4" ${sw}/>`; break;
+                    case 5: g += `<path d="M40 67q10 13 20 0Z" fill="${ink}" stroke="${ink}" stroke-width="2" ${sw}/><path d="M41.5 67.5h17l-1.5 2.6h-14Z" fill="#fff"/>`; break;
+                    case 6: g += `<path d="M42 68q4 5 8 0q4 5 8 0" fill="none" stroke="${ink}" stroke-width="3" ${sw}/>`; break;
+                    case 7: g += `<path d="M41 68q9 7 18 0" fill="none" stroke="${ink}" stroke-width="3.2" ${sw}/><path d="M44.5 70l1.8 4l1.8 -3.2ZM52 70.8l1.8 3.2l1.8 -4Z" fill="#fff" stroke="${ink}" stroke-width=".8"/>`; break;
+                }
+                // gafas
+                switch (o.g) {
+                    case 1: g += `<circle cx="39" cy="56" r="8.5" fill="#fff" fill-opacity=".18" stroke="${ink}" stroke-width="2.6"/><circle cx="61" cy="56" r="8.5" fill="#fff" fill-opacity=".18" stroke="${ink}" stroke-width="2.6"/><path d="M47.5 55q2.5 -2 5 0M30.5 55l-8 -3M69.5 55l8 -3" fill="none" stroke="${ink}" stroke-width="2.4" ${sw}/>`; break;
+                    case 2: g += `<path d="M29 51h20v6q-10 9 -20 0ZM51 51h20v6q-10 9 -20 0Z" fill="#111" stroke="#111" stroke-width="1.5" ${sw}/><path d="M49 52.5h2M29 51l-7 -2M71 51l7 -2" stroke="#111" stroke-width="2.4" ${sw}/><path d="M33 53.5l5 0" stroke="#fff" stroke-width="1.6" opacity=".6" ${sw}/>`; break;
+                    case 3: g += star(39, 56, 10, 'rgba(255,79,163,.35)', '#FF4FA3') + star(61, 56, 10, 'rgba(255,79,163,.35)', '#FF4FA3') + `<path d="M48 55h4" stroke="#FF4FA3" stroke-width="2.4" ${sw}/>`; break;
+                    case 4: g += `<circle cx="61" cy="56" r="8.5" fill="#fff" fill-opacity=".2" stroke="#E0A800" stroke-width="2.6"/><path d="M68 61q6 10 2 22" fill="none" stroke="#E0A800" stroke-width="1.4" stroke-dasharray="2 2"/>`; break;
+                    case 5: g += `<path d="M28 50h44v12h-44Z" fill="#F5F3FF" stroke="#F5F3FF" stroke-width="2" ${sw}/><rect x="31" y="52" width="16" height="8" rx="2" fill="#FF4D4D" opacity=".85"/><rect x="53" y="52" width="16" height="8" rx="2" fill="#38E1FF" opacity=".85"/>`; break;
+                    case 6: g += heart(39, 56, 1.55, 'rgba(255,79,163,.4)', 'stroke="#FF4FA3" stroke-width="2.2"') + heart(61, 56, 1.55, 'rgba(255,79,163,.4)', 'stroke="#FF4FA3" stroke-width="2.2"') + `<path d="M47.5 55h5" stroke="#FF4FA3" stroke-width="2.4" ${sw}/>`; break;
+                }
+                // complementos
+                switch (o.a) {
+                    case 1: g += `<path d="M50 89l-12 -7v14ZM50 89l12 -7v14Z" fill="#FF4FA3" stroke="#B8236F" stroke-width="1.5" ${sw}/><circle cx="50" cy="89" r="3.4" fill="#B8236F"/>`; break;
+                    case 2: g += `<path d="M22 80q28 14 56 0l2 8q-30 16 -60 0Z" fill="#E63946"/><path d="M64 86l4 14h-9l-1 -12Z" fill="#C1121F"/><path d="M30 85l2 -3M40 88l1 -3M52 89l0 -3" stroke="#fff" stroke-width="2" opacity=".5" ${sw}/>`; break;
+                    case 3: g += `<path d="M42 78l8 12l8 -12" fill="none" stroke="#7CC6FE" stroke-width="5" ${sw}/><circle cx="50" cy="91" r="7" fill="#FFD166" stroke="#E0A800" stroke-width="2"/>` + star(50, 91, 3.6, '#E0A800'); break;
+                    case 4: g += `<rect x="12" y="50" width="12" height="20" rx="5" fill="#FF4FA3" stroke="#1F1A33" stroke-width="2.5"/><rect x="76" y="50" width="12" height="20" rx="5" fill="#FF4FA3" stroke="#1F1A33" stroke-width="2.5"/>`; break;
+                    case 5: g += `<path d="M50 63c-4 -3 -10 -2 -13 1c-2 2 -5 2 -6 0c1 5 8 7 13 4c2 -1 4 -3 6 -5c2 2 4 4 6 5c5 3 12 1 13 -4c-1 2 -4 2 -6 0c-3 -3 -9 -4 -13 -1Z" fill="#5B3A1E"/>`; break;
+                    case 6: g += `<path d="M46 82h8l-2 4h-4Z" fill="#1E3A8A"/><path d="M48 86h4l3 14h-10Z" fill="#2563EB"/><path d="M46.5 92l7 -3M46 96l8 -3" stroke="#93C5FD" stroke-width="1.5"/>`; break;
+                    case 7: g += `<path d="M30 82q20 16 40 0" fill="none" stroke="#FFD166" stroke-width="3.2" stroke-dasharray="1 3.5" ${sw}/><circle cx="50" cy="91" r="5" fill="#FFD166" stroke="#E0A800" stroke-width="1.5"/>`; break;
+                    case 8: g += `<circle cx="70" cy="82" r="9" fill="#C6FF3D" stroke="#0E0B1F" stroke-width="1.5"/><path d="M70 76v11M65 87h10M64 79h12M64 79l-2.5 4.5h5ZM76 79l-2.5 4.5h5Z" fill="none" stroke="#0E0B1F" stroke-width="1.4" ${sw}/>`; break;
+                }
+                // sombreros
+                switch (o.h) {
+                    case 1: g += `<path d="M22 40q28 -34 56 0Z" fill="#FF4FA3"/><path d="M48 40q22 -6 38 2q-18 6 -38 0Z" fill="#B8236F"/><circle cx="50" cy="20" r="2.6" fill="#B8236F"/>`; break;
+                    case 2: g += `<path d="M21 42q29 -40 58 0Z" fill="#7CC6FE"/><rect x="20" y="36" width="60" height="9" rx="4.5" fill="#4E9FDB"/><circle cx="50" cy="12" r="6" fill="#F5F3FF"/>`; break;
+                    case 3: g += `<path d="M37 34L50 4L63 34Z" fill="#FFD166"/><path d="M41.5 24l6 -3M44.5 17l5 -2.5M40 31l12 -5" stroke="#FF4FA3" stroke-width="3" ${sw}/><circle cx="50" cy="5" r="4.5" fill="#FF4FA3"/>`; break;
+                    case 4: g += `<rect x="33" y="20" width="34" height="16" rx="3" fill="#FFFFFF" stroke="#D9D4EE" stroke-width="1.5"/><circle cx="37" cy="17" r="10" fill="#fff"/><circle cx="50" cy="12" r="12" fill="#fff"/><circle cx="63" cy="17" r="10" fill="#fff"/><path d="M40 30v4M50 30v4M60 30v4" stroke="#D9D4EE" stroke-width="1.5"/>`; break;
+                    case 5: g += `<rect x="24" y="31" width="52" height="6" rx="3" fill="#1F1A33"/><rect x="34" y="6" width="32" height="27" rx="2" fill="#1F1A33"/><rect x="34" y="25" width="32" height="5" fill="#FF4FA3"/>`; break;
+                    case 6: g += `<path d="M34 34q-1 -24 16 -20q17 -4 16 20Z" fill="#C08457"/><rect x="34" y="27" width="32" height="5" fill="#7A4A26"/><path d="M14 33q36 12 72 0q-6 8 -36 9q-30 -1 -36 -9Z" fill="#A8693A"/>`; break;
+                    case 7: g += `<path d="M30 36V15l10 10l10 -15l10 15l10 -10v21Z" fill="#FFD166" stroke="#E0A800" stroke-width="2" ${sw}/><circle cx="50" cy="28" r="3" fill="#FF4FA3"/><circle cx="38" cy="30" r="2.2" fill="#7CC6FE"/><circle cx="62" cy="30" r="2.2" fill="#4ADE80"/>`; break;
+                    case 8: g += `<path d="M26 32q-16 -6 -13 -24q5 14 18 16ZM74 32q16 -6 13 -24q-5 14 -18 16Z" fill="#F5F3FF" stroke="#D9D4EE" stroke-width="1.5"/><path d="M24 40q26 -38 52 0Z" fill="#9CA3AF"/><rect x="23" y="35" width="54" height="7" rx="3.5" fill="#6B7280"/><path d="M50 16v20" stroke="#6B7280" stroke-width="4"/>`; break;
+                    case 9: g += `<ellipse cx="50" cy="13" rx="19" ry="5.5" fill="none" stroke="#FFD166" stroke-width="4"/><ellipse cx="50" cy="13" rx="19" ry="5.5" fill="none" stroke="#FFF3B0" stroke-width="1.2"/>`; break;
+                    case 10: g += `<path d="M22 40Q30 10 58 12Q76 14 82 36L74 38Q70 24 60 22Q44 22 34 40Z" fill="#E63946"/><rect x="20" y="35" width="58" height="9" rx="4.5" fill="#F5F3FF"/><circle cx="80" cy="38" r="6" fill="#F5F3FF"/>`; break;
+                    case 11: g += `<path d="M34 26v10q16 7 32 0v-10" fill="#1F1A33"/><path d="M18 24L50 13L82 24L50 35Z" fill="#2E2650" stroke="#1F1A33" stroke-width="1.5" ${sw}/><path d="M50 24L72 30v12" fill="none" stroke="#FFD166" stroke-width="2" ${sw}/><circle cx="72" cy="43" r="2.6" fill="#FFD166"/>`; break;
+                    case 12: g += `<path d="M28 36L52 0L72 36Z" fill="#6D28D9"/><ellipse cx="50" cy="36" rx="28" ry="6" fill="#5B21B6"/>` + star(50, 22, 5, '#FFD166') + star(60, 30, 3, '#FFD166') + star(42, 30, 2.6, '#FFD166'); break;
+                    case 13: g += `<path d="M22 40q28 -34 56 0Z" fill="#FFD166"/><path d="M50 22l0 -9" stroke="#1F1A33" stroke-width="2.4"/><ellipse cx="41" cy="12" rx="9" ry="3" fill="#FF4FA3"/><ellipse cx="59" cy="12" rx="9" ry="3" fill="#7CC6FE"/><circle cx="50" cy="12" r="2.6" fill="#1F1A33"/><path d="M22 40q28 -10 56 0" fill="none" stroke="#E0A800" stroke-width="3"/>`; break;
+                }
+                g += `</g>`;
+                return `<svg class="avatar" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><defs>${defs}</defs><g clip-path="url(#${id}c)">${g}</g></svg>`;
+            }
+
+            // ================= Perfil: avatar, país y cuenta sin contraseña =================
+            // La cuenta es un código secreto (XXXX-XXXX-XXXX-XXXX): quien lo tiene, entra. Sin correo ni contraseña.
+            const ONLINE = !window.GTM_CG;  // en los portales de juegos no hay cuentas ni salas (solo el avatar)
+            const COUNTRIES = ('AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ ' +
+                'DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ ' +
+                'LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PR PS PT PW PY QA ' +
+                'RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW').split(' ');
+            const flagOf = c => /^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c].map(ch => 0x1F1A5 + ch.charCodeAt(0))) : '';
+            function countryName(c) {
+                try { return new Intl.DisplayNames([t.locale], { type: 'region' }).of(c) || c; } catch (e) { return c; }
+            }
+            function getProfile() {
+                const p = load(K.profile, null);
+                const o = { avatar: AV_DEFAULT, country: '' };
+                if (p && typeof p === 'object') {
+                    if (typeof p.avatar === 'string') o.avatar = avCode(avParse(p.avatar));
+                    if (typeof p.country === 'string' && (p.country === '' || COUNTRIES.includes(p.country))) o.country = p.country;
+                    return o;
+                }
+                // Primera vez: el país se adivina por el idioma del navegador (es-MX → México)
+                const m = (navigator.language || '').match(/[-_]([A-Za-z]{2})$/);
+                if (m && COUNTRIES.includes(m[1].toUpperCase())) o.country = m[1].toUpperCase();
+                return o;
+            }
+            const CODE_RE = /^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/;
+            const getCode = () => { const c = load(K.acct, ''); return typeof c === 'string' && CODE_RE.test(c) ? c : ''; };
+
+            function renderProfileBtn() {
+                const b = $('btn-profile');
+                if (b) b.innerHTML = avatarSVG(getProfile().avatar, 44);
+            }
+            // Datos de la cuenta que manda el servidor → se guardan en este dispositivo
+            function applyPlayer(p) {
+                if (!p) return;
+                save(K.nick, p.nick);
+                save(K.profile, { avatar: p.avatar || AV_DEFAULT, country: p.country || '' });
+                if (p.xp > getXp()) save(K.xp, p.xp);
+                renderProfileBtn();
+            }
+            function createAccount(nick, xp = getXp()) {
+                const p = getProfile();
+                return api('register', '', { nick, country: p.country, avatar: p.avatar, xp: Math.max(0, xp) })
+                    .then(d => { save(K.acct, d.code); applyPlayer(d.player); return d; });
+            }
+            // Quien ya tenía apodo de antes pasa a tener cuenta sin hacer nada (se intenta una vez al día)
+            function ensureAccount() {
+                if (!ONLINE || getCode() || !getNick() || load(K.acctTry, '') === today()) return;
+                save(K.acctTry, today());
+                createAccount(getNick()).then(() => { if (!screens.home.classList.contains('hidden')) { renderHome(); toast(t.accReady); } }).catch(() => { });
+            }
+
+            let pfDraft = null, pfTab = 'c';
+            const X_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+            function openDialog(dlg) { if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); } }
+
+            function openProfile(note) {
+                const p = getProfile(), code = getCode();
+                pfDraft = avParse(p.avatar);
+                const dlg = $('profile-dialog');
+                dlg.innerHTML = `<div class="rd-wrap pf-wrap">
+                    <div class="rd-top"><h2></h2><button type="button" class="icon-btn" data-pf="close">${X_ICON}</button></div>
+                    <div class="pf-top">
+                        <div class="pf-preview" id="pf-preview"></div>
+                        <div class="pf-fields">
+                            <div class="pf-lv" id="pf-lv"></div>
+                            <input type="text" class="pf-input pf-online" id="pf-nick" maxlength="16" autocomplete="nickname" enterkeyhint="done">
+                            <select class="pf-input pf-online" id="pf-country"></select>
+                        </div>
+                    </div>
+                    <div class="pf-tabs" id="pf-tabs"></div>
+                    <div class="pf-grid" id="pf-grid"></div>
+                    <div class="pf-msg" id="pf-msg" role="status"></div>
+                    <button type="button" class="cta" id="pf-save"></button>
+                    <div class="pf-acc pf-online" id="pf-acc"></div>
+                </div>`;
+                dlg.querySelector('h2').textContent = t.profileTitle;
+                dlg.querySelector('[data-pf=close]').setAttribute('aria-label', t.close);
+                dlg.querySelector('[data-pf=close]').addEventListener('click', () => dlg.close());
+                const lv = levelOf(getXp());
+                const next = Object.values(AV_UNLOCK).filter(n => n > lv).sort((a, b) => a - b)[0];
+                $('pf-lv').innerHTML = `<b>${escapeHtml(t.level(lv, levelName(lv)))}</b>` + (next ? `<br>${escapeHtml(t.pfNext(next))}` : '');
+                const nick = $('pf-nick');
+                nick.value = getNick();
+                nick.placeholder = t.nickPlaceholder;
+                nick.setAttribute('aria-label', t.nickPlaceholder);
+                const sel = $('pf-country');
+                sel.setAttribute('aria-label', t.pfCountry);
+                const opts = COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], t.locale));
+                [['', t.pfNoCountry], ...opts].forEach(([c, n]) => {
+                    const o = document.createElement('option');
+                    o.value = c;
+                    o.textContent = c ? `${flagOf(c)} ${n}` : `🌍 ${n}`;
+                    sel.appendChild(o);
+                });
+                sel.value = p.country;
+                const tabs = $('pf-tabs');
+                AV_PARTS.forEach((part, i) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.dataset.part = part;
+                    b.textContent = t.pfParts[i];
+                    b.addEventListener('click', () => { sfx.tap(); pfTab = part; renderPf(); });
+                    tabs.appendChild(b);
+                });
+                $('pf-save').textContent = t.pfSave;
+                $('pf-save').addEventListener('click', savePf);
+                const msg = $('pf-msg');
+                msg.textContent = note || (ONLINE && !code ? t.pfHintNoAcc : '');
+
+                const acc = $('pf-acc');
+                if (code) {
+                    acc.innerHTML = `<b class="pf-acc-t"></b><div class="pf-code"><code></code><button type="button" class="ghost-btn" data-pf="copy"></button></div><div class="pf-help"></div><button type="button" class="text-btn" data-pf="logout"></button>`;
+                    acc.querySelector('.pf-acc-t').textContent = t.pfCodeTitle;
+                    acc.querySelector('code').textContent = code;
+                    acc.querySelector('[data-pf=copy]').textContent = t.pfCopy;
+                    acc.querySelector('[data-pf=copy]').addEventListener('click', () => copyText(code, t.pfCodeCopied));
+                    acc.querySelector('.pf-help').textContent = t.pfCodeHelp;
+                    acc.querySelector('[data-pf=logout]').textContent = t.pfLogout;
+                    acc.querySelector('[data-pf=logout]').addEventListener('click', () => {
+                        if (!confirm(t.pfLogoutAsk)) return;
+                        save(K.acct, ''); save(K.nick, ''); save(K.acctTry, today());
+                        openProfile(); renderHome();
+                    });
+                } else {
+                    acc.innerHTML = `<div class="pf-help"></div><form class="rank-form" novalidate><input type="text" maxlength="19" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><button type="submit"></button></form>`;
+                    acc.querySelector('.pf-help').textContent = t.pfHaveCode;
+                    const inp = acc.querySelector('input');
+                    inp.setAttribute('aria-label', t.pfCodeTitle);
+                    acc.querySelector('button').textContent = t.pfLogin;
+                    acc.querySelector('form').addEventListener('submit', ev => {
+                        ev.preventDefault();
+                        const raw = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+                        const fail = txt => { msg.className = 'pf-msg err'; msg.textContent = txt; };
+                        if (raw.length !== 16) return fail(t.pfBadCode);
+                        const c = raw.match(/.{4}/g).join('-');
+                        api('login', '', { code: c })
+                            .then(d => {
+                                save(K.acct, c);
+                                applyPlayer(d.player);
+                                // Si aquí tenía más experiencia, la cuenta se queda con la mayor
+                                api('profile', '', { code: c, xp: getXp() }).catch(() => { });
+                                sfx.good();
+                                openProfile(t.pfLoggedIn(d.player.nick));
+                                renderHome();
+                            })
+                            .catch(er => fail(er.code === 'bad_code' ? t.pfBadCode : t.pfOffline.split('.')[0] + '.'));
+                    });
+                }
+                renderPf();
+                openDialog(dlg);
+            }
+
+            function renderPf() {
+                const lv = levelOf(getXp());
+                $('pf-preview').innerHTML = avatarSVG(avCode(pfDraft), 88);
+                $$('#pf-tabs button').forEach(b => { const on = b.dataset.part === pfTab; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+                const grid = $('pf-grid');
+                grid.innerHTML = '';
+                const label = t.pfParts[AV_PARTS.indexOf(pfTab)];
+                for (let i = 0; i < AV_COUNT[pfTab]; i++) {
+                    const need = avUnlockLevel(pfTab, i), locked = need > lv, on = pfDraft[pfTab] === i;
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = (on ? 'on' : '') + (locked ? ' locked' : '');
+                    b.innerHTML = avatarSVG(avCode({ ...pfDraft, [pfTab]: i }), 56) + (locked ? `<span class="lk">${escapeHtml(t.pfLocked(need))}</span>` : '');
+                    b.setAttribute('aria-label', `${label} ${i + 1}` + (locked ? `. ${t.pfLockedToast(need)}` : ''));
+                    b.setAttribute('aria-pressed', on);
+                    b.addEventListener('click', () => {
+                        if (locked) { toast(t.pfLockedToast(need)); sfx.meh(); return; }
+                        sfx.tap(); pfDraft[pfTab] = i; renderPf();
+                    });
+                    grid.appendChild(b);
+                }
+            }
+
+            function savePf() {
+                const dlg = $('profile-dialog'), msg = $('pf-msg'), btn = $('pf-save');
+                const nickIn = $('pf-nick').value.trim().replace(/\s+/g, ' ');
+                const country = $('pf-country').value, avatar = avCode(pfDraft);
+                const fail = txt => { msg.className = 'pf-msg err'; msg.textContent = txt; };
+                save(K.profile, { avatar, country });
+                renderProfileBtn();
+                const done = () => { sfx.good(); toast(t.pfSaved); dlg.close(); renderHome(); sideAt = 0; };
+                if (!ONLINE) return done();
+                if (nickIn && !NICK_RE.test(nickIn)) return fail(t.nickInvalid);
+                const code = getCode();
+                let req;
+                if (code) req = api('profile', '', { code, nick: nickIn || getNick(), country, avatar, xp: getXp() }).then(d => { applyPlayer(d.player); done(); });
+                else if (nickIn) req = createAccount(nickIn).then(() => { sfx.good(); openProfile(t.pfCreated); renderHome(); sideAt = 0; });
+                else return done();
+                btn.disabled = true;
+                req.catch(er => fail(er.code === 'nick_taken' ? t.pfNickTaken : er.code === 'nick_invalid' ? t.nickInvalid : t.pfOffline))
+                    .finally(() => { if ($('pf-save')) $('pf-save').disabled = false; });
+            }
+
+            // Fila de ranking con avatar y bandera
+            function rankName(el, row) {
+                el.innerHTML = (row.avatar ? avatarSVG(row.avatar, 26) : avatarSVG(AV_DEFAULT, 26).replace('class="avatar"', 'class="avatar ghost"')) + '<span class="tx"></span>';
+                el.querySelector('.tx').textContent = (row.country ? flagOf(row.country) + ' ' : '') + row.nick;
+            }
+
+            // Piezas nuevas al subir de nivel (en la tarjeta de nivel del final)
+            function renderUnlocks(lvB, lvA) {
+                const box = $('end-unlock');
+                const news = [];
+                for (let l = lvB + 1; l <= lvA; l++) news.push(...avNewAt(l));
+                if (!news.length) { box.classList.add('hidden'); return; }
+                const base = avParse(getProfile().avatar);
+                box.classList.remove('hidden');
+                box.innerHTML = `<div class="eu-av">${news.slice(0, 4).map(k => avatarSVG(avCode({ ...base, [k[0]]: Number(k.slice(1)) }), 40)).join('')}</div>
+                    <div class="eu-tx"><b></b><button type="button" class="text-btn"></button></div>`;
+                box.querySelector('b').textContent = t.unlockNew(news.length);
+                box.querySelector('button').textContent = t.unlockGo;
+                box.querySelector('button').addEventListener('click', () => { sfx.tap(); pfTab = news[0][0]; openProfile(); pfTab = news[0][0]; renderPf(); });
+            }
+
+            // ================= Salas privadas (1 contra 1 o hasta 8) =================
+            // Todos juegan con la misma semilla (los mismos objetos). El juego pregunta al servidor cada poco cómo va la sala.
+            let room = null;   // { code, token, mode, state, gen, seed, players, host, timer, startGen, built }
+            let rmMode = 'classic';
+            const roomErr = er => ({ bad_room: t.roomErrCode, started: t.roomErrStarted, full: t.roomErrFull, nick_invalid: t.nickInvalid }[er && er.code] || t.roomErr);
+            const roomBody = extra => { const p = getProfile(); return { room: room && room.code, token: room && room.token, nick: getNick(), avatar: p.avatar, country: p.country, code: getCode(), ...extra }; };
+            const roomLink = code => `${baseUrl()}?sala=${code}` + (lang === 'en' ? '&lang=en' : '');
+
+            function openRooms(prefill) {
+                const dlg = $('room-dialog');
+                if (room) { renderLobby(); openDialog(dlg); return; }
+                dlg.innerHTML = `<div class="rd-wrap pf-wrap">
+                    <div class="rd-top"><h2></h2><button type="button" class="icon-btn" data-rm="close">${X_ICON}</button></div>
+                    <p class="rm-intro"></p>
+                    <div class="rm-nick"><label for="rm-nick" class="pf-help"></label><input type="text" class="pf-input" id="rm-nick" maxlength="16" autocomplete="nickname"></div>
+                    <div class="rm-box">
+                        <div class="seg" role="group" id="rm-mode"><button type="button" data-rm-mode="classic"></button><button type="button" data-rm-mode="duel"></button></div>
+                        <button type="button" class="cta" id="rm-create"></button>
+                    </div>
+                    <div class="rm-box">
+                        <label for="rm-code" class="pf-help" id="rm-join-l"></label>
+                        <form class="rank-form" id="rm-join" novalidate><input type="text" id="rm-code" class="rm-code-in" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit"></button></form>
+                    </div>
+                    <div class="pf-msg err" id="rm-msg" role="status"></div>
+                </div>`;
+                dlg.querySelector('h2').textContent = t.roomsTitle;
+                dlg.querySelector('.rm-intro').textContent = t.roomsIntro;
+                dlg.querySelector('[data-rm=close]').setAttribute('aria-label', t.close);
+                dlg.querySelector('[data-rm=close]').addEventListener('click', () => dlg.close());
+                const nickBox = dlg.querySelector('.rm-nick');
+                nickBox.classList.toggle('hidden', !!getNick());
+                nickBox.querySelector('label').textContent = t.roomNickAsk;
+                $('rm-nick').placeholder = t.nickPlaceholder;
+                $$('[data-rm-mode]').forEach(b => {
+                    b.textContent = modeName(b.dataset.rmMode);
+                    b.addEventListener('click', () => { sfx.tap(); rmMode = b.dataset.rmMode; paintMode(); });
+                });
+                const paintMode = () => $$('[data-rm-mode]').forEach(b => { const on = b.dataset.rmMode === rmMode; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+                paintMode();
+                $('rm-create').textContent = t.roomCreate;
+                $('rm-join-l').textContent = t.roomJoinLabel;
+                $('rm-code').placeholder = 'ABCD';
+                if (prefill) $('rm-code').value = prefill;
+                dlg.querySelector('#rm-join button').textContent = t.roomJoin;
+                const msg = $('rm-msg');
+                const busy = on => { const x = $('rm-create'), y = dlg.querySelector('#rm-join button'); if (x) x.disabled = on; if (y) y.disabled = on; };
+                const needNick = () => {
+                    if (getNick()) return true;
+                    const v = $('rm-nick').value.trim().replace(/\s+/g, ' ');
+                    if (!NICK_RE.test(v)) { msg.textContent = t.nickInvalid; $('rm-nick').focus(); return false; }
+                    save(K.nick, v);
+                    return true;
+                };
+                $('rm-create').addEventListener('click', () => {
+                    if (!needNick()) return;
+                    msg.textContent = ''; busy(true); sfx.tap();
+                    api('room_create', '', { ...roomBody(), mode: rmMode })
+                        .then(d => enterRoom(d.room, d.token))
+                        .catch(er => { msg.textContent = roomErr(er); })
+                        .finally(() => busy(false));
+                });
+                $('rm-join').addEventListener('submit', ev => {
+                    ev.preventDefault();
+                    const c = $('rm-code').value.toUpperCase().replace(/[^A-Z]/g, '');
+                    if (c.length !== 4) { msg.textContent = t.roomErrCode; return; }
+                    if (!needNick()) return;
+                    msg.textContent = ''; busy(true); sfx.tap();
+                    api('room_join', '', { ...roomBody(), room: c })
+                        .then(d => enterRoom(d.room, d.token))
+                        .catch(er => { msg.textContent = roomErr(er); })
+                        .finally(() => busy(false));
+                });
+                openDialog(dlg);
+                if (prefill && getNick()) $('rm-join').requestSubmit ? $('rm-join').requestSubmit() : null;
+            }
+
+            function enterRoom(code, token) {
+                room = { code, token, mode: 'classic', state: 'lobby', gen: 0, seed: null, players: [], host: false, startGen: 0, built: false };
+                renderLobby();
+                roomPoll();
+            }
+
+            function roomPoll() {
+                const r = room;
+                if (!r) return;
+                clearTimeout(r.timer);
+                api('room_state', `&room=${r.code}&token=${encodeURIComponent(r.token)}`)
+                    .then(d => {
+                        if (room !== r) return;
+                        const prevGen = r.gen, prevState = r.state;
+                        Object.assign(r, { mode: d.mode, state: d.state, gen: d.gen, seed: d.seed, players: d.players, startsIn: d.starts_in });
+                        r.host = d.players.some(p => p.me && p.host);
+                        onRoomState(prevState, prevGen);
+                    })
+                    .catch(er => { if (room === r && (er.code === 'not_member' || er.code === 'bad_room')) { roomClose(); toast(t.roomErrCode); } })
+                    .finally(() => {
+                        if (room !== r) return;
+                        const quick = r.state === 'lobby' || (r.state === 'done' && !screens.end.classList.contains('hidden'));
+                        r.timer = setTimeout(roomPoll, document.hidden ? 5000 : quick ? 1500 : 2500);
+                    });
+            }
+
+            function onRoomState(prevState, prevGen) {
+                const r = room;
+                if (r.state === 'playing' && r.startGen !== r.gen && r.seed !== null) {
+                    // ¡Empieza! Cuenta atrás y a jugar todos con los mismos objetos
+                    r.startGen = r.gen;
+                    roomCountdown(Date.now() + (r.startsIn || 0) * 1000);
+                    return;
+                }
+                if (r.state === 'lobby' && prevGen && r.gen !== prevGen) {
+                    // Revancha: todos vuelven a la sala de espera
+                    r.built = false;
+                    openDialog($('room-dialog'));
+                }
+                if ($('room-dialog').open && r.state === 'lobby') renderLobby();
+                if (variant === 'room' && (!screens.game.classList.contains('hidden') || !screens.duel.classList.contains('hidden'))) renderRoomLive();
+                if (variant === 'room' && !screens.end.classList.contains('hidden')) renderRoomCard();
+            }
+
+            function renderLobby() {
+                const r = room, dlg = $('room-dialog');
+                if (!r.built) {
+                    r.built = true;
+                    dlg.innerHTML = `<div class="rd-wrap pf-wrap">
+                        <div class="rd-top"><h2></h2><button type="button" class="icon-btn" data-rm="close">${X_ICON}</button></div>
+                        <div class="rm-box rm-center"><div class="pf-help" id="rl-share"></div><div class="room-code" id="rl-code"></div>
+                            <button type="button" class="ghost-btn" id="rl-link"></button></div>
+                        <div class="rank-lines" id="rl-mode"></div>
+                        <div class="pf-help" id="rl-count"></div>
+                        <ul class="room-list" id="rl-list"></ul>
+                        <div class="pf-help rm-center" id="rl-wait"></div>
+                        <button type="button" class="cta" id="rl-start"></button>
+                        <button type="button" class="text-btn" id="rl-leave"></button>
+                    </div>`;
+                    dlg.querySelector('h2').textContent = t.roomsTitle;
+                    dlg.querySelector('[data-rm=close]').setAttribute('aria-label', t.roomLeave);
+                    dlg.querySelector('[data-rm=close]').addEventListener('click', () => dlg.close());
+                    $('rl-share').textContent = t.roomShare;
+                    $('rl-code').textContent = r.code;
+                    $('rl-link').textContent = navigator.share ? t.roomSendLink : t.roomCopyLink;
+                    $('rl-link').addEventListener('click', () => {
+                        const url = roomLink(r.code), text = t.roomShareText(r.code);
+                        if (navigator.share) navigator.share({ title: 'Guess the Mass', text, url }).catch(() => { });
+                        else copyText(text + '\n' + url, t.linkCopied);
+                    });
+                    $('rl-start').textContent = t.roomStart;
+                    $('rl-start').addEventListener('click', () => {
+                        sfx.tap();
+                        $('rl-start').disabled = true;
+                        api('room_start', '', roomBody()).then(roomPoll).catch(er => toast(roomErr(er)));
+                    });
+                    $('rl-leave').textContent = t.roomLeave;
+                    $('rl-leave').addEventListener('click', () => dlg.close());
+                }
+                $('rl-mode').innerHTML = t.roomMode(escapeHtml(modeName(r.mode)));
+                $('rl-count').textContent = t.roomPlayers(r.players.length);
+                const list = $('rl-list');
+                list.innerHTML = '';
+                r.players.forEach(p => {
+                    const li = document.createElement('li');
+                    if (p.me) li.className = 'me';
+                    li.innerHTML = avatarSVG(p.avatar, 34) + '<span class="tx"></span><span class="tag"></span>';
+                    li.querySelector('.tx').textContent = (p.country ? flagOf(p.country) + ' ' : '') + p.nick;
+                    li.querySelector('.tag').textContent = p.host ? '👑 ' + t.roomHost : p.me ? t.chartYou : '';
+                    list.appendChild(li);
+                });
+                const enough = r.players.length >= 2;
+                $('rl-start').classList.toggle('hidden', !r.host);
+                $('rl-start').disabled = !enough;
+                $('rl-wait').textContent = r.host ? (enough ? '' : t.roomNeed2) : t.roomWaitHost;
+            }
+
+            function roomCountdown(at) {
+                const r = room, dlg = $('room-dialog');
+                r.built = false;
+                dlg.innerHTML = `<div class="rd-wrap rm-center"><div class="pf-help"></div><div class="room-count" id="rc-n"></div><div class="rank-lines"></div></div>`;
+                dlg.querySelector('.pf-help').textContent = t.roomStarting;
+                dlg.querySelector('.rank-lines').innerHTML = t.roomMode(escapeHtml(modeName(r.mode)));
+                r.starting = true;
+                openDialog(dlg);
+                const tick = () => {
+                    if (room !== r) return;
+                    const left = Math.ceil((at - Date.now()) / 1000);
+                    if (left > 0) { $('rc-n').textContent = left; sfx.tick(); setTimeout(tick, Math.min(1000, at - Date.now() - (left - 1) * 1000 + 10)); return; }
+                    dlg.close();
+                    r.starting = false;
+                    startGame(r.mode, { variant: 'room', seed: r.seed });
+                };
+                tick();
+            }
+
+            // Al cerrar la sala de espera (X, Esc o «Salir») se sale de la sala
+            $('room-dialog').addEventListener('close', () => { if (room && room.state === 'lobby' && !room.starting) roomClose(true); });
+            $('room-dialog').addEventListener('click', ev => { if (ev.target === ev.currentTarget && !(room && room.starting)) ev.currentTarget.close(); });
+            $('profile-dialog').addEventListener('click', ev => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
+
+            function roomClose(tellServer) {
+                const r = room;
+                if (!r) return;
+                room = null;
+                clearTimeout(r.timer);
+                if (tellServer) api('room_leave', '', { room: r.code, token: r.token }).catch(() => { });
+                $('room-live').classList.add('hidden');
+                $('room-card').classList.add('hidden');
+                const dlg = $('room-dialog');
+                if (dlg.open) dlg.close();
+            }
+
+            // Marcador en directo durante la partida
+            function renderRoomLive() {
+                const box = $('room-live');
+                if (variant !== 'room' || !room) { box.classList.add('hidden'); return; }
+                const hud = scr().querySelector('.hud');
+                if (box.previousElementSibling !== hud) hud.after(box);
+                box.classList.remove('hidden');
+                const ps = room.players.map(p => p.me ? { ...p, score, progress: history.length } : p).sort((a, b) => b.score - a.score);
+                box.innerHTML = '';
+                ps.forEach(p => {
+                    const s = document.createElement('span');
+                    if (p.me) s.className = 'me';
+                    if (p.away && !p.finished) s.classList.add('away');
+                    s.innerHTML = avatarSVG(p.avatar, 22) + '<i></i>';
+                    s.querySelector('i').textContent = `${p.nick} · ${fmtNum(p.score)}` + (p.finished ? ' ✓' : ` (${p.progress}/${ROUNDS})`);
+                    box.appendChild(s);
+                });
+            }
+
+            const answersOf = () => history.map(h => mode === 'duel'
+                ? { a: ITEMS.indexOf(h.pair.a), b: ITEMS.indexOf(h.pair.b), t: h.t }
+                : { i: ITEMS.indexOf(h.it), g: h.guess });
+
+            function roomRoundDone() {
+                if (variant !== 'room' || !room) return;
+                api('room_progress', '', { room: room.code, token: room.token, round: history.length, score }).catch(() => { });
+                renderRoomLive();
+            }
+
+            function roomFinish() {
+                const r = room;
+                if (!r) return;
+                const p = r.players.find(x => x.me);
+                if (p) Object.assign(p, { score, progress: ROUNDS, finished: true });
+                api('room_finish', '', { room: r.code, token: r.token, answers: answersOf(), code: getCode() })
+                    .then(roomPoll).catch(() => { });
+            }
+
+            // Resultados de la sala en la pantalla final
+            function renderRoomCard() {
+                const card = $('room-card');
+                if (variant !== 'room' || !room) { card.classList.add('hidden'); return; }
+                const r = room;
+                card.classList.remove('hidden');
+                const ps = r.players.slice().sort((a, b) => b.score - a.score);
+                const done = r.state === 'done';
+                let head = t.roomResults;
+                if (done && ps.length) {
+                    const top = ps.filter(p => p.score === ps[0].score);
+                    head = top.length > 1 ? t.roomTie : top[0].me ? t.roomYouWin : t.roomWinner(top[0].nick);
+                }
+                card.innerHTML = `<div class="rank-big rm-head"></div><ul class="room-list"></ul><div class="pf-help rm-wait"></div><div class="rm-actions"></div>`;
+                card.querySelector('.rm-head').textContent = (done ? '🏆 ' : '') + head;
+                const ul = card.querySelector('ul');
+                ps.forEach((p, i) => {
+                    const li = document.createElement('li');
+                    if (p.me) li.className = 'me';
+                    li.innerHTML = `<span class="pos"></span>${avatarSVG(p.avatar, 30)}<span class="tx"></span><span class="sc"></span>`;
+                    li.querySelector('.pos').textContent = i + 1;
+                    li.querySelector('.tx').textContent = (p.country ? flagOf(p.country) + ' ' : '') + p.nick;
+                    li.querySelector('.sc').innerHTML = p.finished ? fmtNum(p.score) : `<small>${escapeHtml(p.away ? t.roomLeft : t.roomPlaying(p.progress))}</small> ${fmtNum(p.score)}`;
+                    ul.appendChild(li);
+                });
+                const acts = card.querySelector('.rm-actions');
+                if (r.host) {
+                    acts.innerHTML = `<button type="button" class="cta" data-ra="${r.mode}"></button><button type="button" class="text-btn" data-ra="${r.mode === 'duel' ? 'classic' : 'duel'}"></button>`;
+                    acts.children[0].textContent = t.roomAgain;
+                    acts.children[1].textContent = t.roomAgainOther(modeName(r.mode === 'duel' ? 'classic' : 'duel'));
+                    acts.querySelectorAll('[data-ra]').forEach(b => b.addEventListener('click', () => {
+                        sfx.tap();
+                        acts.querySelectorAll('button').forEach(x => x.disabled = true);
+                        api('room_again', '', { room: r.code, token: r.token, mode: b.dataset.ra }).then(roomPoll).catch(er => toast(roomErr(er)));
+                    }));
+                    if (!done) card.querySelector('.rm-wait').textContent = t.roomWaitOthers;
+                } else card.querySelector('.rm-wait').textContent = done ? t.roomWaitAgain : t.roomWaitOthers;
+                const leave = document.createElement('button');
+                leave.type = 'button'; leave.className = 'text-btn'; leave.textContent = t.roomLeave;
+                leave.addEventListener('click', () => { roomClose(true); show('home'); });
+                acts.appendChild(leave);
+            }
+
             function submitScore() {
                 const e = endInfo;
                 if (!e || e.rank === 'sending' || (e.rank && e.rank.ok)) return;
-                const answers = history.map(h => mode === 'duel'
-                    ? { a: ITEMS.indexOf(h.pair.a), b: ITEMS.indexOf(h.pair.b), t: h.t }
-                    : { i: ITEMS.indexOf(h.it), g: h.guess });
+                const answers = answersOf();
                 e.rank = 'sending';
                 renderRank();
-                const nick = getNick();
-                api('submit', '', { mode, variant, day: variant === 'daily' ? ymdDash() : null, nick, answers })
-                    .then(d => { d.anon = !nick; liveAt = 0; if (endInfo === e) { e.rank = d; renderRank(); } })
+                const nick = getNick(), code = getCode();
+                api('submit', '', { mode, variant, day: variant === 'daily' ? ymdDash() : null, nick, country: getProfile().country, code, answers })
+                    .then(d => {
+                        d.anon = !nick && !d.player; liveAt = 0; sideAt = 0;
+                        if (d.player) applyPlayer(d.player);
+                        if (endInfo === e) { e.rank = d; renderRank(); if (variant === 'daily') loadDayChart(e); }
+                    })
                     .catch(() => { if (endInfo === e) { e.rank = 'error'; renderRank(); } });
             }
 
@@ -2817,6 +3899,7 @@
                 const card = $('rank-card');
                 const e = endInfo;
                 if (!e) return;
+                if (variant === 'room') { card.classList.add('hidden'); return; }
                 card.classList.remove('hidden');
                 const nick = getNick();
                 const r = e.rank;
@@ -2843,9 +3926,29 @@
                         ev.preventDefault();
                         const v = inp.value.trim().replace(/\s+/g, ' ');
                         if (!NICK_RE.test(v)) { card.querySelector('.rank-err').textContent = t.nickInvalid; inp.focus(); return; }
+                        sfx.tap();
+                        if (ONLINE && !getCode() && !e.noAccount) {
+                            // Se crea la cuenta con ese apodo (la experiencia de esta partida la suma después el servidor)
+                            const btn = card.querySelector('button[type=submit]');
+                            btn.disabled = true;
+                            createAccount(v, getXp() - (okR && r.anon ? gameXp : 0))
+                                .then(() => {
+                                    e.editNick = false;
+                                    if (okR && r.anon && r.id) api('claim', '', { id: r.id, token: r.token, code: getCode() }).then(() => { r.anon = false; }).catch(() => { }).finally(() => { if (endInfo === e) renderRank(); });
+                                    if (okR) renderRank(); else { e.rank = null; submitScore(); }
+                                    toast(t.accReady);
+                                })
+                                .catch(er => {
+                                    btn.disabled = false;
+                                    if (er.code === 'nick_taken') { card.querySelector('.rank-err').textContent = t.pfNickTaken; inp.focus(); return; }
+                                    // Sin conexión con el servidor de cuentas: se guarda solo el apodo, como antes
+                                    e.noAccount = true;
+                                    card.querySelector('form').requestSubmit();
+                                });
+                            return;
+                        }
                         save(K.nick, v);
                         e.editNick = false;
-                        sfx.tap();
                         if (okR && r.anon && r.id) {
                             // La partida ya estaba guardada sin nombre: se le pone el apodo, sin contarla dos veces
                             api('claim', '', { id: r.id, token: r.token, nick: v }).then(() => { r.anon = false; }).catch(() => { }).finally(() => { if (endInfo === e) renderRank(); });
@@ -2861,33 +3964,143 @@
                 else head = null;
                 card.innerHTML = (head ? `<div class="rank-head">${head}</div>` : resultHead()) + `
                     <div class="rank-links"><span class="rank-muted"></span><span><button type="button" class="text-btn" data-rk="nick"></button> · <button type="button" class="text-btn" data-rk="see"></button></span></div>`;
-                card.querySelector('.rank-muted').textContent = t.rankAs(nick);
-                card.querySelector('[data-rk=nick]').textContent = t.changeNick;
+                card.querySelector('.rank-muted').innerHTML = `<span class="rank-me">${avatarSVG(getProfile().avatar, 24)}<span></span></span>`;
+                card.querySelector('.rank-me span').textContent = t.rankAs(nick);
+                card.querySelector('[data-rk=nick]').textContent = getCode() ? t.profileTitle : t.changeNick;
                 card.querySelector('[data-rk=see]').textContent = t.seeRank;
                 card.querySelectorAll('[data-rk]').forEach(b => b.addEventListener('click', () => {
                     const k = b.dataset.rk;
                     if (k === 'retry') { e.rank = null; submitScore(); }
-                    else if (k === 'nick') { e.editNick = true; renderRank(); card.querySelector('input').focus(); }
+                    else if (k === 'nick') { if (getCode()) { openProfile(); return; } e.editNick = true; renderRank(); card.querySelector('input').focus(); }
                     else openRanking(mode, variant === 'daily' ? 'daily' : 'all');
                 }));
             }
 
-            let rdMode = 'classic', rdScope = 'all', rdReq = 0;
+            // ---------- Gráficas del reto del día ----------
+            const DC_BAR = '#72AB1C', DC_YOU = '#FF4FA3';  // validados para daltónicos sobre el fondo oscuro
+            function loadDayChart(e) {
+                const box = $('day-chart');
+                box.classList.add('hidden');
+                api('dailystats', `&mode=${mode}&day=${ymdDash()}`)
+                    .then(d => { if (endInfo === e) { e.dayStats = d; renderDayChart(); } })
+                    .catch(() => { });
+            }
+            function renderDayChart() {
+                const box = $('day-chart');
+                const e = endInfo, d = e && e.dayStats;
+                if (!d || variant !== 'daily' || !d.n) { box.classList.add('hidden'); return; }
+                box.classList.remove('hidden');
+                const NS = 'http://www.w3.org/2000/svg';
+                const W = 320, H = 110, B = d.buckets, step = 10000 / B.length;
+                const max = Math.max(1, ...B), bw = W / B.length;
+                const youBin = Math.min(B.length - 1, Math.floor(score / step));
+                const y = v => H - v / max * (H - 14);
+                let bars = '';
+                B.forEach((v, i) => {
+                    if (!v) return;
+                    const x = i * bw + 1, w = bw - 2, top = y(v), r = Math.min(4, w / 2, H - top);
+                    bars += `<path d="M${x},${H}V${top + r}q0,-${r} ${r},-${r}h${w - 2 * r}q${r},0 ${r},${r}V${H}Z" fill="${i === youBin ? DC_YOU : DC_BAR}"/>`;
+                });
+                const yx = youBin * bw + bw / 2, ay = y(B[youBin] || 0);
+                const ax = Math.min(W, Math.max(0, d.avg / 10000 * W));
+                box.innerHTML = `<h3></h3><div class="dc-sum" id="dc-sum1"></div>
+                    <svg viewBox="-4 -16 ${W + 8} ${H + 32}" role="img" id="dc-hist">
+                        <line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="rgba(255,255,255,.18)"/>
+                        <line x1="${ax}" x2="${ax}" y1="0" y2="${H}" stroke="#F5F3FF" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/>
+                        <text x="${ax}" y="-6" text-anchor="${ax > W - 40 ? 'end' : ax < 40 ? 'start' : 'middle'}" id="dc-avg-l"></text>
+                        ${bars}
+                        <text class="you" x="${yx}" y="${ay - 6}" text-anchor="middle"></text>
+                        <text x="0" y="${H + 14}">0</text><text x="${W / 2}" y="${H + 14}" text-anchor="middle">${fmtNum(5000)}</text><text x="${W}" y="${H + 14}" text-anchor="end">${fmtNum(10000)}</text>
+                        <rect x="0" y="0" width="${W}" height="${H}" fill="transparent" data-hit="1"/>
+                    </svg>
+                    <div class="dc-sep"></div><h3 id="dc-days-title"></h3><div class="dc-sum" id="dc-sum2"></div><div id="dc-days"></div>`;
+                box.querySelector('h3').textContent = t.chartTitle;
+                box.querySelector('text.you').textContent = t.chartYou;
+                $('dc-avg-l').textContent = t.chartAvgShort;
+                const hist = $('dc-hist');
+                hist.setAttribute('aria-label', `${t.chartTitle}. ${t.chartPeople(d.n)}. ${t.chartAvg(fmtNum(d.avg))}. ${t.chartYou}: ${fmtNum(score)}`);
+                const sum1 = $('dc-sum1');
+                const sumText = () => { sum1.innerHTML = `${escapeHtml(t.chartPeople(fmtNum(d.n)))} · <b>${escapeHtml(t.chartAvg(fmtNum(d.avg)))}</b> · ${escapeHtml(t.chartYou)}: <b>${fmtNum(score)}</b>`; };
+                sumText();
+                const pick = ev => {
+                    const r = hist.getBoundingClientRect();
+                    const i = Math.max(0, Math.min(B.length - 1, Math.floor((ev.clientX - r.left) / r.width * B.length)));
+                    sum1.textContent = t.chartBin(fmtNum(i * step), fmtNum((i + 1) * step - 1), B[i]);
+                };
+                hist.addEventListener('pointermove', pick);
+                hist.addEventListener('pointerdown', pick);
+                hist.addEventListener('pointerleave', sumText);
+
+                // Media de cada día
+                $('dc-days-title').textContent = t.chartDays;
+                const days = (d.days || []).filter(x => x.n > 0);
+                const out = $('dc-days'), sum2 = $('dc-sum2');
+                if (days.length < 2) { sum2.textContent = t.chartFew; return; }
+                const vals = days.map(x => x.avg);
+                let lo = Math.min(...vals), hi = Math.max(...vals);
+                const pad = Math.max(300, (hi - lo) * .15); lo = Math.max(0, lo - pad); hi = Math.min(10000, hi + pad);
+                const LH = 90, px = i => days.length === 1 ? W / 2 : i / (days.length - 1) * W, py = v => LH - (v - lo) / (hi - lo) * LH;
+                const pts = days.map((x, i) => `${px(i).toFixed(1)},${py(x.avg).toFixed(1)}`).join(' ');
+                const shortDay = s => { const [, mm, dd] = s.split('-'); return `${Number(dd)}/${Number(mm)}`; };
+                const last = days.length - 1;
+                out.innerHTML = `<svg viewBox="-4 -10 ${W + 8} ${LH + 26}" role="img" id="dc-line">
+                        <line x1="0" x2="${W}" y1="${LH}" y2="${LH}" stroke="rgba(255,255,255,.18)"/>
+                        <text x="0" y="-2">${fmtNum(Math.round(hi))}</text><text x="0" y="${LH - 3}">${fmtNum(Math.round(lo))}</text>
+                        <polyline points="${pts}" fill="none" stroke="${DC_BAR}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                        <circle cx="${px(last)}" cy="${py(days[last].avg)}" r="4" fill="${DC_BAR}" stroke="#1A1533" stroke-width="2"/>
+                        <line id="dc-cross" x1="0" x2="0" y1="0" y2="${LH}" stroke="#F5F3FF" stroke-width="1" opacity="0"/>
+                        <circle id="dc-dot" r="4" fill="${DC_BAR}" stroke="#1A1533" stroke-width="2" opacity="0"/>
+                        <text x="0" y="${LH + 14}">${shortDay(days[0].day)}</text><text x="${W}" y="${LH + 14}" text-anchor="end">${shortDay(days[last].day)}</text>
+                        <rect x="0" y="0" width="${W}" height="${LH}" fill="transparent"/>
+                    </svg>
+                    <details><summary></summary><table><thead><tr><th></th><th></th><th></th></tr></thead><tbody></tbody></table></details>`;
+                const line = $('dc-line');
+                line.setAttribute('aria-label', t.chartDays);
+                const daySum = i => t.chartDay(shortDay(days[i].day), fmtNum(days[i].avg), days[i].n);
+                sum2.textContent = daySum(last);
+                const cross = $('dc-cross'), dot = $('dc-dot');
+                const pickDay = ev => {
+                    const r = line.getBoundingClientRect();
+                    const i = Math.max(0, Math.min(last, Math.round((ev.clientX - r.left) / r.width * last)));
+                    cross.setAttribute('x1', px(i)); cross.setAttribute('x2', px(i)); cross.setAttribute('opacity', '.5');
+                    dot.setAttribute('cx', px(i)); dot.setAttribute('cy', py(days[i].avg)); dot.setAttribute('opacity', '1');
+                    sum2.textContent = daySum(i);
+                };
+                line.addEventListener('pointermove', pickDay);
+                line.addEventListener('pointerdown', pickDay);
+                line.addEventListener('pointerleave', () => { cross.setAttribute('opacity', '0'); dot.setAttribute('opacity', '0'); sum2.textContent = daySum(last); });
+                out.querySelector('summary').textContent = t.chartTable;
+                const ths = out.querySelectorAll('th');
+                ths[0].textContent = t.chartColDay; ths[1].textContent = t.chartColAvg; ths[2].textContent = t.chartColN;
+                const tb = out.querySelector('tbody');
+                days.slice().reverse().forEach(x => {
+                    const tr = document.createElement('tr');
+                    [shortDay(x.day), fmtNum(x.avg), fmtNum(x.n)].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+                    tb.appendChild(tr);
+                });
+            }
+
+            let rdMode = 'classic', rdScope = 'all', rdWhere = 'world', rdReq = 0;
             function openRanking(m, sc) {
-                rdMode = m; rdScope = m === 'duel' ? 'all' : sc;
+                rdMode = m; rdScope = sc;
                 const dlg = $('rank-dialog');
                 if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
                 loadRanking();
             }
             function loadRanking() {
                 $$('[data-rd-mode]').forEach(b => { const on = b.dataset.rdMode === rdMode; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
-                $$('[data-rd-scope]').forEach(b => { const on = b.dataset.rdScope === rdScope; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); b.disabled = rdMode === 'duel' && b.dataset.rdScope === 'daily'; });
+                $$('[data-rd-scope]').forEach(b => { const on = b.dataset.rdScope === rdScope; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+                const myCountry = getProfile().country;
+                if (!myCountry) rdWhere = 'world';
+                $('rd-where').classList.toggle('hidden', !myCountry);
+                $('rd-country').textContent = myCountry ? `${flagOf(myCountry)} ${countryName(myCountry)}` : '';
+                $$('[data-rd-where]').forEach(b => { const on = b.dataset.rdWhere === rdWhere; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
                 const list = $('rd-list'), foot = $('rd-foot');
                 const msg = txt => { list.innerHTML = '<li class="rd-msg"></li>'; list.firstChild.textContent = txt; };
                 msg(t.rankLoading);
-                foot.textContent = rdMode === 'duel' ? t.rankDailyNote : '';
+                foot.textContent = '';
                 const req = ++rdReq;
-                api('top', `&mode=${rdMode}&scope=${rdScope}` + (rdScope === 'daily' ? `&day=${ymdDash()}` : ''))
+                api('top', `&mode=${rdMode}&scope=${rdScope}` + (rdScope === 'daily' ? `&day=${ymdDash()}` : '') + (rdWhere === 'country' ? `&country=${myCountry}` : ''))
                     .then(d => {
                         if (req !== rdReq) return;
                         if (!d.top.length) return msg(t.rankEmpty);
@@ -2898,16 +4111,17 @@
                             if (me && row.nick.toLowerCase() === me) li.className = 'me';
                             li.innerHTML = '<span class="pos"></span><span class="nm"></span><span class="sc"></span>';
                             li.querySelector('.pos').textContent = i + 1;
-                            li.querySelector('.nm').textContent = row.nick;
+                            rankName(li.querySelector('.nm'), row);
                             li.querySelector('.sc').textContent = fmtNum(row.score);
                             list.appendChild(li);
                         });
-                        foot.textContent = (rdMode === 'duel' ? t.rankDailyNote + ' ' : '') + t.rankGames(fmtNum(d.games));
+                        foot.textContent = t.rankGames(fmtNum(d.games));
                     })
                     .catch(() => { if (req === rdReq) msg(t.rankError); });
             }
-            $$('[data-rd-mode]').forEach(b => b.addEventListener('click', () => { rdMode = b.dataset.rdMode; if (rdMode === 'duel') rdScope = 'all'; loadRanking(); }));
+            $$('[data-rd-mode]').forEach(b => b.addEventListener('click', () => { rdMode = b.dataset.rdMode; loadRanking(); }));
             $$('[data-rd-scope]').forEach(b => b.addEventListener('click', () => { rdScope = b.dataset.rdScope; loadRanking(); }));
+            $$('[data-rd-where]').forEach(b => b.addEventListener('click', () => { rdWhere = b.dataset.rdWhere; loadRanking(); }));
             $('rd-close').addEventListener('click', () => $('rank-dialog').close());
             $('rank-dialog').addEventListener('click', ev => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
             $('btn-rank-home').addEventListener('click', () => { sfx.tap(); openRanking(load(K.lastMode, 'classic') === 'duel' ? 'duel' : 'classic', 'all'); });
@@ -2933,11 +4147,25 @@
                 else copyText(text + '\n' + url, t.linkCopied);
             });
 
+            $('btn-profile').addEventListener('click', () => { sfx.tap(); openProfile(); });
+            $('btn-rooms').addEventListener('click', () => { sfx.tap(); openRooms(); });
+
             // ---------- Arranque ----------
             const savedUnits = load(K.units, null);
             if (SYSTEMS[savedUnits]) { units = savedUnits; unitsSaved = true; }
             setLang(detectLang(), false);
             show('home');
+            if (ONLINE) {
+                ensureAccount();
+                // Invitación a una sala: ?sala=ABCD
+                const sala = (params.get('sala') || '').toUpperCase().replace(/[^A-Z]/g, '');
+                if (sala.length === 4) {
+                    const q = new URLSearchParams(location.search);
+                    q.delete('sala');
+                    window.history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+                    openRooms(sala);
+                }
+            }
         })();
     </script>
 </body>

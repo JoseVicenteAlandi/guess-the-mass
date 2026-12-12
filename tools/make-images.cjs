@@ -9,8 +9,8 @@ const { chromium } = require('playwright');
 const OUT = path.resolve(__dirname, '..', 'assets');
 
 const TEXT = {
-    es: { h: '¿Cuánto pesa?', sub: 'Adivina el peso de 140 animales y cosas', range: 'del mosquito a la ballena azul', cta: 'Juega gratis', tag: '10 rondas · reto diario · ranking' },
-    en: { h: 'How heavy is it?', sub: 'Guess the weight of 140 animals and things', range: 'from a mosquito to a blue whale', cta: 'Play for free', tag: '10 rounds · daily challenge · leaderboard' },
+    es: { h: '¿Cuánto pesa?', sub: 'Adivina el peso de más de 300 animales y cosas', range: 'del mosquito a la ballena azul', cta: 'Juega gratis', tag: '10 rondas · reto diario · ranking' },
+    en: { h: 'How heavy is it?', sub: 'Guess the weight of 300+ animals and things', range: 'from a mosquito to a blue whale', cta: 'Play for free', tag: '10 rounds · daily challenge · leaderboard' },
 };
 
 const LOGO = '<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 18v64M28 82h44M18 34h64M28 34l-11 26a11 11 0 0 0 22 0zM72 34l-11 26a11 11 0 0 0 22 0z" fill="none" stroke="#0E0B1F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';

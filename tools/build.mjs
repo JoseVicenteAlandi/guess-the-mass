@@ -21,7 +21,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const OWNER = { name: 'Jose Vicente Alandi Belenguer', nif: '03152322B', email: 'contacto@guessthemass.com', place: 'Valencia, España' };
 // Cuenta de AdSense (verificación y ads.txt). El código de anuncios aún no se carga.
 const ADSENSE = 'ca-pub-6782286935863094';
-const LEGAL_DATE = { es: '11 de diciembre de 2026', en: 'December 11, 2026' };
+const LEGAL_DATE = { es: '12 de diciembre de 2026', en: 'December 12, 2026' };
 const HAS_LEGAL = !!(OWNER.name && OWNER.email);
 const LEGAL_URL = { privacy: { es: '/es/privacidad/', en: '/en/privacy/' }, notice: { es: '/es/aviso-legal/', en: '/en/legal-notice/' } };
 
@@ -46,12 +46,12 @@ const L = {
     es: {
         locale: 'es-ES', ogLocale: 'es_ES',
         gameTitle: '¿Cuánto pesa? Juego de adivinar el peso · Guess the Mass',
-        gameDesc: 'Juego gratis online: adivina cuánto pesan 140 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.',
+        gameDesc: 'Juego gratis online: adivina cuánto pesan más de 300 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.',
         hub: '/es/cuanto-pesa/', game: '/es/',
-        hubTitle: 'Tabla de pesos: cuánto pesan 140 animales y cosas · Guess the Mass',
+        hubTitle: 'Tabla de pesos: cuánto pesan más de 300 animales y cosas · Guess the Mass',
         hubH1: 'Tabla de pesos: ¿cuánto pesa cada cosa?',
-        hubDesc: 'Cuánto pesan 140 animales, alimentos, objetos y vehículos, ordenados de más ligero a más pesado: del mosquito a la ballena azul, en kilos y en libras.',
-        hubIntro: 'Pesos medios aproximados de los 140 animales y objetos del juego, ordenados de más ligero a más pesado. Pulsa en cualquiera para ver su peso en kilos y en libras, comparaciones y un dato curioso.',
+        hubDesc: 'Cuánto pesan más de 300 animales, alimentos, objetos y vehículos, ordenados de más ligero a más pesado: del mosquito a la ballena azul, en kilos y en libras.',
+        hubIntro: 'Pesos medios aproximados de los más de 300 animales y objetos del juego, ordenados de más ligero a más pesado. Pulsa en cualquiera para ver su peso en kilos y en libras, comparaciones y un dato curioso.',
         itemTitle: (n, w) => `${n}: ¿cuánto pesa? (${w}) · Guess the Mass`,
         itemH1: n => `${n}: ¿cuánto pesa?`,
         itemDesc: (n, w, wi, d) => `${n}: peso medio aproximado de ${w} (${wi}). ${d}. Compáralo con otros pesos y pon a prueba tu ojo.`,
@@ -59,7 +59,7 @@ const L = {
         ref: 'Referencia', fact: 'Dato curioso',
         sentence: (w, wi) => `El peso medio de referencia es de <strong>${w}</strong>, es decir, unas <strong>${wi}</strong>. Es un valor aproximado: cada ejemplar o modelo concreto puede pesar algo más o algo menos.`,
         idea: 'Para hacerte una idea', near: 'Pesos parecidos', lighter: 'Más ligero', heavier: 'Más pesado',
-        ctaH: '¿Sabrías adivinarlo sin mirar?', ctaP: 'Pon a prueba tu ojo con 140 animales y objetos en 10 rondas. Es gratis y no hace falta registrarse.',
+        ctaH: '¿Sabrías adivinarlo sin mirar?', ctaP: 'Pon a prueba tu ojo con más de 300 animales y objetos en 10 rondas. Es gratis y no hace falta registrarse.',
         play: 'Jugar gratis', fullTable: 'Ver la tabla de pesos completa', home: 'Guess the Mass', crumbHub: '¿Cuánto pesa?',
         ranges: [[0, 1, 'Menos de 1 gramo'], [1, 1000, 'De 1 gramo a 1 kilo'], [1000, 1e5, 'De 1 a 100 kilos'], [1e5, 1e6, 'De 100 kilos a 1 tonelada'], [1e6, Infinity, 'Más de 1 tonelada']],
         nf: 'Página no encontrada', nfP: 'Esta página no existe, pero el juego sí.',
@@ -84,12 +84,12 @@ const L = {
     en: {
         locale: 'en-US', ogLocale: 'en_US',
         gameTitle: 'Guess the Weight Game: How Heavy Is It? · Guess the Mass',
-        gameDesc: 'Free online game: guess how much 140 animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.',
+        gameDesc: 'Free online game: guess how much 300+ animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.',
         hub: '/en/how-much-does-it-weigh/', game: '/en/',
-        hubTitle: 'Weight Chart: How Much 140 Animals and Things Weigh · Guess the Mass',
+        hubTitle: 'Weight Chart: How Much 300+ Animals and Things Weigh · Guess the Mass',
         hubH1: 'Weight chart: how much does everything weigh?',
-        hubDesc: 'How much 140 animals, foods, objects and vehicles weigh, from lightest to heaviest: from a mosquito to a blue whale, in pounds and kilograms.',
-        hubIntro: 'Approximate average weights of the 140 animals and objects in the game, from lightest to heaviest. Tap any of them to see its weight in pounds and kilograms, comparisons and a fun fact.',
+        hubDesc: 'How much 300+ animals, foods, objects and vehicles weigh, from lightest to heaviest: from a mosquito to a blue whale, in pounds and kilograms.',
+        hubIntro: 'Approximate average weights of the 300+ animals and objects in the game, from lightest to heaviest. Tap any of them to see its weight in pounds and kilograms, comparisons and a fun fact.',
         itemTitle: (n, w) => `${n}: How Much Does It Weigh? (${w}) · Guess the Mass`,
         itemH1: n => `${n}: how much does it weigh?`,
         itemDesc: (n, w, wi, d) => `${n}: average weight of about ${w} (${wi}). ${d}. Compare it with similar weights and test your eye.`,
@@ -97,7 +97,7 @@ const L = {
         ref: 'Reference', fact: 'Fun fact',
         sentence: (w, wi) => `The reference average weight is <strong>${w}</strong>, which is about <strong>${wi}</strong>. It is an approximate value: any particular animal or model may weigh a little more or a little less.`,
         idea: 'To put it in perspective', near: 'Similar weights', lighter: 'Lighter', heavier: 'Heavier',
-        ctaH: 'Could you have guessed it?', ctaP: 'Test your eye with 140 animals and objects over 10 rounds. It is free and there is no sign-up.',
+        ctaH: 'Could you have guessed it?', ctaP: 'Test your eye with 300+ animals and objects over 10 rounds. It is free and there is no sign-up.',
         play: 'Play for free', fullTable: 'See the full weight chart', home: 'Guess the Mass', crumbHub: 'How much does it weigh?',
         ranges: [[0, 1, 'Under 1 gram'], [1, 1000, '1 gram to 1 kilogram (2.2 lb)'], [1000, 1e5, '1 to 100 kg (2.2 to 220 lb)'], [1e5, 1e6, '100 kg to 1 tonne (220 to 2,205 lb)'], [1e6, Infinity, 'Over 1 tonne']],
         nf: 'Page not found', nfP: 'This page does not exist, but the game does.',
@@ -482,23 +482,25 @@ const LEGAL_TEXT = {
             desc: 'Qué datos usa Guess the Mass, para qué, cuánto tiempo y cómo ejercer tus derechos. Información sobre cookies y almacenamiento local.',
             body: o => `
             <p class="updated">Última actualización: ${LEGAL_DATE.es}</p>
-            <p>Guess the Mass es un juego gratuito que funciona sin registro. Intentamos usar los mínimos datos posibles. Aquí te explicamos cuáles son y qué hacemos con ellos.</p>
+            <p>Guess the Mass es un juego gratuito que funciona sin registro (la cuenta es opcional y no pide email ni contraseña). Intentamos usar los mínimos datos posibles. Aquí te explicamos cuáles son y qué hacemos con ellos.</p>
             <h2>1. Responsable</h2>
             <p>${esc(o.name)}${o.nif ? ` (NIF ${esc(o.nif)})` : ''}${o.place ? `, ${esc(o.place)}` : ''}. Contacto: <a href="mailto:${esc(o.email)}">${esc(o.email)}</a>.</p>
             <h2>2. Qué datos tratamos</h2>
             <ul>
                 <li><strong>En tu navegador.</strong> Tus récords, tu progreso, tus ajustes (idioma, unidades, sonido) y tu apodo se guardan solo en tu dispositivo, en el almacenamiento local del navegador. No los recibimos salvo lo que se indica en el punto siguiente.</li>
-                <li><strong>Ranking.</strong> Al terminar una partida se envían al servidor la puntuación, el modo de juego, la fecha y, si lo escribes, tu apodo. Para evitar trampas y contar cuántas personas juegan cada día, se guarda un código calculado a partir de tu dirección IP con una clave secreta (un «hash»): no se guarda la IP y no se puede recuperar a partir de ese código.</li>
+                <li><strong>Cuenta (opcional).</strong> Si te pones un apodo se crea una cuenta con ese apodo, tu país (si lo eliges), tu avatar y tu experiencia. Para entrar se usa un código de cuenta que solo tienes tú: en el servidor no se guarda el código, sino una huella cifrada de él.</li>
+                <li><strong>Salas privadas.</strong> Si juegas con amigos, mientras dura la sala se guardan tu apodo, avatar, país y puntos de esa sala. Las salas se borran solas a las 24 horas sin actividad.</li>
+                <li><strong>Ranking.</strong> Al terminar una partida se envían al servidor la puntuación, el modo de juego, la fecha, tu país si lo has elegido y, si lo tienes, tu apodo o tu cuenta. Para evitar trampas y contar cuántas personas juegan cada día, se guarda un código calculado a partir de tu dirección IP con una clave secreta (un «hash»): no se guarda la IP y no se puede recuperar a partir de ese código.</li>
                 <li><strong>Datos técnicos.</strong> Los proveedores que alojan la web y el ranking registran, como cualquier servidor, datos técnicos de las visitas (dirección IP, navegador, página pedida) para servir la web y protegerla de ataques.</li>
             </ul>
             <p>No pedimos tu nombre real, tu email ni ningún otro dato personal. Te recomendamos no usar tu nombre real como apodo.</p>
             <h2>3. Para qué y con qué base legal</h2>
             <ul>
-                <li>Mostrar el ranking y tu posición: para darte el servicio que usas al jugar.</li>
+                <li>Mostrar el ranking (mundial y por países) y tu posición, guardar tu cuenta y avatar, y hacer funcionar las salas privadas: para darte el servicio que usas al jugar.</li>
                 <li>Evitar trampas y abusos, y saber cuántas personas juegan: nuestro interés legítimo en que el ranking sea justo y la web funcione.</li>
             </ul>
             <h2>4. Cuánto tiempo</h2>
-            <p>Las puntuaciones del ranking se guardan mientras el ranking exista, salvo que pidas que se borren. Los datos de tu navegador se quedan en tu dispositivo hasta que los borres (por ejemplo, borrando los datos del sitio en tu navegador). Los registros técnicos de los proveedores se borran según sus propios plazos, normalmente en pocos días o semanas.</p>
+            <p>Las puntuaciones del ranking y las cuentas se guardan mientras el juego exista, salvo que pidas que se borren. Las salas privadas se borran a las 24 horas sin actividad. Los datos de tu navegador se quedan en tu dispositivo hasta que los borres (por ejemplo, borrando los datos del sitio en tu navegador). Los registros técnicos de los proveedores se borran según sus propios plazos, normalmente en pocos días o semanas.</p>
             <h2>5. Con quién se comparten</h2>
             <p>No vendemos ni cedemos tus datos. Solo los tratan, por nuestra cuenta, los proveedores que hacen funcionar la web:</p>
             <ul>
@@ -506,7 +508,7 @@ const LEGAL_TEXT = {
                 <li><strong>Hostinger</strong> (servidor y base de datos del ranking), con servidores en la Unión Europea.</li>
             </ul>
             <h2>6. Tus derechos</h2>
-            <p>Puedes pedir acceder a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo o llevártelos escribiendo a <a href="mailto:${esc(o.email)}">${esc(o.email)}</a>. Para localizar tus puntuaciones, dinos tu apodo y la fecha aproximada de las partidas. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
+            <p>Puedes pedir acceder a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo o llevártelos escribiendo a <a href="mailto:${esc(o.email)}">${esc(o.email)}</a>. Para localizar tus datos, dinos tu apodo y la fecha aproximada de las partidas. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
             <h2>7. Cookies y almacenamiento local</h2>
             <p>Ahora mismo Guess the Mass <strong>no usa cookies de publicidad ni de analítica</strong>, ni propias ni de terceros. Por eso no te mostramos ningún aviso para aceptarlas.</p>
             <p>Sí usa el almacenamiento local del navegador para que el juego funcione y recuerde tu progreso. Es estrictamente necesario para el servicio que pides, así que no requiere consentimiento:</p>
@@ -516,6 +518,7 @@ const LEGAL_TEXT = {
                     <tr><td><code>cuantoPesa.best</code>, <code>bestDuel</code>, <code>stats</code>, <code>xp</code>, <code>streak</code>, <code>daily</code>, <code>curve</code></td><td>Tus récords, estadísticas, nivel, racha y reto del día</td><td>Hasta que los borres</td></tr>
                     <tr><td><code>cuantoPesa.lang</code>, <code>units</code>, <code>sound</code>, <code>lastMode</code></td><td>Tus ajustes: idioma, unidades, sonido y último modo jugado</td><td>Hasta que los borres</td></tr>
                     <tr><td><code>cuantoPesa.nick</code></td><td>El apodo que usas en el ranking</td><td>Hasta que lo borres</td></tr>
+                    <tr><td><code>cuantoPesa.profile</code>, <code>acct</code>, <code>acctTry</code></td><td>Tu avatar, tu país y el código de tu cuenta, para que sigas conectado</td><td>Hasta que los borres o cierres sesión</td></tr>
                 </tbody>
             </table>
             <p>Cloudflare puede colocar alguna cookie técnica de seguridad (por ejemplo, para distinguir personas de robots). Es necesaria para proteger la web.</p>
@@ -559,23 +562,25 @@ const LEGAL_TEXT = {
             desc: 'What data Guess the Mass uses, why, for how long, and how to exercise your rights. Information about cookies and local storage.',
             body: o => `
             <p class="updated">Last updated: ${LEGAL_DATE.en}</p>
-            <p>Guess the Mass is a free game that works without signing up. We try to use as little data as possible. Here is what it is and what we do with it.</p>
+            <p>Guess the Mass is a free game that works without signing up (an account is optional and needs no email or password). We try to use as little data as possible. Here is what it is and what we do with it.</p>
             <h2>1. Controller</h2>
             <p>${esc(o.name)}${o.nif ? ` (tax ID ${esc(o.nif)})` : ''}${o.place ? `, ${esc(o.place)}` : ''}. Contact: <a href="mailto:${esc(o.email)}">${esc(o.email)}</a>.</p>
             <h2>2. What data we process</h2>
             <ul>
                 <li><strong>In your browser.</strong> Your records, progress, settings (language, units, sound) and nickname are stored only on your device, in the browser's local storage. We don't receive them, except as described below.</li>
-                <li><strong>Leaderboard.</strong> When you finish a game, your score, game mode, date and, if you enter one, your nickname are sent to the server. To prevent cheating and count how many people play each day, we store a code calculated from your IP address with a secret key (a "hash"): your IP address is not stored and cannot be recovered from that code.</li>
+                <li><strong>Account (optional).</strong> If you pick a nickname, an account is created with that nickname, your country (if you choose one), your avatar and your XP. You log in with an account code that only you have: the server doesn't store the code, only an encrypted fingerprint of it.</li>
+                <li><strong>Private rooms.</strong> If you play with friends, your nickname, avatar, country and points in that room are stored while the room lasts. Rooms are deleted automatically after 24 hours without activity.</li>
+                <li><strong>Leaderboard.</strong> When you finish a game, your score, game mode, date, your country if you chose one and, if you have one, your nickname or account are sent to the server. To prevent cheating and count how many people play each day, we store a code calculated from your IP address with a secret key (a "hash"): your IP address is not stored and cannot be recovered from that code.</li>
                 <li><strong>Technical data.</strong> Like any server, the providers hosting the website and the leaderboard log technical data about visits (IP address, browser, page requested) to serve the site and protect it from attacks.</li>
             </ul>
             <p>We don't ask for your real name, email or any other personal data. We recommend not using your real name as your nickname.</p>
             <h2>3. Purposes and legal basis</h2>
             <ul>
-                <li>Showing the leaderboard and your position: to provide the service you use when you play.</li>
+                <li>Showing the leaderboard (world and by country) and your position, keeping your account and avatar, and running private rooms: to provide the service you use when you play.</li>
                 <li>Preventing cheating and abuse, and knowing how many people play: our legitimate interest in a fair leaderboard and a working website.</li>
             </ul>
             <h2>4. How long</h2>
-            <p>Leaderboard scores are kept for as long as the leaderboard exists, unless you ask us to delete them. Data in your browser stays on your device until you delete it (for example, by clearing the site's data in your browser). Providers' technical logs are deleted on their own schedules, usually within days or weeks.</p>
+            <p>Leaderboard scores and accounts are kept for as long as the game exists, unless you ask us to delete them. Private rooms are deleted after 24 hours without activity. Data in your browser stays on your device until you delete it (for example, by clearing the site's data in your browser). Providers' technical logs are deleted on their own schedules, usually within days or weeks.</p>
             <h2>5. Who we share it with</h2>
             <p>We don't sell or give away your data. It is only processed, on our behalf, by the providers that run the website:</p>
             <ul>
@@ -583,7 +588,7 @@ const LEGAL_TEXT = {
                 <li><strong>Hostinger</strong> (leaderboard server and database), with servers in the European Union.</li>
             </ul>
             <h2>6. Your rights</h2>
-            <p>You can ask to access, correct, delete, object to, restrict or take a copy of your data by writing to <a href="mailto:${esc(o.email)}">${esc(o.email)}</a>. To find your scores, tell us your nickname and the approximate date of your games. If you think we haven't handled your request properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>) or to the authority in your country.</p>
+            <p>You can ask to access, correct, delete, object to, restrict or take a copy of your data by writing to <a href="mailto:${esc(o.email)}">${esc(o.email)}</a>. To find your data, tell us your nickname and the approximate date of your games. If you think we haven't handled your request properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>) or to the authority in your country.</p>
             <h2>7. Cookies and local storage</h2>
             <p>Right now Guess the Mass <strong>does not use advertising or analytics cookies</strong>, whether its own or third-party. That's why we don't show you a banner to accept them.</p>
             <p>It does use the browser's local storage so the game works and remembers your progress. This is strictly necessary for the service you request, so it doesn't require consent:</p>
@@ -593,6 +598,7 @@ const LEGAL_TEXT = {
                     <tr><td><code>cuantoPesa.best</code>, <code>bestDuel</code>, <code>stats</code>, <code>xp</code>, <code>streak</code>, <code>daily</code>, <code>curve</code></td><td>Your records, stats, level, streak and daily challenge</td><td>Until you delete them</td></tr>
                     <tr><td><code>cuantoPesa.lang</code>, <code>units</code>, <code>sound</code>, <code>lastMode</code></td><td>Your settings: language, units, sound and last mode played</td><td>Until you delete them</td></tr>
                     <tr><td><code>cuantoPesa.nick</code></td><td>The nickname you use on the leaderboard</td><td>Until you delete it</td></tr>
+                    <tr><td><code>cuantoPesa.profile</code>, <code>acct</code>, <code>acctTry</code></td><td>Your avatar, country and account code, so you stay logged in</td><td>Until you delete them or log out</td></tr>
                 </tbody>
             </table>
             <p>Cloudflare may set a technical security cookie (for example, to tell people from bots). It is needed to protect the website.</p>
@@ -670,7 +676,7 @@ function seoBlock(lang, hidden) {
                 <details><summary>¿De dónde salen los pesos?</summary><p>Son pesos medios aproximados. Un animal o un modelo concreto puede pesar algo más o algo menos.</p></details>
                 <details><summary>¿Puedo jugar en kilos o en libras?</summary><p>Sí: puedes cambiar entre kg y lb en el inicio, y también jugar en inglés.</p></details>
                 <h2>¿Cuánto pesa…?</h2>
-                <p>Consulta el peso de los 140 animales y objetos del juego en la <a href="${L.es.hub}">tabla de pesos</a>. Algunos de los más buscados:</p>
+                <p>Consulta el peso de los más de 300 animales y objetos del juego en la <a href="${L.es.hub}">tabla de pesos</a>. Algunos de los más buscados:</p>
                 <ul class="links">${pop}</ul>
                 <p>¿Y entre dos cosas? Descubre <a href="${L.es.pairHub}">qué pesa más</a>: un león o un tigre, un elefante o un coche, un oso polar o un piano de cola…</p>${HAS_LEGAL ? `
                 <p class="legal"><a href="${LEGAL_URL.privacy.es}">Privacidad y cookies</a> · <a href="${LEGAL_URL.notice.es}">Aviso legal</a></p>` : ''}
@@ -687,7 +693,7 @@ function seoBlock(lang, hidden) {
                 <details><summary>Where do the weights come from?</summary><p>They are approximate averages. A particular animal or model may weigh a little more or a little less.</p></details>
                 <details><summary>Can I play in pounds or kilograms?</summary><p>Yes: switch between lb and kg on the home screen. You can also play in Spanish.</p></details>
                 <h2>How much does it weigh?</h2>
-                <p>Look up the weight of all 140 animals and objects in the game in the <a href="${L.en.hub}">weight chart</a>. Some of the most searched:</p>
+                <p>Look up the weight of all 300+ animals and objects in the game in the <a href="${L.en.hub}">weight chart</a>. Some of the most searched:</p>
                 <ul class="links">${pop}</ul>
                 <p>What about two things at once? Find out <a href="${L.en.pairHub}">which is heavier</a>: a lion or a tiger, an elephant or a car, a polar bear or a grand piano…</p>${HAS_LEGAL ? `
                 <p class="legal"><a href="${LEGAL_URL.privacy.en}">Privacy and cookies</a> · <a href="${LEGAL_URL.notice.en}">Legal notice</a></p>` : ''}

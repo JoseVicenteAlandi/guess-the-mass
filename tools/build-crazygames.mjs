@@ -45,7 +45,7 @@ cut(/<script>\n        \(function \(\) \{/, 'inicio del script principal', '<scr
 cut(/        \}\)\(\);\n    <\/script>\n<\/body>/, 'final del script principal', '        };\n        window.gtmWhenReady(window.gtmBoot);\n    </script>\n</body>');
 
 // Lo que no tiene sentido en el portal se oculta
-const hide = ['#btn-rank-home', '#live-today', '.home-side .side-card:first-child', '#rank-card', '#btn-share', '#btn-challenge', '#rank-dialog', '.nick-row', '#nick-area'];
+const hide = ['#btn-rank-home', '#live-today', '.home-side .side-card:first-child', '#rank-card', '#btn-share', '#btn-challenge', '#rank-dialog', '.nick-row', '#nick-area', '#btn-rooms', '#room-dialog', '#room-card', '#room-live', '.pf-online'];
 const CG_HEAD = `
     <style>${hide.map(s => `.cg ${s}`).join(', ')} { display: none !important; } .cg .end-actions { grid-template-columns: 1fr !important; }</style>
     <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>

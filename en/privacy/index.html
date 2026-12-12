@@ -46,24 +46,26 @@
         <nav class="crumbs" aria-label="breadcrumb"><ol><li><a href="/en/">Guess the Mass</a></li><li aria-current="page">Privacy and cookies</li></ol></nav>
         <article class="legal-page">
             <h1>Privacy and cookies</h1>
-            <p class="updated">Last updated: December 11, 2026</p>
-            <p>Guess the Mass is a free game that works without signing up. We try to use as little data as possible. Here is what it is and what we do with it.</p>
+            <p class="updated">Last updated: December 12, 2026</p>
+            <p>Guess the Mass is a free game that works without signing up (an account is optional and needs no email or password). We try to use as little data as possible. Here is what it is and what we do with it.</p>
             <h2>1. Controller</h2>
             <p>Jose Vicente Alandi Belenguer (tax ID 03152322B), Valencia, España. Contact: <a href="mailto:contacto@guessthemass.com">contacto@guessthemass.com</a>.</p>
             <h2>2. What data we process</h2>
             <ul>
                 <li><strong>In your browser.</strong> Your records, progress, settings (language, units, sound) and nickname are stored only on your device, in the browser's local storage. We don't receive them, except as described below.</li>
-                <li><strong>Leaderboard.</strong> When you finish a game, your score, game mode, date and, if you enter one, your nickname are sent to the server. To prevent cheating and count how many people play each day, we store a code calculated from your IP address with a secret key (a "hash"): your IP address is not stored and cannot be recovered from that code.</li>
+                <li><strong>Account (optional).</strong> If you pick a nickname, an account is created with that nickname, your country (if you choose one), your avatar and your XP. You log in with an account code that only you have: the server doesn't store the code, only an encrypted fingerprint of it.</li>
+                <li><strong>Private rooms.</strong> If you play with friends, your nickname, avatar, country and points in that room are stored while the room lasts. Rooms are deleted automatically after 24 hours without activity.</li>
+                <li><strong>Leaderboard.</strong> When you finish a game, your score, game mode, date, your country if you chose one and, if you have one, your nickname or account are sent to the server. To prevent cheating and count how many people play each day, we store a code calculated from your IP address with a secret key (a "hash"): your IP address is not stored and cannot be recovered from that code.</li>
                 <li><strong>Technical data.</strong> Like any server, the providers hosting the website and the leaderboard log technical data about visits (IP address, browser, page requested) to serve the site and protect it from attacks.</li>
             </ul>
             <p>We don't ask for your real name, email or any other personal data. We recommend not using your real name as your nickname.</p>
             <h2>3. Purposes and legal basis</h2>
             <ul>
-                <li>Showing the leaderboard and your position: to provide the service you use when you play.</li>
+                <li>Showing the leaderboard (world and by country) and your position, keeping your account and avatar, and running private rooms: to provide the service you use when you play.</li>
                 <li>Preventing cheating and abuse, and knowing how many people play: our legitimate interest in a fair leaderboard and a working website.</li>
             </ul>
             <h2>4. How long</h2>
-            <p>Leaderboard scores are kept for as long as the leaderboard exists, unless you ask us to delete them. Data in your browser stays on your device until you delete it (for example, by clearing the site's data in your browser). Providers' technical logs are deleted on their own schedules, usually within days or weeks.</p>
+            <p>Leaderboard scores and accounts are kept for as long as the game exists, unless you ask us to delete them. Private rooms are deleted after 24 hours without activity. Data in your browser stays on your device until you delete it (for example, by clearing the site's data in your browser). Providers' technical logs are deleted on their own schedules, usually within days or weeks.</p>
             <h2>5. Who we share it with</h2>
             <p>We don't sell or give away your data. It is only processed, on our behalf, by the providers that run the website:</p>
             <ul>
@@ -71,7 +73,7 @@
                 <li><strong>Hostinger</strong> (leaderboard server and database), with servers in the European Union.</li>
             </ul>
             <h2>6. Your rights</h2>
-            <p>You can ask to access, correct, delete, object to, restrict or take a copy of your data by writing to <a href="mailto:contacto@guessthemass.com">contacto@guessthemass.com</a>. To find your scores, tell us your nickname and the approximate date of your games. If you think we haven't handled your request properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>) or to the authority in your country.</p>
+            <p>You can ask to access, correct, delete, object to, restrict or take a copy of your data by writing to <a href="mailto:contacto@guessthemass.com">contacto@guessthemass.com</a>. To find your data, tell us your nickname and the approximate date of your games. If you think we haven't handled your request properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>) or to the authority in your country.</p>
             <h2>7. Cookies and local storage</h2>
             <p>Right now Guess the Mass <strong>does not use advertising or analytics cookies</strong>, whether its own or third-party. That's why we don't show you a banner to accept them.</p>
             <p>It does use the browser's local storage so the game works and remembers your progress. This is strictly necessary for the service you request, so it doesn't require consent:</p>
@@ -81,6 +83,7 @@
                     <tr><td><code>cuantoPesa.best</code>, <code>bestDuel</code>, <code>stats</code>, <code>xp</code>, <code>streak</code>, <code>daily</code>, <code>curve</code></td><td>Your records, stats, level, streak and daily challenge</td><td>Until you delete them</td></tr>
                     <tr><td><code>cuantoPesa.lang</code>, <code>units</code>, <code>sound</code>, <code>lastMode</code></td><td>Your settings: language, units, sound and last mode played</td><td>Until you delete them</td></tr>
                     <tr><td><code>cuantoPesa.nick</code></td><td>The nickname you use on the leaderboard</td><td>Until you delete it</td></tr>
+                    <tr><td><code>cuantoPesa.profile</code>, <code>acct</code>, <code>acctTry</code></td><td>Your avatar, country and account code, so you stay logged in</td><td>Until you delete them or log out</td></tr>
                 </tbody>
             </table>
             <p>Cloudflare may set a technical security cookie (for example, to tell people from bots). It is needed to protect the website.</p>
