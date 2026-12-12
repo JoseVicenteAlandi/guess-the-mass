@@ -17,8 +17,11 @@ const OUT = path.join(ROOT, 'dist', 'crazygames-videos');
 
 // Pesos reales por nombre en inglés, sacados de la lista ITEMS del juego
 const html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
-const WEIGHT = {};
-for (const m of html.matchAll(/\{ e: '[^']*', g: ([\d.e]+), es: \[[^\]]*\], en: \['((?:[^'\\]|\\.)*)'/g)) WEIGHT[m[2].replace(/\\'/g, "'")] = Number(m[1]);
+const WEIGHT = {}, WEIGHT_ES = {};
+for (const m of html.matchAll(/\{ e: '[^']*', g: ([\d.e]+), es: \['((?:[^'\\]|\\.)*)'[^\]]*\], en: \['((?:[^'\\]|\\.)*)'/g)) {
+    WEIGHT[m[3].replace(/\\'/g, "'")] = Number(m[1]);
+    WEIGHT_ES[m[2].replace(/\\'/g, "'")] = Number(m[1]);
+}
 
 const FORMATS = [
     // nombre, viewport CSS, tamaño final
@@ -48,11 +51,11 @@ const LANDSCAPE_BG = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
   <div class="side r"><div class="emo">🐘 🐭</div><div class="q">How heavy is it?</div><p>From a mosquito to a blue whale</p></div>
 </body></html>`;
 
-function serve() {
+function serve(SRC_DIR = SRC) {
     return new Promise(res => {
         const srv = http.createServer((req, rsp) => {
-            const f = path.join(SRC, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
-            if (!f.startsWith(SRC) || !fs.existsSync(f)) { rsp.writeHead(404); return rsp.end(); }
+            const f = path.join(SRC_DIR, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
+            if (!f.startsWith(SRC_DIR) || !fs.existsSync(f)) { rsp.writeHead(404); return rsp.end(); }
             const type = f.endsWith('.html') ? 'text/html' : f.endsWith('.css') ? 'text/css' : f.endsWith('.woff2') ? 'font/woff2' : 'application/octet-stream';
             rsp.writeHead(200, { 'Content-Type': type });
             fs.createReadStream(f).pipe(rsp);
@@ -73,13 +76,14 @@ async function smoothDrag(page, x0, y, x1, ms) {
     await page.mouse.up();
 }
 
-async function classicRound(page, near) {
+// opts: pesos por nombre en el idioma que se ve y peso inicial de la regla (1 lb en inglés, 1 kg en español)
+async function classicRound(page, near, opts = { weights: WEIGHT, start: 453.59237 }) {
     const name = (await page.textContent('#obj-name')).trim();
-    const real = WEIGHT[name];
+    const real = opts.weights[name];
     if (!real) throw new Error('Sin peso para ' + name);
     await page.waitForTimeout(700);
     const target = real * near;
-    const start = 453.59237; // en inglés empieza en 1 lb
+    const start = opts.start;
     const box = await page.locator('#ruler').boundingBox();
     const y = box.y + box.height / 2;
     const dx = -Math.log10(target / start) * 96;
@@ -97,8 +101,8 @@ async function classicRound(page, near) {
     await page.waitForTimeout(500);
 }
 
-async function duelRound(page, near) {
-    const a = WEIGHT[(await page.textContent('#d-name-left')).trim()], b = WEIGHT[(await page.textContent('#d-name-right')).trim()];
+async function duelRound(page, near, weights = WEIGHT) {
+    const a = weights[(await page.textContent('#d-name-left')).trim()], b = weights[(await page.textContent('#d-name-right')).trim()];
     const r = Math.max(a, b) / Math.min(a, b) * near;
     const t = Math.sqrt(Math.min(1, Math.log10(r) / 3)) * (b > a ? 1 : -1);
     await page.waitForTimeout(700);
@@ -110,7 +114,8 @@ async function duelRound(page, near) {
     await page.waitForTimeout(2600);
 }
 
-(async () => {
+module.exports = { WEIGHT, WEIGHT_ES, serve, smoothDrag, classicRound, duelRound };
+if (require.main === module) (async () => {
     if (!fs.existsSync(path.join(SRC, 'index.html'))) throw new Error('Antes: node tools/build-crazygames.mjs');
     fs.mkdirSync(OUT, { recursive: true });
     const srv = await serve();

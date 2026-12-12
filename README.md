@@ -82,6 +82,7 @@ node tools/build-crazygames.mjs        # crea dist/guess-the-mass-crazygames.zip
 node tools/make-crazygames-images.cjs  # crea las portadas en dist/crazygames-covers/
 node tools/make-crazygames-videos.cjs  # crea los vídeos de vista previa (máx. 20 s) en dist/crazygames-videos/ (necesita ffmpeg)
 node tools/build-crazygames.mjs --itch  # versión para itch.io (sin SDK) en dist/guess-the-mass-itch.zip
+node tools/make-social.cjs  # vídeos e imágenes para redes sociales en dist/social/ (textos en docs/redes-sociales.md)
 ```
 
 La versión del portal no tiene ranking online, enlaces externos ni botones de compartir, y usa el SDK de CrazyGames
