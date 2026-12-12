@@ -2988,7 +2988,7 @@
             function finish() {
                 const prevBest = getBest(mode);
                 const isNew = score > prevBest;
-                if (window.gtmHook) window.gtmHook('finish', { isNew });
+                if (window.gtmHook) window.gtmHook('finish', { isNew, score });
                 if (isNew) {
                     save(K.best[mode], score);
                     let cum = 0;

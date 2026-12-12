@@ -1,4 +1,4 @@
-// Genera las portadas para CrazyGames en dist/crazygames-covers/:
+// Genera las portadas para los portales en dist/crazygames-covers/ (CrazyGames, itch.io, GameDistribution y GamePix):
 //   landscape 1920×1080 (16:9), portrait 800×1200 (2:3) y square 800×800.
 //
 //   node tools/make-crazygames-images.cjs
@@ -11,7 +11,10 @@ const OUT = path.join(ROOT, 'dist', 'crazygames-covers');
 const FONT = f => 'file://' + path.join(ROOT, 'assets', 'fonts', f);
 
 // [nombre, ancho, alto, tamaño del título, ancho de la balanza, título en 2 líneas]
-const SIZES = [['landscape', 1920, 1080, 150, 1100, false], ['portrait', 800, 1200, 128, 680, true], ['square', 800, 800, 96, 600, true], ['itch', 630, 500, 72, 470, true]];
+const SIZES = [['landscape', 1920, 1080, 150, 1100, false], ['portrait', 800, 1200, 128, 680, true], ['square', 800, 800, 96, 600, true], ['itch', 630, 500, 72, 470, true],
+    // GameDistribution y GamePix
+    ['gd', 512, 384, 56, 330, true], ['gd', 512, 512, 62, 390, true], ['gd', 200, 120, 17, 100, false],
+    ['gamepix', 1360, 850, 112, 800, false], ['gamepix-icon', 256, 256, 30, 190, true]];
 
 function html(w, h, title, scaleW, twoLines) {
     const wide = !twoLines;

@@ -2,6 +2,8 @@
 //
 //   node tools/build-crazygames.mjs          → versión para CrazyGames
 //   node tools/build-crazygames.mjs --itch   → versión para itch.io (igual, pero sin el SDK de CrazyGames)
+//   node tools/build-crazygames.mjs --gd --gd-id=XXXX → versión para GameDistribution (XXXX = Game ID de su panel)
+//   node tools/build-crazygames.mjs --gpx    → versión para GamePix
 //
 // Crea dist/crazygames/ (index.html + fuentes) y dist/guess-the-mass-crazygames.zip, listo para subir.
 // Diferencias con la web:
@@ -15,9 +17,13 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ITCH = process.argv.includes('--itch');
-const OUT = path.join(ROOT, 'dist', ITCH ? 'itch' : 'crazygames');
-const ZIP = path.join(ROOT, 'dist', ITCH ? 'guess-the-mass-itch.zip' : 'guess-the-mass-crazygames.zip');
+const arg = n => process.argv.includes(n);
+const TARGET = arg('--itch') ? 'itch' : arg('--gd') ? 'gamedistribution' : arg('--gpx') ? 'gamepix' : 'crazygames';
+const ITCH = TARGET === 'itch';
+const GD_ID = (process.argv.find(a => a.startsWith('--gd-id=')) || '').slice(8) || 'PON_AQUI_EL_GAME_ID';
+if (TARGET === 'gamedistribution' && !/^[0-9a-f]{32}$/i.test(GD_ID)) console.warn('AVISO: falta el Game ID de GameDistribution (--gd-id=...). La versión se genera, pero sin anuncios.');
+const OUT = path.join(ROOT, 'dist', TARGET);
+const ZIP = path.join(ROOT, 'dist', `guess-the-mass-${TARGET}.zip`);
 
 let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const cut = (re, label, by = '') => {
@@ -106,7 +112,98 @@ const ITCH_HEAD = `
         document.documentElement.classList.add('cg');
         window.gtmWhenReady = function (fn) { fn(); };
     </script>`;
-cut(/<\/head>/, 'fin de head', (ITCH ? ITCH_HEAD : CG_HEAD) + '\n</head>');
+// Común a GameDistribution y GamePix: silenciar el sonido mientras sale un anuncio
+// (el juego crea su AudioContext al primer sonido; aquí se apuntan todos para poder pararlos)
+const AUDIO_GUARD = `
+            var ctxs = [], AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) {
+                var Guard = function () { var c = new AC(); ctxs.push(c); return c; };
+                Guard.prototype = AC.prototype;
+                window.AudioContext = Guard; window.webkitAudioContext = Guard;
+            }
+            function mute(on) { ctxs.forEach(function (c) { try { if (on) c.suspend(); else c.resume(); } catch (e) { } }); }
+            document.addEventListener('visibilitychange', function () { mute(document.hidden); });`;
+const PORTAL_STYLE = `<style>${hide.map(s => `.cg ${s}`).join(', ')} { display: none !important; } .cg .end-actions { grid-template-columns: 1fr !important; }</style>`;
+// Idioma: el del navegador (o el que diga el portal) si el jugador no ha elegido otro
+const LANG_DEFAULT = (expr) => `
+            try {
+                var st = window.gtmStorage || localStorage;
+                if (st.getItem('cuantoPesa.lang') == null) st.setItem('cuantoPesa.lang', JSON.stringify(${expr} === 'es' ? 'es' : 'en'));
+            } catch (e) { }`;
+
+// GameDistribution: anuncio al pulsar Jugar (pre-roll) y entre partidas (mid-roll). Su SDK decide cada cuánto.
+const GD_HEAD = `
+    ${PORTAL_STYLE}
+    <script>
+        window.GTM_CG = true;
+        document.documentElement.classList.add('cg');
+        (function () {${AUDIO_GUARD}${LANG_DEFAULT("(navigator.language || '').slice(0, 2).toLowerCase()")}
+            var adDone = null, adShowing = false;
+            window["GD_OPTIONS"] = {
+                "gameId": "${GD_ID}",
+                "onEvent": function (event) {
+                    if (event.name === 'SDK_GAME_PAUSE') { adShowing = true; mute(true); }
+                    else if (event.name === 'SDK_GAME_START') { adShowing = false; mute(false); if (adDone) adDone(); }
+                }
+            };
+            (function (d, s, id) {
+                var js, fjs = d.getElementsByTagName(s)[0];
+                if (d.getElementById(id)) return;
+                js = d.createElement(s); js.id = id;
+                js.src = 'https://html5.api.gamedistribution.com/main.min.js';
+                fjs.parentNode.insertBefore(js, fjs);
+            }(document, 'script', 'gamedistribution-jssdk'));
+            window.gtmWhenReady = function (fn) { fn(); };
+            window.gtmBeforeStart = function (go) {
+                var done = false;
+                var finish = function () { if (done) return; done = true; adDone = null; adShowing = false; mute(false); go(); };
+                if (typeof gdsdk === 'undefined' || !gdsdk.showAd) return finish();
+                adDone = finish;
+                try { var p = gdsdk.showAd(); if (p && p.then) p.then(finish, finish); } catch (e) { return finish(); }
+                // Si no llega a salir ningún anuncio, se juega igual
+                setTimeout(function () { if (!adShowing) finish(); }, 4000);
+            };
+        })();
+    </script>`;
+
+// GamePix: guarda el progreso con su SDK, anuncio entre partidas (desde la segunda), puntuación y «momentos felices»
+const GPX_HEAD = `
+    ${PORTAL_STYLE}
+    <script src="https://integration.gamepix.com/sdk/v3/gamepix.sdk.js"></script>
+    <script>
+        window.GTM_CG = true;
+        document.documentElement.classList.add('cg');
+        (function () {${AUDIO_GUARD}
+            var gp = window.GamePix || null, played = 0;
+            function safe(fn) { try { return fn(); } catch (e) { } }
+            if (gp && gp.localStorage) {
+                window.gtmStorage = {
+                    getItem: function (k) { var v = safe(function () { return gp.localStorage.getItem(k); }); return v == null ? null : v; },
+                    setItem: function (k, v) { safe(function () { gp.localStorage.setItem(k, String(v)); }); }
+                };
+            }${LANG_DEFAULT("(safe(function () { return gp && gp.lang(); }) || navigator.language || '').slice(0, 2).toLowerCase()")}
+            window.gtmWhenReady = function (fn) {
+                safe(function () { gp.loading(100); gp.loaded(); });
+                fn();
+            };
+            window.gtmHook = function (ev, data) {
+                if (!gp || ev !== 'finish') return;
+                played++;
+                safe(function () { if (data && data.score > 0) gp.updateScore(data.score); });
+                if (data && data.isNew) safe(function () { gp.happyMoment(); });
+            };
+            window.gtmBeforeStart = function (go) {
+                if (!gp || !gp.interstitialAd || played === 0) return go();
+                var done = false, finish = function () { if (done) return; done = true; mute(false); go(); };
+                mute(true);
+                var p = safe(function () { return gp.interstitialAd(); });
+                if (p && p.then) p.then(finish, finish); else finish();
+                setTimeout(finish, 40000);  // por si el anuncio no avisa al terminar
+            };
+        })();
+    </script>`;
+const HEADS = { crazygames: CG_HEAD, itch: ITCH_HEAD, gamedistribution: GD_HEAD, gamepix: GPX_HEAD };
+cut(/<\/head>/, 'fin de head', HEADS[TARGET] + '\n</head>');
 
 // Comprobación: ni un enlace externo ni rutas absolutas
 if (/<a\s[^>]*href=/.test(html)) throw new Error('Quedan enlaces <a href> en la versión de CrazyGames');

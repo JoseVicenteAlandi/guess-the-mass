@@ -88,5 +88,7 @@ node tools/build-crazygames.mjs --itch  # versión para itch.io (sin SDK) en dis
 node tools/make-social.cjs  # vídeos e imágenes para redes sociales en dist/social/ (textos en docs/redes-sociales.md)
 ```
 
+También hay versiones para **GameDistribution** (`--gd --gd-id=ID`) y **GamePix** (`--gpx`); textos e imágenes en `docs/portales-gd-gamepix.md`.
+
 La versión del portal no tiene ranking online, cuentas, salas, enlaces externos ni botones de compartir (el avatar sí), y usa el SDK de CrazyGames
 (aviso de inicio y fin de partida y anuncio entre partidas). `dist/` no se publica en guessthemass.com.
