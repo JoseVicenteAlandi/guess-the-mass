@@ -81,7 +81,7 @@ async function classicRound(page, near, opts = { weights: WEIGHT, start: 453.592
     const name = (await page.textContent('#obj-name')).trim();
     const real = opts.weights[name];
     if (!real) throw new Error('Sin peso para ' + name);
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(opts.think || 700);
     const target = real * near;
     const start = opts.start;
     const box = await page.locator('#ruler').boundingBox();
@@ -96,22 +96,24 @@ async function classicRound(page, near, opts = { weights: WEIGHT, start: 453.592
     }
     await page.waitForTimeout(350);
     await page.click('#btn-guess');
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(opts.show || 2000);
+    if (opts.last) return;
     await page.click('#btn-next');
     await page.waitForTimeout(500);
 }
 
-async function duelRound(page, near, weights = WEIGHT) {
+async function duelRound(page, near, weights = WEIGHT, opts = {}) {
     const a = weights[(await page.textContent('#d-name-left')).trim()], b = weights[(await page.textContent('#d-name-right')).trim()];
     const r = Math.max(a, b) / Math.min(a, b) * near;
     const t = Math.sqrt(Math.min(1, Math.log10(r) / 3)) * (b > a ? 1 : -1);
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(opts.think || 700);
     const box = await page.locator('#duel-range').boundingBox();
     const y = box.y + box.height / 2, cx = box.x + box.width / 2;
     await smoothDrag(page, cx, y, cx + t * (box.width / 2 - 8), 900);
     await page.waitForTimeout(400);
     await page.click('#duel-guess');
-    await page.waitForTimeout(2600);
+    await page.waitForTimeout(opts.show || 2600);
+    if (opts.next) { await page.click('#duel-next'); await page.waitForTimeout(500); }
 }
 
 module.exports = { WEIGHT, WEIGHT_ES, serve, smoothDrag, classicRound, duelRound };
