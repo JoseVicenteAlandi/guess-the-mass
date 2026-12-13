@@ -694,6 +694,19 @@
 
         dialog.rank-dialog { width: min(440px, calc(100% - 24px)); max-height: min(640px, calc(100dvh - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 24px; background: #17112F; color: var(--text); }
         dialog.rank-dialog::backdrop { background: rgba(8, 6, 20, .72); }
+        .unlock-dialog { text-align: center; }
+        .unlock-dialog[open] { animation: ulPop .45s cubic-bezier(.2, 1.4, .4, 1); }
+        @keyframes ulPop { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+        .ul-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 18px 18px; }
+        .ul-eyebrow { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--lime); }
+        .ul-wrap h2 { margin: 0; font-family: var(--display); font-weight: 900; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; }
+        .ul-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 6px 0; }
+        .ul-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; border-radius: 18px; background: rgba(198, 255, 61, .1); border: 1px solid rgba(198, 255, 61, .4); min-width: 92px; }
+        .ul-item span { font-size: 13px; font-weight: 700; }
+        .ul-wrap p { margin: 0; color: var(--muted); font-size: 14px; }
+        .ul-btns { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 6px; }
+        .ul-btns .cta { min-height: 52px; font-size: 17px; }
+        @media (prefers-reduced-motion: reduce) { .unlock-dialog[open] { animation: none; } }
         .rd-wrap { display: flex; flex-direction: column; gap: 12px; padding: 16px; max-height: inherit; }
         .rd-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .rd-top h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 20px; }
@@ -1278,6 +1291,7 @@
 
     <dialog class="rank-dialog" id="profile-dialog"></dialog>
     <dialog class="rank-dialog" id="room-dialog"></dialog>
+    <dialog class="rank-dialog unlock-dialog" id="unlock-dialog" aria-labelledby="ul-title"></dialog>
 
     <div class="floaters" id="floaters" aria-hidden="true"></div>
     <div class="confetti" id="confetti" aria-hidden="true"></div>
@@ -1817,6 +1831,11 @@
                     accReady: 'Tu cuenta está lista: toca tu avatar para personalizarlo',
                     unlockNew: n => n === 1 ? '¡Pieza nueva para tu avatar!' : `¡${n} piezas nuevas para tu avatar!`,
                     unlockGo: 'Personalizar',
+                    ulEyebrow: n => `¡Nivel ${n}!`,
+                    ulTitle: n => n === 1 ? '¡Has desbloqueado un objeto nuevo!' : `¡Has desbloqueado ${n} objetos nuevos!`,
+                    ulText: 'Ya puedes ponérselo a tu avatar.',
+                    ulTry: 'Probármelo',
+                    ulLater: 'Más tarde',
                     rdWorld: 'Mundial',
                     roomsBtn: 'Jugar con amigos',
                     roomsBtnDesc: 'Sala privada: 1 contra 1 o hasta 8 personas',
@@ -2032,6 +2051,11 @@
                     accReady: 'Your account is ready: tap your avatar to customize it',
                     unlockNew: n => n === 1 ? 'New piece for your avatar!' : `${n} new pieces for your avatar!`,
                     unlockGo: 'Customize',
+                    ulEyebrow: n => `Level ${n}!`,
+                    ulTitle: n => n === 1 ? 'You unlocked a new item!' : `You unlocked ${n} new items!`,
+                    ulText: 'You can now put it on your avatar.',
+                    ulTry: 'Try it on',
+                    ulLater: 'Later',
                     rdWorld: 'World',
                     roomsBtn: 'Play with friends',
                     roomsBtnDesc: 'Private room: 1v1 or up to 8 players',
@@ -3141,6 +3165,7 @@
                 const lvB = levelOf(e.xpBefore), lvA = levelOf(e.xpAfter);
                 const into = e.xpAfter % XP_PER_LEVEL;
                 renderUnlocks(lvB, lvA);
+                if (animate && lvA > lvB) setTimeout(() => showUnlockPopup(lvB, lvA), 1300);
                 renderRoomCard();
                 const inRoom = variant === 'room';
                 ['btn-again', 'btn-challenge'].forEach(id => $(id).classList.toggle('hidden', inRoom));
@@ -3631,6 +3656,38 @@
                 box.querySelector('b').textContent = t.unlockNew(news.length);
                 box.querySelector('button').textContent = t.unlockGo;
                 box.querySelector('button').addEventListener('click', () => { sfx.tap(); pfTab = news[0][0]; openProfile(); pfTab = news[0][0]; renderPf(); });
+            }
+
+            // Mensaje grande al desbloquear piezas nuevas del avatar
+            function showUnlockPopup(lvB, lvA) {
+                const news = [];
+                for (let l = lvB + 1; l <= lvA; l++) news.push(...avNewAt(l));
+                const dlg = $('unlock-dialog');
+                if (!news.length || screens.end.classList.contains('hidden') || document.querySelector('dialog[open]')) return;
+                const base = avParse(getProfile().avatar);
+                dlg.innerHTML = `<div class="ul-wrap">
+                    <div class="ul-eyebrow"></div>
+                    <h2 id="ul-title"></h2>
+                    <div class="ul-items">${news.slice(0, 6).map(k => `<div class="ul-item">${avatarSVG(avCode({ ...base, [k[0]]: Number(k.slice(1)) }), 72)}<span></span></div>`).join('')}</div>
+                    <p></p>
+                    <div class="ul-btns"><button type="button" class="cta" data-ul="try"></button><button type="button" class="text-btn" data-ul="later"></button></div>
+                </div>`;
+                dlg.querySelector('.ul-eyebrow').textContent = t.ulEyebrow(lvA);
+                dlg.querySelector('h2').textContent = t.ulTitle(news.length);
+                dlg.querySelectorAll('.ul-item span').forEach((el, i) => el.textContent = t.pfParts[AV_PARTS.indexOf(news[i][0])]);
+                dlg.querySelector('p').textContent = t.ulText;
+                dlg.querySelector('[data-ul="try"]').textContent = t.ulTry;
+                dlg.querySelector('[data-ul="later"]').textContent = t.ulLater;
+                dlg.querySelector('[data-ul="try"]').addEventListener('click', () => {
+                    sfx.tap(); dlg.close();
+                    // Se pone la primera pieza nueva y se abre el perfil en esa pestaña para verla
+                    const k = news[0];
+                    pfTab = k[0]; openProfile(); pfTab = k[0]; renderPf();
+                });
+                dlg.querySelector('[data-ul="later"]').addEventListener('click', () => { sfx.tap(); dlg.close(); });
+                dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+                openDialog(dlg);
+                sfx.perfect(); buzz([20, 40, 20]); confetti(80);
             }
 
             // ================= Salas privadas (1 contra 1 o hasta 8) =================
