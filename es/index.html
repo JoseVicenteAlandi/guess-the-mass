@@ -389,7 +389,7 @@
         .ruler-fade-r { right: 0; background: linear-gradient(270deg, var(--ink), rgba(18, 13, 42, 0)); }
         .ruler-hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: -6px; }
 
-        .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+        .steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
         .steps button { min-height: 44px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .06); font-family: var(--display); font-weight: 700; font-size: 14px; cursor: pointer; transition: transform .08s, background .15s; }
         .steps button:hover { background: rgba(255, 255, 255, .12); }
         .steps button:active { transform: scale(.93); }
@@ -1019,10 +1019,12 @@
                 </div>
                 <div class="ruler-hint" data-i18n="rulerHint"></div>
                 <div class="steps">
+                    <button type="button" data-mult="0.1">÷10</button>
                     <button type="button" data-mult="0.5">÷2</button>
                     <button type="button" data-mult="0.9">−10%</button>
                     <button type="button" data-mult="1.1">+10%</button>
                     <button type="button" data-mult="2">×2</button>
+                    <button type="button" data-mult="10">×10</button>
                 </div>
                 <div class="manual">
                     <label for="manual-num" data-i18n="typeIt"></label>
@@ -1675,7 +1677,7 @@
                     paceLineBehind: n => `Estás a <b>${n}</b> de tu récord. ¡Remonta!`,
                     paceLineEven: 'Vas <b>igualado</b> con tu récord.',
                     sliderLabel: 'Peso estimado',
-                    rulerHint: 'Desliza la regla o usa los botones',
+                    rulerHint: 'Desliza la regla o toca un número para saltar a él',
                     typeIt: 'o escríbelo:',
                     unit: 'Unidad',
                     weigh: '¡Pesar!',
@@ -1890,7 +1892,7 @@
                     paceLineBehind: n => `You're <b>${n}</b> behind your best. Catch up!`,
                     paceLineEven: 'You’re <b>level</b> with your best.',
                     sliderLabel: 'Estimated weight',
-                    rulerHint: 'Slide the ruler or use the buttons',
+                    rulerHint: 'Slide the ruler, or tap a number to jump there',
                     typeIt: 'or type it:',
                     unit: 'Unit',
                     weigh: 'Weigh it!',
@@ -2636,7 +2638,7 @@
                 r.addEventListener('pointerdown', e => {
                     if (lastResult) return;
                     cancelAnimationFrame(raf);
-                    drag = { x: e.clientX, lg: rulerLog === null ? Math.log10(guessG) : rulerLog, lastX: e.clientX, lastT: performance.now() };
+                    drag = { x: e.clientX, lg: rulerLog === null ? Math.log10(guessG) : rulerLog, lastX: e.clientX, lastT: performance.now(), t0: performance.now(), moved: 0 };
                     vel = 0;
                     r.classList.add('dragging');
                     r.setPointerCapture(e.pointerId);
@@ -2646,12 +2648,28 @@
                     const now = performance.now();
                     vel = (e.clientX - drag.lastX) / Math.max(1, now - drag.lastT);
                     drag.lastX = e.clientX; drag.lastT = now;
+                    drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x));
                     setLog(drag.lg - (e.clientX - drag.x) / PX_PER_DECADE);
                 });
-                const end = () => {
+                const end = e => {
                     if (!drag) return;
+                    const d = drag;
                     drag = null;
                     r.classList.remove('dragging');
+                    if (e && e.type === 'pointerup' && d.moved < 8 && performance.now() - d.t0 < 400) {
+                        // Ha sido un toque: la regla se desliza hasta el punto tocado
+                        const box = r.getBoundingClientRect();
+                        const from = d.lg, to = Math.max(MIN_LOG, Math.min(MAX_LOG, d.lg + (e.clientX - box.left - box.width / 2) / PX_PER_DECADE));
+                        const t0 = performance.now();
+                        const anim = now => {
+                            const k = Math.min(1, (now - t0) / 260), ease = 1 - Math.pow(1 - k, 3);
+                            if (lastResult) { settle(); return; }
+                            setLog(from + (to - from) * ease);
+                            if (k < 1) raf = requestAnimationFrame(anim); else settle();
+                        };
+                        raf = requestAnimationFrame(anim);
+                        return;
+                    }
                     // Inercia: la regla sigue un poco al soltarla
                     let v = vel * 16;
                     const glide = () => {
