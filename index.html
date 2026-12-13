@@ -414,6 +414,11 @@
         .manual-amount b { font-family: var(--display); }
         .manual-amount span { font-size: 13px; color: var(--muted); font-weight: 600; }
         .manual input#duel-num { width: 5.5rem; }
+        /* En «¿Cuál pesa más?» todo en una fila: elegir + cuántas veces (el desplegable ya se explica solo) */
+        #duel-guess-area .manual { flex-wrap: nowrap; }
+        #duel-guess-area .manual label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+        #duel-guess-area .manual select { flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; }
+        .manual input#duel-num { width: 4.5rem; }
 
         /* ---------- Resultado de ronda ---------- */
         .result { display: flex; flex-direction: column; gap: 12px; }
@@ -460,7 +465,7 @@
         .duel-title { text-align: center; }
         .duel-title h1 { font-weight: 900; font-size: clamp(26px, 8vw, 30px); }
         .duel-title p { margin: 4px 0 0; font-size: 14px; color: #D9C8E6; }
-        .duel-balance { display: block; width: 100%; max-width: 420px; margin: 0 auto; overflow: visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+        .duel-balance { display: block; width: 100%; max-width: min(420px, max(170px, calc((100dvh - 660px) * 1.38))); margin: 0 auto; overflow: visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
         .duel-balance.dragging { cursor: grabbing; }
         /* Pantallas bajas (móviles pequeños, ventanas de portales): todo más compacto para que la regla
            o la balanza queden siempre por encima del botón */
@@ -469,7 +474,7 @@
             .strip .pace-bar { margin-top: 5px; }
             .strip .combo { padding: 4px; }
             .duel-title p { display: none; }
-            .duel-balance { max-width: min(420px, max(170px, calc((100dvh - 520px) * 1.38))); }
+            .duel-balance { max-width: min(420px, max(120px, calc((100dvh - 565px) * 1.38))); }
             .duel-readout { padding: 8px 12px; }
             .duel-readout big { font-size: 24px; }
             .stage { height: 150px; }
@@ -506,6 +511,9 @@
         .duel-names .d-w { display: block; font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--lime); min-height: 1.3em; margin-top: 2px; }
         .duel-names .d-desc { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); margin-top: 3px; }
         .duel-names .d-w:empty { display: none; }
+        .duel-names.choose > div { cursor: pointer; }
+        .duel-names.choose > div:hover { background: rgba(255, 255, 255, .1); }
+        .duel-names.choose > div:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
         .duel-names .pick { background: rgba(255, 79, 163, .2); border-color: var(--pink); }
         .duel-names .pick b, .duel-names .heavy b { color: #fff; }
         .duel-names .heavy { background: rgba(198, 255, 61, .14); border-color: var(--lime); }
@@ -1141,8 +1149,8 @@
             </svg>
 
             <div class="duel-names">
-                <div id="d-side-left"><b id="d-name-left"></b><small id="d-desc-left" class="d-desc"></small><span id="d-w-left" class="d-w"></span></div>
-                <div id="d-side-right"><b id="d-name-right"></b><small id="d-desc-right" class="d-desc"></small><span id="d-w-right" class="d-w"></span></div>
+                <div id="d-side-left" role="button" tabindex="0"><b id="d-name-left"></b><small id="d-desc-left" class="d-desc"></small><span id="d-w-left" class="d-w"></span></div>
+                <div id="d-side-right" role="button" tabindex="0"><b id="d-name-right"></b><small id="d-desc-right" class="d-desc"></small><span id="d-w-right" class="d-w"></span></div>
             </div>
 
             <div id="duel-guess-area" style="display:flex;flex-direction:column;gap:12px;flex:1">
@@ -2883,6 +2891,7 @@
                 $('d-desc-right').textContent = desc(p.b);
                 const sideL = $('d-side-left'), sideR = $('d-side-right');
                 sideL.className = sideR.className = '';
+                sideL.parentNode.classList.toggle('choose', !duelResult);
                 $('duel-opt-none').textContent = t.duelWhich;
                 $('duel-opt-left').textContent = name(p.a);
                 $('duel-opt-right').textContent = name(p.b);
@@ -2929,6 +2938,17 @@
                 setDuelGuess(notchToT(k), 'step');
             };
             $('duel-step-left').addEventListener('click', () => duelStep(-1));
+            // Pulsar un nombre: ese es el que pesa más (se mantiene cuántas veces, o ×2 si aún no había nada)
+            [['d-side-left', -1], ['d-side-right', 1]].forEach(([id, side]) => {
+                const el = $(id);
+                const pick = () => {
+                    if (duelResult) return;
+                    const mag = Math.abs(duelT) >= 0.02 ? Math.abs(duelT) : ratioToT(2);
+                    setDuelGuess(side * mag, 'step');
+                };
+                el.addEventListener('click', pick);
+                el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+            });
             $('duel-step-right').addEventListener('click', () => duelStep(1));
 
             function fromDuelManual() {
