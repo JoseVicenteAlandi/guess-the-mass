@@ -87,6 +87,8 @@
         .screen { display: flex; flex-direction: column; gap: 14px; min-height: calc(100dvh - 40px); }
         .hidden { display: none !important; }
         .grow { flex: 1; }
+        /* En escritorio (pantalla ancha y ratón) el botón principal va justo debajo, sin un hueco enorme */
+        @media (min-width: 700px) and (pointer: fine) { #screen-game .grow, #screen-duel .grow { flex: 0 0 6px; } }
 
         h1, h2, h3 { margin: 0; font-family: var(--display); letter-spacing: -0.03em; }
         button { font: inherit; color: inherit; }
