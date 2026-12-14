@@ -306,4 +306,188 @@ return [
     15000000, // 301 Camión de bomberos
     30000000, // 302 Vagón de metro
     12000000, // 303 Moái
+    6000, // 304 Cachorro
+    1000, // 305 Gatito
+    30000, // 306 Perro guía
+    35000, // 307 Pastor alemán
+    25000, // 308 Caniche
+    7000, // 309 Mapache
+    3000, // 310 Mono capuchino
+    200000, // 311 Poni
+    40000, // 312 Ternero
+    1500, // 313 Lechón
+    20, // 314 Ratón de campo
+    100000, // 315 Carnero
+    650000, // 316 Camello bactriano
+    3000, // 317 Gallo
+    15000, // 318 Dodo
+    20, // 319 Pez payaso
+    500, // 320 Caracola
+    100, // 321 Ostra
+    1.5, // 322 Oruga
+    2, // 323 Escarabajo pelotero
+    0.5, // 324 Grillo
+    1, // 325 Cucaracha
+    30, // 326 Escorpión
+    0.012, // 327 Mosca
+    30, // 328 Rosa
+    500, // 329 Ramo de flores
+    25, // 330 Tulipán
+    2000000, // 331 Cactus saguaro
+    1, // 332 Hoja de arce
+    90, // 333 Pan naan
+    100, // 334 Bagel
+    225, // 335 Tortitas
+    2000, // 336 Pierna de cordero
+    150, // 337 Tamal
+    20, // 338 Falafel
+    300, // 339 Tazón de cereales
+    300, // 340 Ensalada
+    400, // 341 Caja bento
+    10, // 342 Galleta de arroz
+    450, // 343 Arroz al curry
+    700, // 344 Bol de ramen
+    25, // 345 Langostino en tempura
+    180, // 346 Pastel de luna
+    60, // 347 Dango
+    8, // 348 Galleta de la fortuna
+    500, // 349 Comida china para llevar
+    300, // 350 Granizado
+    200, // 351 Copa de helado
+    100, // 352 Flan
+    500, // 353 Taza de café
+    320, // 354 Copa de vino
+    1200, // 355 Jarra de cerveza
+    900, // 356 Refresco grande
+    600, // 357 Té de burbujas
+    8, // 358 Palillos chinos
+    400, // 359 Tarro de cristal
+    25000, // 360 Ánfora romana
+    400, // 361 Bote de alubias
+    50, // 362 Brújula
+    19000, // 363 Roca
+    2500, // 364 Tienda de campaña
+    425000000, // 365 Tren de alta velocidad
+    40000000, // 366 Tranvía
+    1700000, // 367 Coche de policía
+    1400000, // 368 Taxi
+    2000000, // 369 Todoterreno
+    3500000, // 370 Camión de reparto
+    100000, // 371 Silla de ruedas eléctrica
+    350000, // 372 Tuk-tuk
+    1000, // 373 Patín de ruedas
+    20000, // 374 Semáforo
+    3000, // 375 Señal de stop
+    15000, // 376 Ancla
+    2500, // 377 Salvavidas
+    5000000, // 378 Velero
+    1200000, // 379 Lancha motora
+    12000, // 380 Paracaídas
+    10000, // 381 Asiento de avión
+    6000000, // 382 Satélite
+    300, // 383 Timbre de recepción
+    100, // 384 Reloj de arena
+    80, // 385 Cronómetro
+    3000, // 386 Reloj de chimenea
+    15, // 387 Termómetro
+    2500, // 388 Sombrilla de playa
+    160000, // 389 Muñeco de nieve
+    0.05, // 390 Gota de agua
+    5300, // 391 Sangre de un adulto
+    185, // 392 Pelota de sóftbol
+    430, // 393 Balón de rugby
+    1200, // 394 Bate de críquet
+    550, // 395 Palo de hockey hierba
+    170, // 396 Disco de hockey
+    1500, // 397 Kimono de judo
+    1200, // 398 Patín de hielo
+    300, // 399 Caña de pescar
+    200, // 400 Gafas de buceo
+    6000, // 401 Esquís
+    5000, // 402 Trineo
+    19000, // 403 Piedra de curling
+    300, // 404 Pistola de agua
+    1300, // 405 Bola de cristal
+    30, // 406 Varita mágica
+    300, // 407 Joystick
+    120000, // 408 Máquina tragaperras
+    650, // 409 Puzle
+    2000, // 410 Piñata
+    3000, // 411 Bola de discoteca
+    250, // 412 Matrioska
+    20, // 413 Peón de ajedrez
+    3000, // 414 Cuadro enmarcado
+    100, // 415 Ovillo de lana
+    20, // 416 Carrete de hilo
+    0.08, // 417 Aguja de coser
+    30, // 418 Gafas de sol
+    500, // 419 Bata de laboratorio
+    100, // 420 Chaleco reflectante
+    50, // 421 Corbata
+    200, // 422 Pantalón corto
+    100, // 423 Bikini
+    100, // 424 Monedero
+    500, // 425 Zapato de vestir
+    150, // 426 Zapatillas de ballet
+    700, // 427 Bota alta
+    1060, // 428 Corona imperial británica
+    150, // 429 Sombrero de copa
+    1500, // 430 Casco militar
+    15, // 431 Pintalabios
+    80, // 432 Gafas de protección
+    1000, // 433 Megáfono
+    943000, // 434 Campana de la Libertad
+    1000, // 435 Radio
+    10000, // 436 Acordeón
+    5000, // 437 Fax
+    50, // 438 Cargador de móvil
+    20, // 439 Disquete
+    16, // 440 DVD
+    500, // 441 Ábaco
+    500, // 442 Claqueta
+    300, // 443 Cámara instantánea
+    220, // 444 Cinta VHS
+    150, // 445 Lupa
+    200, // 446 Vela
+    100, // 447 Farolillo de papel
+    200, // 448 Libro de bolsillo
+    2000, // 449 Diccionario
+    1, // 450 Ticket de compra
+    25, // 451 Pluma estilográfica
+    15, // 452 Pincel
+    350, // 453 Carpeta de anillas
+    300, // 454 Calendario de pared
+    0.5, // 455 Chincheta
+    20, // 456 Regla
+    30, // 457 Escuadra
+    40000, // 458 Archivador metálico
+    1000, // 459 Papelera
+    150, // 460 Candado
+    50, // 461 Llave antigua
+    2000, // 462 Hacha
+    3000, // 463 Pico
+    1300, // 464 Espada medieval
+    100, // 465 Bumerán
+    1800, // 466 Arco olímpico
+    4000, // 467 Escudo medieval
+    250, // 468 Bastón blanco
+    260, // 469 Cadena de bicicleta
+    10, // 470 Tubo de ensayo
+    7000, // 471 Microscopio
+    12000, // 472 Telescopio
+    5000, // 473 Antena parabólica
+    5, // 474 Jeringuilla
+    0.5, // 475 Pastilla
+    1000, // 476 Muleta
+    150, // 477 Fonendoscopio
+    8000, // 478 Espejo de pared
+    400, // 479 Desatascador
+    150000, // 480 Bañera de hierro
+    30, // 481 Ratonera
+    20, // 482 Maquinilla de afeitar
+    0.5, // 483 Imperdible
+    1500, // 484 Cesta de picnic
+    80000, // 485 Ataúd
+    200000, // 486 Lápida
+    5, // 487 Carné de identidad
 ];

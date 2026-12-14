@@ -505,7 +505,7 @@ ${refNav(lang, p.url)}
     }
 
     // Animales más pesados
-    const EXTINCT = ['🦕', '🦖', '🦣'], NOT_ANIMAL = ['🪴', '🪵'];
+    const EXTINCT = ['🦕', '🦖', '🦣', '🦤'], NOT_ANIMAL = ['🪴', '🪵'];
     const isAnimal = x => { const c = x.e.codePointAt(0); return !NOT_ANIMAL.includes(x.e) && ((c >= 0x1F400 && c <= 0x1F43F) || (c >= 0x1F980 && c <= 0x1F9AE) || (c >= 0x1FAB0 && c <= 0x1FABF) || c === 0x1F577); };
     const animals = items.filter(isAnimal).sort((a, b) => b.g - a.g || a.i - b.i);
     const living = animals.filter(x => !EXTINCT.includes(x.e));
