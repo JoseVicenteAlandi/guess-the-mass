@@ -252,6 +252,10 @@ if ($action === 'top') {
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $day)) fail('Fecha no válida');
         $where .= " AND s.variant = 'daily' AND s.day = ?";
         $args[] = $day;
+    } else {
+        // El ranking global solo cuenta partidas normales: el reto diario y los retos entre amigos
+        // repiten siempre los mismos objetos y se podrían jugar una y otra vez hasta sacar 10.000
+        $where .= " AND s.variant = 'normal'";
     }
     if ($country !== '') {
         $where .= ' AND COALESCE(p.country, s.country) = ?';
@@ -298,18 +302,29 @@ if ($action === 'submit') {
     $q->execute([$ipHash, $since]);
     if ((int) $q->fetchColumn() >= MAX_SUBMITS_PER_HOUR) fail('Demasiadas partidas seguidas. Prueba dentro de un rato.', 429);
 
+    // Solo cuenta el primer reto del día de cada jugador; si lo repite, la partida se guarda como no clasificada
+    $dailyRepeat = false;
+    if ($variant === 'daily') {
+        $q = $player
+            ? $pdo->prepare("SELECT COUNT(*) FROM gtm_scores WHERE mode = ? AND variant = 'daily' AND day = ? AND player_id = ?")
+            : $pdo->prepare("SELECT COUNT(*) FROM gtm_scores WHERE mode = ? AND variant = 'daily' AND day = ? AND ip_hash = ?");
+        $q->execute([$mode, $day, $player ? (int) $player['id'] : $ipHash]);
+        if ((int) $q->fetchColumn() > 0) { $dailyRepeat = true; $variant = 'challenge'; }
+    }
+    $saveDay = $dailyRepeat ? null : $day;
+
     $ins = $pdo->prepare('INSERT INTO gtm_scores (nick, mode, variant, day, score, xp, player_id, country, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-    $ins->execute([$nick, $mode, $variant, $day, $score, min($xp, 65535), $player ? (int) $player['id'] : null, $country, $ipHash, now()]);
+    $ins->execute([$nick, $mode, $variant, $saveDay, $score, min($xp, 65535), $player ? (int) $player['id'] : null, $country, $ipHash, now()]);
     $id = (int) $pdo->lastInsertId();
     if ($player) {
         $pdo->prepare('UPDATE gtm_players SET xp = xp + ?, updated_at = ? WHERE id = ?')->execute([$xp, now(), $player['id']]);
         $player['xp'] = (int) $player['xp'] + $xp;
     }
 
-    // Posición entre todas las partidas de ese modo (y del día, si es el reto)
-    $better = $pdo->prepare('SELECT COUNT(*) FROM gtm_scores WHERE mode = ? AND score > ?');
+    // Posición entre todas las partidas normales de ese modo (y del día, si es el reto)
+    $better = $pdo->prepare("SELECT COUNT(*) FROM gtm_scores WHERE mode = ? AND variant = 'normal' AND score > ?");
     $better->execute([$mode, $score]);
-    $total = $pdo->prepare('SELECT COUNT(*) FROM gtm_scores WHERE mode = ?');
+    $total = $pdo->prepare("SELECT COUNT(*) FROM gtm_scores WHERE mode = ? AND variant = 'normal'");
     $total->execute([$mode]);
     $rank = (int) $better->fetchColumn() + 1;
     $games = (int) $total->fetchColumn();
@@ -317,6 +332,8 @@ if ($action === 'submit') {
     $out = ['ok' => true, 'id' => $id, 'token' => claim_token($id, $config), 'score' => $score, 'xp' => $xp, 'rank' => $rank, 'games' => $games,
         'top_percent' => max(1, (int) ceil($rank / max(1, $games) * 100))];
     if ($player) $out['player'] = public_player($player);
+    $out['ranked'] = $variant === 'normal';
+    if ($dailyRepeat) $out['daily_repeat'] = true;
 
     if ($variant === 'daily') {
         $b = $pdo->prepare("SELECT COUNT(*) FROM gtm_scores WHERE mode = ? AND variant = 'daily' AND day = ? AND score > ?");

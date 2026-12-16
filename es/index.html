@@ -1992,6 +1992,9 @@
                     rankSending: 'Calculando tu posición…',
                     rankTop: p => `Mejor que el ${p} % de las partidas`,
                     rankNum: r => `Puesto ${r}`,
+                    rankNoGlobal: 'El reto diario no cuenta para el ranking global.',
+                    rankNoGlobalCh: 'Los retos entre amigos no cuentan para el ranking global.',
+                    rankRepeat: 'Ya habías jugado el reto de hoy: esta partida no cuenta para ningún ranking.',
                     rankPos: (r, n) => `Puesto <b>${r}</b> de ${n} partidas (desde siempre)`,
                     rankDaily: (r, n) => `Reto de hoy: puesto <b>${r}</b> de ${n} por ahora`,
                     rankAs: n => `Juegas como ${n}`,
@@ -2218,6 +2221,9 @@
                     rankSending: 'Working out your position…',
                     rankTop: p => `Better than ${p}% of games`,
                     rankNum: r => `#${r}`,
+                    rankNoGlobal: "The daily challenge doesn't count towards the all-time ranking.",
+                    rankNoGlobalCh: "Friend challenges don't count towards the all-time ranking.",
+                    rankRepeat: "You'd already played today's daily: this game doesn't count for any ranking.",
                     rankPos: (r, n) => `<b>#${r}</b> of ${n} games (all-time)`,
                     rankDaily: (r, n) => `Today's daily: <b>#${r}</b> of ${n} so far`,
                     rankAs: n => `Playing as ${n}`,
@@ -2791,7 +2797,7 @@
             $('btn-resume').addEventListener('click', () => { const sv = savedGame(); if (sv) resumeGame(sv); else renderHome(); });
             $('btn-discard').addEventListener('click', () => { sfx.tap(); clearGame(); renderHome(); });
             $('btn-accept').addEventListener('click', () => startGame(challenge.mode, { variant: 'challenge', seed: challenge.seed }));
-            $('btn-again').addEventListener('click', () => startGame(mode, variant === 'normal' ? {} : { variant, seed }));
+            $('btn-again').addEventListener('click', () => startGame(mode, variant === 'normal' || variant === 'daily' ? {} : { variant, seed }));
             $$('[data-home]').forEach(b => b.addEventListener('click', () => { sfx.tap(); goHome(); }));
 
             // ---------- Cabecera de partida ----------
@@ -4331,6 +4337,16 @@
                 const nick = getNick();
                 const r = e.rank;
                 const resultHead = () => {
+                    // El reto diario y los retos entre amigos no cuentan para el ranking global (se repiten los objetos)
+                    if (variant !== 'normal') {
+                        let big = '', lines = [];
+                        if (r.daily_repeat) lines.push(escapeHtml(t.rankRepeat));
+                        else if (variant === 'daily' && r.daily_rank) {
+                            big = t.rankNum(fmtNum(r.daily_rank));
+                            lines.push(t.rankDaily(fmtNum(r.daily_rank), fmtNum(r.daily_games)), escapeHtml(t.rankNoGlobal));
+                        } else lines.push(escapeHtml(t.rankNoGlobalCh));
+                        return `<div class="rank-head">${big ? `<div class="rank-big">${escapeHtml(big)}</div>` : ''}<div class="rank-lines">${lines.join('<br>')}</div></div>`;
+                    }
                     const lines = [t.rankPos(fmtNum(r.rank), fmtNum(r.games))];
                     if (r.daily_rank) lines.push(t.rankDaily(fmtNum(r.daily_rank), fmtNum(r.daily_games)));
                     const games = Number(r.games) || 0, rk = Number(r.rank) || 0;
