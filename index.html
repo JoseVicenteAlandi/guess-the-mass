@@ -309,6 +309,18 @@
 
         /* ---------- Cabecera de partida ---------- */
         .hud { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+        .hud-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+        .hud-tag { align-self: flex-start; font-size: 11px; font-weight: 800; line-height: 1; letter-spacing: .02em; color: #FFF0F7; background: rgba(255, 79, 163, .28); border: 1px solid rgba(255, 79, 163, .6); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+        .manual-err { flex-basis: 100%; text-align: center; font-size: 12px; font-weight: 700; color: var(--amber); }
+        .cta:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.4); }
+        .resume-banner { border-color: rgba(198, 255, 61, .45); background: rgba(198, 255, 61, .09); }
+        .resume-banner p { color: #EFFFD0; }
+        .resume-banner { flex-wrap: wrap; }
+        .resume-banner p { flex: 1 1 200px; }
+        .resume-banner .resume-btns { display: flex; gap: 8px; flex: 1 1 100%; }
+        .resume-banner .resume-btns button { flex: 1; }
+        .resume-banner #btn-resume { background: var(--lime); }
+        .resume-banner #btn-discard { background: transparent; color: var(--muted); border: 1px solid rgba(255, 255, 255, .2); }
         .segments { flex: 1; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
         .segments span { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .14); transition: background .3s; }
         .segments .s-great { background: var(--lime); }
@@ -679,6 +691,7 @@
         .day-chart th:first-child, .day-chart td:first-child { text-align: left; }
         .rank-head { display: flex; align-items: center; gap: 12px; }
         .rank-big { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--sky); white-space: nowrap; }
+        .rank-head .rank-big { font-size: 20px; line-height: 1.15; white-space: normal; max-width: 48%; }
         .rank-lines { flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; color: #DCEFFF; }
         .rank-lines b { color: var(--text); }
         .rank-form { display: flex; gap: 8px; }
@@ -862,6 +875,12 @@
                 <button type="button" id="btn-accept" data-i18n="acceptChallenge"></button>
             </div>
 
+            <div class="challenge-banner resume-banner hidden" id="resume-banner">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C6FF3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                <p id="resume-text"></p>
+                <span class="resume-btns"><button type="button" id="btn-resume" data-i18n="resumeGo"></button><button type="button" id="btn-discard" data-i18n="resumeDrop"></button></span>
+            </div>
+
             <div class="hero">
                 <div class="eyebrow" id="hero-label"></div>
                 <div class="hero-score" id="hero-score"></div>
@@ -1014,7 +1033,7 @@
                 <button type="button" class="icon-btn" data-home data-i18n-aria="exit">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
                 </button>
-                <div class="segments" data-segments></div>
+                <div class="hud-mid"><span class="hud-tag hidden" data-hud-tag></span><div class="segments" data-segments></div></div>
                 <div class="hud-score"><b data-score>0</b><small data-round></small></div>
             </div>
 
@@ -1069,6 +1088,7 @@
                     <label for="manual-num" data-i18n="typeIt"></label>
                     <input type="number" id="manual-num" min="0" step="any" inputmode="decimal">
                     <select id="manual-unit" data-i18n-aria="unit"></select>
+                    <div class="manual-err hidden" id="manual-err" role="alert" data-i18n="manualErr"></div>
                 </div>
                 <div class="grow"></div>
                 <button type="button" class="cta" id="btn-guess">
@@ -1112,7 +1132,7 @@
                 <button type="button" class="icon-btn" data-home data-i18n-aria="exit">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
                 </button>
-                <div class="segments" data-segments></div>
+                <div class="hud-mid"><span class="hud-tag hidden" data-hud-tag></span><div class="segments" data-segments></div></div>
                 <div class="hud-score"><b data-score>0</b><small data-round></small></div>
             </div>
 
@@ -1868,7 +1888,12 @@
                     streakDays: n => n === 1 ? '1 día' : `${n} días`,
                     daily: 'Reto del día',
                     dailyDesc: 'Los mismos objetos para todos, en los dos modos',
-                    dailyPlay: 'Jugar ›',
+                    dailyPlay: 'Jugar el reto de hoy ›',
+                    dailyTag: d => `Reto diario · ${d}`,
+                    manualErr: 'Escribe un peso mayor que 0',
+                    resumeText: (m, r, n, daily) => `Tienes una partida a medias${daily ? ' del reto de hoy' : ''}: <b>${m}</b>, ronda ${r}/${n}.`,
+                    resumeGo: 'Continuar',
+                    resumeDrop: 'Descartar',
                     dailyScore: n => `✓ ${n} puntos`,
                     dailyDone: n => `Hecho hoy: ${n} puntos`,
                     endsIn: 'Termina en',
@@ -1981,9 +2006,10 @@
                     nickSave: 'Entrar',
                     nickInvalid: 'Usa de 2 a 16 letras o números.',
                     rankSending: 'Calculando tu posición…',
-                    rankTop: p => `Top ${p} %`,
-                    rankPos: (r, n) => `Puesto <b>${r}</b> de ${n} partidas`,
-                    rankDaily: (r, n) => `Reto de hoy: puesto <b>${r}</b> de ${n}`,
+                    rankTop: p => `Mejor que el ${p} % de las partidas`,
+                    rankNum: r => `Puesto ${r}`,
+                    rankPos: (r, n) => `Puesto <b>${r}</b> de ${n} partidas (desde siempre)`,
+                    rankDaily: (r, n) => `Reto de hoy: puesto <b>${r}</b> de ${n} por ahora`,
                     rankAs: n => `Juegas como ${n}`,
                     rankError: 'El ranking no está disponible ahora mismo.',
                     rankRetry: 'Reintentar',
@@ -2088,7 +2114,12 @@
                     streakDays: n => n === 1 ? '1 day' : `${n} days`,
                     daily: 'Daily challenge',
                     dailyDesc: 'Same items for everyone, in both modes',
-                    dailyPlay: 'Play ›',
+                    dailyPlay: "Play today's daily ›",
+                    dailyTag: d => `Daily challenge · ${d}`,
+                    manualErr: 'Enter a weight above 0',
+                    resumeText: (m, r, n, daily) => `You have an unfinished ${daily ? "daily " : ''}game: <b>${m}</b>, round ${r}/${n}.`,
+                    resumeGo: 'Resume',
+                    resumeDrop: 'Discard',
                     dailyScore: n => `✓ ${n} points`,
                     dailyDone: n => `Done today: ${n} points`,
                     endsIn: 'Ends in',
@@ -2201,9 +2232,10 @@
                     nickSave: 'Join',
                     nickInvalid: 'Use 2 to 16 letters or numbers.',
                     rankSending: 'Working out your position…',
-                    rankTop: p => `Top ${p}%`,
-                    rankPos: (r, n) => `<b>#${r}</b> of ${n} games`,
-                    rankDaily: (r, n) => `Today's challenge: <b>#${r}</b> of ${n}`,
+                    rankTop: p => `Better than ${p}% of games`,
+                    rankNum: r => `#${r}`,
+                    rankPos: (r, n) => `<b>#${r}</b> of ${n} games (all-time)`,
+                    rankDaily: (r, n) => `Today's daily: <b>#${r}</b> of ${n} so far`,
                     rankAs: n => `Playing as ${n}`,
                     rankError: 'The leaderboard is unavailable right now.',
                     rankRetry: 'Retry',
@@ -2311,7 +2343,7 @@
                 curve: { classic: 'cuantoPesa.curve.classic', duel: 'cuantoPesa.curve.duel' },
                 lang: 'cuantoPesa.lang', units: 'cuantoPesa.units', xp: 'cuantoPesa.xp',
                 streak: 'cuantoPesa.streak', daily: 'cuantoPesa.daily', stats: 'cuantoPesa.stats',
-                sound: 'cuantoPesa.sound', lastMode: 'cuantoPesa.lastMode', seen: 'cuantoPesa.seen', nick: 'cuantoPesa.nick',
+                sound: 'cuantoPesa.sound', lastMode: 'cuantoPesa.lastMode', seen: 'cuantoPesa.seen', inprog: 'cuantoPesa.inprog', nick: 'cuantoPesa.nick',
                 profile: 'cuantoPesa.profile', acct: 'cuantoPesa.acct', acctTry: 'cuantoPesa.acctTry'
             };
 
@@ -2646,6 +2678,10 @@
                     $('challenge-text').innerHTML = t.challenged(fmtNum(challenge.score), escapeHtml(modeName(challenge.mode)));
                 } else cb.classList.add('hidden');
 
+                const sv = savedGame();
+                $('resume-banner').classList.toggle('hidden', !sv);
+                if (sv) $('resume-text').innerHTML = t.resumeText(escapeHtml(modeName(sv.mode)), sv.hist.length + 1, ROUNDS, sv.variant === 'daily');
+
                 tickCountdown();
                 renderLive();
                 renderSide();
@@ -2665,7 +2701,13 @@
             function startGame(m, opts = {}) {
                 // Versión para portales de juegos: pueden poner un anuncio entre partidas (en la web no hace nada)
                 if (window.gtmBeforeStart && !opts.afterAd) return window.gtmBeforeStart(() => startGame(m, { ...opts, afterAd: true }));
+                if (opts.variant !== 'room' && !opts.resume) {
+                    // El reto de hoy a medias se continúa (así no se puede empezar de nuevo sabiendo las respuestas)
+                    const sv = opts.variant === 'daily' ? savedGame() : null;
+                    if (sv && sv.variant === 'daily' && sv.mode === m) return resumeGame(sv);
+                }
                 if (window.gtmHook) window.gtmHook('start');
+                gameHistoryPush();
                 mode = m;
                 variant = opts.variant || 'normal';
                 seed = opts.seed !== undefined ? opts.seed >>> 0 : (Math.random() * 4294967296) >>> 0;
@@ -2688,15 +2730,85 @@
                     show('game');
                     loadRound();
                 }
+                saveGame();
             }
+
+            // ---------- Partida a medias: se guarda tras cada respuesta para poder seguir si recargas ----------
+            const idx = it => ITEMS.indexOf(it);
+            function saveGame() {
+                if (variant === 'room') return;
+                try {
+                    save(K.inprog, {
+                        v: 1, ts: Date.now(), day: today(), mode, variant, seed, round: history.length, score, combo, comboMax, gameXp,
+                        ch: variant === 'challenge' && challenge ? { seed: challenge.seed, mode: challenge.mode, score: challenge.score } : null,
+                        deck: mode === 'duel' ? pairs.map(p => [idx(p.a), idx(p.b)]) : deck.map(idx),
+                        hist: history.map(h => mode === 'duel'
+                            ? { a: idx(h.pair.a), b: idx(h.pair.b), t: h.t, pts: h.pts, combo: h.combo, xp: h.xp }
+                            : { i: idx(h.it), guess: h.guess, pts: h.pts, combo: h.combo, xp: h.xp })
+                    });
+                } catch (e) { }
+            }
+            const clearGame = () => save(K.inprog, null);
+            function savedGame() {
+                const sv = load(K.inprog, null);
+                const ok = i => Number.isInteger(i) && i >= 0 && i < ITEMS.length;
+                if (!sv || sv.v !== 1 || !Array.isArray(sv.deck) || !Array.isArray(sv.hist)) return null;
+                if (sv.mode !== 'classic' && sv.mode !== 'duel') return null;
+                if (!['normal', 'daily', 'challenge'].includes(sv.variant)) return null;
+                if (sv.variant === 'daily' ? sv.day !== today() : Date.now() - sv.ts > 3 * 86400000) return null;
+                if (sv.hist.length >= ROUNDS || sv.deck.length < ROUNDS) return null;
+                const flat = sv.mode === 'duel' ? sv.deck.flat().concat(sv.hist.flatMap(h => [h.a, h.b])) : sv.deck.concat(sv.hist.map(h => h.i));
+                return flat.every(ok) ? sv : null;
+            }
+            function resumeGame(sv) {
+                if (window.gtmHook) window.gtmHook('start');
+                gameHistoryPush();
+                mode = sv.mode; variant = sv.variant; seed = sv.seed >>> 0;
+                rng = mulberry32(seed);
+                for (let i = 0; i < 1000; i++) rng();  // no se repite la misma secuencia de azar
+                if (sv.ch) challenge = { ...sv.ch, active: true };
+                score = Number(sv.score) || 0; combo = sv.combo || 0; comboMax = sv.comboMax || 0; gameXp = Number(sv.gameXp) || 0;
+                lastResult = null; duelResult = null; endInfo = null;
+                sfx.tap();
+                $('room-live').classList.add('hidden');
+                if (mode === 'duel') {
+                    pairs = sv.deck.map(([a, b]) => ({ a: ITEMS[a], b: ITEMS[b] }));
+                    history = sv.hist.map(h => ({ pair: { a: ITEMS[h.a], b: ITEMS[h.b] }, t: h.t, pts: h.pts, combo: h.combo, xp: h.xp }));
+                } else {
+                    deck = sv.deck.map(i => ITEMS[i]);
+                    history = sv.hist.map(h => ({ it: ITEMS[h.i], guess: h.guess, pts: h.pts, combo: h.combo, xp: h.xp }));
+                }
+                round = history.length;
+                if (mode === 'duel') { show('duel'); loadDuel(); } else { show('game'); loadRound(); }
+            }
+
+            // ---------- Botón «atrás» del navegador: durante la partida vuelve al menú en vez de salir de la web ----------
+            const USE_HIST = !window.GTM_CG && !!(window.history && window.history.pushState);
+            function gameHistoryPush() {
+                if (!USE_HIST) return;
+                const st = window.history.state;
+                if (st && st.gtm === 'game') return;
+                try { window.history.pushState({ gtm: 'game' }, ''); } catch (e) { }
+            }
+            function goHome() {
+                const st = USE_HIST ? window.history.state : null;
+                if (st && st.gtm === 'game') { window.history.back(); return; }  // popstate lleva al menú
+                show('home');
+            }
+            window.addEventListener('popstate', () => {
+                const cur = document.body.dataset.screen;
+                if (cur === 'game' || cur === 'duel' || cur === 'end') { sfx.tap(); show('home'); }
+            });
 
             $('btn-classic').addEventListener('click', () => startGame('classic'));
             $('btn-duel').addEventListener('click', () => startGame('duel'));
             $('btn-play').addEventListener('click', () => startGame(load(K.lastMode, 'classic') === 'duel' ? 'duel' : 'classic'));
             $$('[data-daily]').forEach(b => b.addEventListener('click', () => startGame(b.dataset.daily, { variant: 'daily', seed: dailySeed(b.dataset.daily) })));
+            $('btn-resume').addEventListener('click', () => { const sv = savedGame(); if (sv) resumeGame(sv); else renderHome(); });
+            $('btn-discard').addEventListener('click', () => { sfx.tap(); clearGame(); renderHome(); });
             $('btn-accept').addEventListener('click', () => startGame(challenge.mode, { variant: 'challenge', seed: challenge.seed }));
             $('btn-again').addEventListener('click', () => startGame(mode, variant === 'normal' ? {} : { variant, seed }));
-            $$('[data-home]').forEach(b => b.addEventListener('click', () => { sfx.tap(); show('home'); }));
+            $$('[data-home]').forEach(b => b.addEventListener('click', () => { sfx.tap(); goHome(); }));
 
             // ---------- Cabecera de partida ----------
             function scr() { return mode === 'duel' ? screens.duel : screens.game; }
@@ -2713,6 +2825,9 @@
                 }
                 s.querySelector('[data-score]').textContent = fmtNum(score);
                 s.querySelector('[data-round]').textContent = t.roundOf(Math.min(round + 1, ROUNDS), ROUNDS);
+                const tag = s.querySelector('[data-hud-tag]');
+                tag.classList.toggle('hidden', variant !== 'daily');
+                if (variant === 'daily') tag.textContent = t.dailyTag(new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', { day: 'numeric', month: 'short' }).replace('.', ''));
 
                 const curve = load(K.curve[mode], null);
                 const best = getBest(mode);
@@ -2758,6 +2873,7 @@
                 entry.combo = combo;
                 entry.xp = xp;
                 history.push(entry);
+                saveGame();
                 roomRoundDone();
                 const c = scr().querySelector('[data-combo]');
                 c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
@@ -2842,6 +2958,7 @@
             let lastTickBucket = null;
             function setGuess(g, from) {
                 if (from !== 'ruler') rulerLog = null;
+                if (from !== 'manual' && manualBad) setManualBad(false);
                 guessG = clampG(g);
                 $('guess-display').textContent = fmtWeight(guessG);
                 positionRuler();
@@ -2934,9 +3051,18 @@
                 if (deck[round]) { const u = bestUnit(guessG); sel.value = String(u.f); $('manual-num').value = sig(guessG / u.f); }
             }
 
+            var manualBad = false;
+            function setManualBad(bad) {
+                manualBad = bad;
+                $('manual-err').classList.toggle('hidden', !bad);
+                $('manual-num').setAttribute('aria-invalid', bad ? 'true' : 'false');
+                $('btn-guess').disabled = bad;
+            }
             function fromManual() {
                 const n = parseFloat(String($('manual-num').value).replace(',', '.'));
-                if (n > 0) setGuess(n * Number($('manual-unit').value), 'manual');
+                const ok = isFinite(n) && n > 0;
+                setManualBad(!ok);
+                if (ok) setGuess(n * Number($('manual-unit').value), 'manual');
             }
             $('manual-num').addEventListener('input', fromManual);
             $('manual-unit').addEventListener('change', fromManual);
@@ -2971,7 +3097,7 @@
             const accuracyOf = (g, real) => Math.max(0, 1 - Math.abs(Math.log10(g / real))) * 100;
 
             function submitGuess() {
-                if (lastResult || !deck[round]) return;
+                if (lastResult || !deck[round] || manualBad) return;
                 const it = deck[round];
                 const pts = scoreFor(guessG, it.g);
                 lastResult = { it, guess: guessG, pts };
@@ -3302,6 +3428,7 @@
 
             // ================= Fin de partida =================
             function finish() {
+                clearGame();
                 const prevBest = getBest(mode);
                 const isNew = score > prevBest;
                 if (window.gtmHook) window.gtmHook('finish', { isNew, score });
@@ -4222,7 +4349,10 @@
                 const resultHead = () => {
                     const lines = [t.rankPos(fmtNum(r.rank), fmtNum(r.games))];
                     if (r.daily_rank) lines.push(t.rankDaily(fmtNum(r.daily_rank), fmtNum(r.daily_games)));
-                    return `<div class="rank-head"><div class="rank-big">${escapeHtml(t.rankTop(r.top_percent))}</div><div class="rank-lines">${lines.join('<br>')}</div></div>`;
+                    const games = Number(r.games) || 0, rk = Number(r.rank) || 0;
+                    const better = games > 0 ? Math.floor((games - rk) / games * 100) : 0;
+                    const big = better >= 1 ? t.rankTop(better) : t.rankNum(fmtNum(rk));
+                    return `<div class="rank-head"><div class="rank-big">${escapeHtml(big)}</div><div class="rank-lines">${lines.join('<br>')}</div></div>`;
                 };
                 if (!nick || e.editNick) {
                     const okR = r && r.ok;
