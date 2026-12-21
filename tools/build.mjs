@@ -46,12 +46,12 @@ const L = {
     es: {
         locale: 'es-ES', ogLocale: 'es_ES',
         gameTitle: '¿Cuánto pesa? Juego de adivinar el peso · Guess the Mass',
-        gameDesc: 'Juego gratis online: adivina cuánto pesan más de 300 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.',
+        gameDesc: 'Juego gratis online: adivina cuánto pesan casi 500 animales, objetos y vehículos, de un mosquito a una ballena azul. Reto diario, ranking y modo balanza.',
         hub: '/es/cuanto-pesa/', game: '/es/',
-        hubTitle: 'Tabla de pesos: cuánto pesan más de 300 animales y cosas · Guess the Mass',
+        hubTitle: 'Tabla de pesos: cuánto pesan casi 500 animales y cosas · Guess the Mass',
         hubH1: 'Tabla de pesos: ¿cuánto pesa cada cosa?',
-        hubDesc: 'Cuánto pesan más de 300 animales, alimentos, objetos y vehículos, ordenados de más ligero a más pesado: del mosquito a la ballena azul, en kilos y en libras.',
-        hubIntro: 'Pesos medios aproximados de los más de 300 animales y objetos del juego, ordenados de más ligero a más pesado. Pulsa en cualquiera para ver su peso en kilos y en libras, comparaciones y un dato curioso.',
+        hubDesc: 'Cuánto pesan casi 500 animales, alimentos, objetos y vehículos, ordenados de más ligero a más pesado: del mosquito a la ballena azul, en kilos y en libras.',
+        hubIntro: 'Pesos medios aproximados de los casi 500 animales y objetos del juego, ordenados de más ligero a más pesado. Pulsa en cualquiera para ver su peso en kilos y en libras, comparaciones y un dato curioso.',
         itemTitle: (n, w) => `${n}: ¿cuánto pesa? (${w}) · Guess the Mass`,
         itemH1: n => `${n}: ¿cuánto pesa?`,
         itemDesc: (n, w, wi, d) => `${n}: peso medio aproximado de ${w} (${wi}). ${d}. Compáralo con otros pesos y pon a prueba tu ojo.`,
@@ -59,16 +59,16 @@ const L = {
         ref: 'Referencia', fact: 'Dato curioso',
         sentence: (w, wi) => `El peso medio de referencia es de <strong>${w}</strong>, es decir, unas <strong>${wi}</strong>. Es un valor aproximado: cada ejemplar o modelo concreto puede pesar algo más o algo menos.`,
         idea: 'Para hacerte una idea', near: 'Pesos parecidos', lighter: 'Más ligero', heavier: 'Más pesado',
-        ctaH: '¿Sabrías adivinarlo sin mirar?', ctaP: 'Pon a prueba tu ojo con más de 300 animales y objetos en 10 rondas. Es gratis y no hace falta registrarse.',
+        ctaH: '¿Sabrías adivinarlo sin mirar?', ctaP: 'Pon a prueba tu ojo con casi 500 animales y objetos en 10 rondas. Es gratis y no hace falta registrarse.',
         play: 'Jugar gratis', fullTable: 'Ver la tabla de pesos completa', home: 'Guess the Mass', crumbHub: '¿Cuánto pesa?',
         ranges: [[0, 1, 'Menos de 1 gramo'], [1, 1000, 'De 1 gramo a 1 kilo'], [1000, 1e5, 'De 1 a 100 kilos'], [1e5, 1e6, 'De 100 kilos a 1 tonelada'], [1e6, Infinity, 'Más de 1 tonelada']],
         nf: 'Página no encontrada', nfP: 'Esta página no existe, pero el juego sí.',
         other: 'English',
         pairHub: '/es/que-pesa-mas/', pairSeg: '-o-',
-        pairHubTitle: '¿Qué pesa más? Comparativas de pesos de animales y cosas · Guess the Mass',
+        pairHubTitle: '¿Qué pesa más? Cientos de comparativas de pesos (con respuesta) · Guess the Mass',
         pairHubH1: '¿Qué pesa más? Comparativas de pesos',
-        pairHubDesc: '¿Qué pesa más, un león o un tigre? ¿Un elefante o un coche? Más de 200 comparativas de pesos de animales, objetos y vehículos, con la respuesta y cuántas veces pesa más.',
-        pairHubIntro: 'Dos cosas, una balanza: ¿cuál pesa más y por cuánto? Aquí tienes más de 200 comparativas entre los animales, alimentos, objetos y vehículos del juego, ordenadas por peso.',
+        pairHubDesc: '¿Qué pesa más, un león o un tigre? ¿Un elefante o un coche? Cientos de comparativas de pesos de animales, objetos y vehículos, con la respuesta y cuántas veces pesa más.',
+        pairHubIntro: 'Dos cosas, una balanza: ¿cuál pesa más y por cuánto? Aquí tienes cientos de comparativas entre los animales, alimentos, objetos y vehículos del juego, ordenadas por peso.',
         pairTitle: (a, b) => `${a} vs. ${b}: ¿qué pesa más? · Guess the Mass`,
         pairH1: (a, b) => `${a} vs. ${b}: ¿qué pesa más?`,
         pairDesc: (h, wh, l, wl, r) => `¿Qué pesa más? ${h}: ${wh}. ${l}: ${wl}. ${r}. Compara pesos y pon a prueba tu ojo con el juego de la balanza.`,
@@ -84,12 +84,12 @@ const L = {
     en: {
         locale: 'en-US', ogLocale: 'en_US',
         gameTitle: 'Guess the Weight Game: How Heavy Is It? · Guess the Mass',
-        gameDesc: 'Free online game: guess how much 300+ animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.',
+        gameDesc: 'Free online game: guess how much nearly 500 animals, objects and vehicles weigh, from a mosquito to a blue whale. Daily challenge, leaderboard and balance mode.',
         hub: '/en/how-much-does-it-weigh/', game: '/en/',
-        hubTitle: 'Weight Chart: How Much 300+ Animals and Things Weigh · Guess the Mass',
+        hubTitle: 'Weight Chart: How Much 480+ Animals and Things Weigh · Guess the Mass',
         hubH1: 'Weight chart: how much does everything weigh?',
-        hubDesc: 'How much 300+ animals, foods, objects and vehicles weigh, from lightest to heaviest: from a mosquito to a blue whale, in pounds and kilograms.',
-        hubIntro: 'Approximate average weights of the 300+ animals and objects in the game, from lightest to heaviest. Tap any of them to see its weight in pounds and kilograms, comparisons and a fun fact.',
+        hubDesc: 'How much nearly 500 animals, foods, objects and vehicles weigh, from lightest to heaviest: from a mosquito to a blue whale, in pounds and kilograms.',
+        hubIntro: 'Approximate average weights of the nearly 500 animals and objects in the game, from lightest to heaviest. Tap any of them to see its weight in pounds and kilograms, comparisons and a fun fact.',
         itemTitle: (n, w) => `${n}: How Much Does It Weigh? (${w}) · Guess the Mass`,
         itemH1: n => `${n}: how much does it weigh?`,
         itemDesc: (n, w, wi, d) => `${n}: average weight of about ${w} (${wi}). ${d}. Compare it with similar weights and test your eye.`,
@@ -97,16 +97,16 @@ const L = {
         ref: 'Reference', fact: 'Fun fact',
         sentence: (w, wi) => `The reference average weight is <strong>${w}</strong>, which is about <strong>${wi}</strong>. It is an approximate value: any particular animal or model may weigh a little more or a little less.`,
         idea: 'To put it in perspective', near: 'Similar weights', lighter: 'Lighter', heavier: 'Heavier',
-        ctaH: 'Could you have guessed it?', ctaP: 'Test your eye with 300+ animals and objects over 10 rounds. It is free and there is no sign-up.',
+        ctaH: 'Could you have guessed it?', ctaP: 'Test your eye with nearly 500 animals and objects over 10 rounds. It is free and there is no sign-up.',
         play: 'Play for free', fullTable: 'See the full weight chart', home: 'Guess the Mass', crumbHub: 'How much does it weigh?',
         ranges: [[0, 1, 'Under 1 gram'], [1, 1000, '1 gram to 1 kilogram (2.2 lb)'], [1000, 1e5, '1 to 100 kg (2.2 to 220 lb)'], [1e5, 1e6, '100 kg to 1 tonne (220 to 2,205 lb)'], [1e6, Infinity, 'Over 1 tonne']],
         nf: 'Page not found', nfP: 'This page does not exist, but the game does.',
         other: 'Español',
         pairHub: '/en/which-is-heavier/', pairSeg: '-or-',
-        pairHubTitle: 'Which Is Heavier? Weight Comparisons of Animals and Things · Guess the Mass',
+        pairHubTitle: 'Which Is Heavier? Hundreds of Weight Comparisons (With Answers) · Guess the Mass',
         pairHubH1: 'Which is heavier? Weight comparisons',
-        pairHubDesc: 'Which is heavier, a lion or a tiger? An elephant or a car? Over 200 weight comparisons of animals, objects and vehicles, with the answer and how many times heavier.',
-        pairHubIntro: 'Two things, one balance: which is heavier, and by how much? Here are over 200 comparisons between the animals, foods, objects and vehicles in the game, sorted by weight.',
+        pairHubDesc: 'Which is heavier, a lion or a tiger? An elephant or a car? Hundreds of weight comparisons of animals, objects and vehicles, with the answer and how many times heavier.',
+        pairHubIntro: 'Two things, one balance: which is heavier, and by how much? Here are hundreds of comparisons between the animals, foods, objects and vehicles in the game, sorted by weight.',
         pairTitle: (a, b) => `${a} vs ${b}: Which Is Heavier? · Guess the Mass`,
         pairH1: (a, b) => `${a} vs ${b}: which is heavier?`,
         pairDesc: (h, wh, l, wl, r) => `Which is heavier? ${h}: ${wh}. ${l}: ${wl}. ${r}. Compare weights and test your eye with the balance game.`,
@@ -182,7 +182,7 @@ const REF = {
         pair: { 1: 'things-that-weigh-1-gram', 1000: 'things-that-weigh-1-kilogram' },
         title: (w, n) => `Cosas que pesan ${w}: ${n} ejemplos de la vida real · Guess the Mass`,
         h1: w => `Cosas que pesan ${w}`,
-        desc: (w, ex) => `¿Qué pesa ${w}? Ejemplos de objetos, alimentos y animales que pesan más o menos ${w} (${ex}…) y cuántos hacen falta para llegar a ${w}.`,
+        desc: (w, ex, n) => `¿Qué pesa ${w}? ${n} cosas del día a día que pesan más o menos ${w}, como ${ex}, y cuántas de cada una hacen falta para llegar a ${w}.`,
         intro: (w, wi) => `${w[0].toUpperCase() + w.slice(1)} equivale a unas ${wi}. Estos son objetos, alimentos y animales del día a día que pesan más o menos eso, ordenados del que más se acerca al que menos. Son pesos medios aproximados: cada uno puede variar un poco.`,
         about: w => `Pesan más o menos ${w}`,
         howMany: w => `¿Cuántos hacen falta para ${w}?`,
@@ -190,7 +190,7 @@ const REF = {
         need: (n, x, each) => `unos <strong>${n}</strong> (cada uno pesa ${each})`,
         quiz: '¿Sabrías calcularlo a ojo?',
         animals: { slug: 'animales-mas-pesados', crumb: 'Animales más pesados' },
-        animalsTitle: 'Los animales más pesados del mundo: ranking por peso · Guess the Mass',
+        animalsTitle: 'Los 25 animales más pesados del mundo: ranking por peso · Guess the Mass',
         animalsH1: 'Los animales más pesados del mundo',
         animalsDesc: 'Ranking de los animales más pesados del mundo, de la ballena azul al elefante, el hipopótamo o la jirafa, con su peso medio en kilos y toneladas. Y los dinosaurios.',
         animalsIntro: 'Estos son los animales más pesados que existen hoy, ordenados por su peso medio de adulto. El primero, la ballena azul, es el animal más pesado que ha vivido nunca en la Tierra, más que cualquier dinosaurio.',
@@ -219,9 +219,9 @@ const REF = {
             ['things-that-weigh-50-pounds', 50 * LB, '50 pounds'], ['things-that-weigh-100-pounds', 100 * LB, '100 pounds'], ['things-that-weigh-1-ton', TON, '1 ton'],
         ],
         pair: { 1: 'cosas-que-pesan-1-gramo', 1000: 'cosas-que-pesan-1-kilo' },
-        title: (w, n) => `Things That Weigh ${w}: ${n} Real-Life Examples · Guess the Mass`,
+        title: (w, n, g) => `${n} Things That Weigh ${w.replace(/\b[a-z]/g, c => c.toUpperCase())} (${eqEn(g, w)}): Everyday Examples · Guess the Mass`,
         h1: w => `Things that weigh ${w}`,
-        desc: (w, ex) => `What weighs ${w}? Examples of everyday objects, foods and animals that weigh about ${w} (${ex}…) and how many it takes to make ${w}.`,
+        desc: (w, ex, n) => `What weighs ${w}? ${n} everyday things that weigh about ${w}, like ${ex}, plus how many of each it takes to make ${w}. Can you guess them by eye?`,
         intro: (w, wi) => `${w[0].toUpperCase() + w.slice(1)} is about ${wi}. These everyday objects, foods and animals weigh roughly that much, from the closest match to the furthest. They are approximate averages: each one can vary a little.`,
         about: w => `Weigh about ${w}`,
         howMany: w => `How many make ${w}?`,
@@ -229,7 +229,7 @@ const REF = {
         need: (n, x, each) => `about <strong>${n}</strong> (each weighs ${each})`,
         quiz: 'Could you guess it by eye?',
         animals: { slug: 'heaviest-animals', crumb: 'Heaviest animals' },
-        animalsTitle: 'The Heaviest Animals in the World, Ranked by Weight · Guess the Mass',
+        animalsTitle: 'The 25 Heaviest Animals in the World, Ranked by Weight · Guess the Mass',
         animalsH1: 'The heaviest animals in the world',
         animalsDesc: 'The heaviest animals in the world ranked by weight, from the blue whale to the elephant, hippo and giraffe, with their average weight in pounds and tons. Plus dinosaurs.',
         animalsIntro: 'These are the heaviest animals alive today, ranked by their average adult weight. Number one, the blue whale, is the heaviest animal that has ever lived on Earth, heavier than any dinosaur.',
@@ -446,7 +446,20 @@ ${cta(lang)}
 
 
 // ---------- Páginas de pesos de referencia ----------
-const lc = s => s[1] && s[1] === s[1].toUpperCase() && /[A-ZÁÉÍÓÚÑ]/.test(s[1]) ? s : s[0].toLowerCase() + s.slice(1);
+const lc = s => (s[1] && s[1] === s[1].toUpperCase() && /[A-ZÁÉÍÓÚÑ]/.test(s[1])) || /\s[A-ZÁÉÍÓÚÑ0-9]/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
+// «a trumpet», «an apple pie»; en español «una trompeta» no se añade (los nombres ya se leen bien sin artículo)
+const art = (lang, s) => {
+    if (lang !== 'en' || /^[0-9]/.test(s) || /^\S+s$/.test(s)) return s;
+    if (/^[A-Z]/.test(s) && /\s[A-Z]\S*$/.test(s)) return 'the ' + s;   // the Liberty Bell
+    return (/^[aeiou]/i.test(s) ? 'an ' : 'a ') + s;
+};
+const joinOr = (a, lang) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + (lang === 'en' ? ' or ' : ' o ') + a[a.length - 1];
+// Equivalencia para los títulos en inglés: 1 kilogram (2.2 lbs), 1 pound (454 g)…
+const eqEn = (g, w) => {
+    const met = g < 1000 ? `${Math.round(g)} g` : `${+(g / 1000).toPrecision(g < 1e4 ? 2 : 3)} kg`;
+    if (/ounce|pound|ton/.test(w)) return met;                       // unidades imperiales → en métrico
+    return g < 50 ? `${+(g / 28.349523125).toPrecision(2)} oz` : `${+(g / 453.59237).toPrecision(2)} lbs`;
+};
 function niceCount(n, lang) {
     const r = n < 20 ? Math.round(n) : n < 100 ? Math.round(n / 5) * 5 : n < 1000 ? Math.round(n / 10) * 10 : Math.round(n / Math.pow(10, Math.floor(Math.log10(n)) - 1)) * Math.pow(10, Math.floor(Math.log10(n)) - 1);
     return new Intl.NumberFormat(L[lang].locale).format(r);
@@ -493,7 +506,7 @@ ${refNav(lang, p.url)}
         const paired = R.pair[Math.round(p.g)];
         const alt = paired ? { [lang]: p.url, [other]: `/${other}/${paired}/` } : { [lang]: p.url, [other]: REF[other].hub, solo: true };
         write(p.url.slice(1) + 'index.html', contentPage({
-            lang, title: R.title(w, about.length + need.length), desc: R.desc(w, about.slice(0, 3).map(x => lc(x[lang][0])).join(', ')),
+            lang, title: R.title(w, about.length + need.length, p.g), desc: R.desc(w, joinOr(about.slice(0, 3).map(x => art(lang, lc(x[lang][0]))), lang), about.length + need.length),
             canonical: p.url, alt, body,
             jsonld: { '@context': 'https://schema.org', '@graph': [crumbsLd(crumbs), {
                 '@type': 'ItemList', name: R.h1(w), numberOfItems: about.length,
@@ -916,7 +929,7 @@ function seoBlock(lang, hidden) {
                 <details><summary>¿De dónde salen los pesos?</summary><p>Son pesos medios aproximados. Un animal o un modelo concreto puede pesar algo más o algo menos.</p></details>
                 <details><summary>¿Puedo jugar en kilos o en libras?</summary><p>Sí: puedes cambiar entre kg y lb en el inicio, y también jugar en inglés.</p></details>
                 <h2>¿Cuánto pesa…?</h2>
-                <p>Consulta el peso de los más de 300 animales y objetos del juego en la <a href="${L.es.hub}">tabla de pesos</a>. Algunos de los más buscados:</p>
+                <p>Consulta el peso de los casi 500 animales y objetos del juego en la <a href="${L.es.hub}">tabla de pesos</a>. Algunos de los más buscados:</p>
                 <ul class="links">${pop}</ul>
                 <p>¿Y entre dos cosas? Descubre <a href="${L.es.pairHub}">qué pesa más</a>: un león o un tigre, un elefante o un coche, un oso polar o un piano de cola…</p>
                 <p>¿Te cuesta imaginar un peso? Mira <a href="${REF.es.hub}">cosas que pesan 1 kilo, 100 gramos o 1 tonelada</a>, el ranking de <a href="${REF.es.animalsUrl}">los animales más pesados del mundo</a> y la tabla de <a href="${REF.es.kgUrl}">kilos a libras</a>.</p>${HAS_LEGAL ? `
@@ -934,7 +947,7 @@ function seoBlock(lang, hidden) {
                 <details><summary>Where do the weights come from?</summary><p>They are approximate averages. A particular animal or model may weigh a little more or a little less.</p></details>
                 <details><summary>Can I play in pounds or kilograms?</summary><p>Yes: switch between lb and kg on the home screen. You can also play in Spanish.</p></details>
                 <h2>How much does it weigh?</h2>
-                <p>Look up the weight of all 300+ animals and objects in the game in the <a href="${L.en.hub}">weight chart</a>. Some of the most searched:</p>
+                <p>Look up the weight of all of the nearly 500 animals and objects in the game in the <a href="${L.en.hub}">weight chart</a>. Some of the most searched:</p>
                 <ul class="links">${pop}</ul>
                 <p>What about two things at once? Find out <a href="${L.en.pairHub}">which is heavier</a>: a lion or a tiger, an elephant or a car, a polar bear or a grand piano…</p>
                 <p>Hard to picture a weight? See <a href="${REF.en.hub}">things that weigh 1 pound, 1 kilogram or 1 ton</a>, the <a href="${REF.en.animalsUrl}">heaviest animals in the world</a> and a <a href="${REF.en.kgUrl}">kg to lbs chart</a>.</p>${HAS_LEGAL ? `
