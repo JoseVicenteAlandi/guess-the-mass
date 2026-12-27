@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PAGES, GUIDE_INDEX } from './guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://guessthemass.com';
@@ -276,16 +277,16 @@ const CURATED = [
 ];
 const byEs = n => { const x = items.find(o => o.es[0] === n); if (!x) throw new Error('Comparativa con un objeto que no existe: ' + n); return x; };
 const pairs = [], pairKeys = new Set();
-function addPair(a, b) {
+function addPair(a, b, curated = false) {
     if (a === b) return;
     const k = Math.min(a.i, b.i) + '-' + Math.max(a.i, b.i);
     if (pairKeys.has(k)) return;
     pairKeys.add(k);
-    const pr = { a, b, url: {} };
+    const pr = { a, b, url: {}, curated };
     for (const lang of ['es', 'en']) pr.url[lang] = L[lang].pairHub + slug(a[lang][0]) + L[lang].pairSeg + slug(b[lang][0]) + '/';
     pairs.push(pr);
 }
-CURATED.forEach(([x, y]) => addPair(byEs(x), byEs(y)));
+CURATED.forEach(([x, y]) => addPair(byEs(x), byEs(y), true));
 for (const it of byWeight) {
     items.filter(o => o !== it)
         .map(o => ({ o, d: Math.abs(Math.log10(o.g / it.g)) }))
@@ -352,7 +353,7 @@ function headTags({ lang, title, desc, canonical, alt, ogType = 'website', jsonl
     <script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}`;
 }
 
-function contentPage({ lang, title, desc, canonical, alt, jsonld, body }) {
+function contentPage({ lang, title, desc, canonical, alt, jsonld, body, noindex }) {
     const t = L[lang], other = lang === 'es' ? 'en' : 'es';
     return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -360,7 +361,8 @@ function contentPage({ lang, title, desc, canonical, alt, jsonld, body }) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0E0B1F">
+    <meta name="theme-color" content="#0E0B1F">${noindex ? `
+    <meta name="robots" content="noindex, follow">` : ''}
     ${headTags({ lang, title, desc, canonical, alt, ogType: 'article', jsonld })}
     ${ICONS}
     ${FONTS}
@@ -377,6 +379,7 @@ ${body}
     </main>
     <footer>
         <a href="${t.game}">${esc(t.play)}</a> · <a href="${t.hub}">${esc(t.crumbHub)}</a> · <a href="${t.pairHub}">${esc(t.crumbPairs)}</a> · <a href="${REF[lang].hub}">${esc(REF[lang].crumb)}</a> · <a href="${alt[other]}" hreflang="${other}">${L[lang].other}</a>
+        <p>${FOOT[lang].map(([u, n]) => `<a href="${u}">${esc(n)}</a>`).join(' · ')}</p>
         <p>© ${new Date().getFullYear()} Guess the Mass${HAS_LEGAL ? ` · <a href="${LEGAL_URL.privacy[lang]}">${lang === 'es' ? 'Privacidad y cookies' : 'Privacy and cookies'}</a> · <a href="${LEGAL_URL.notice[lang]}">${lang === 'es' ? 'Aviso legal' : 'Legal notice'}</a>` : ''}</p>
     </footer>
 </body>
@@ -384,6 +387,12 @@ ${body}
 </html>
 `;
 }
+
+const pageOf = k => PAGES.find(x => x.key === k);
+const FOOT = Object.fromEntries(['es', 'en'].map(lang => [lang, [
+    [pageOf('howto')[lang].url, pageOf('howto')[lang].crumb], [GUIDE_INDEX[lang].url, GUIDE_INDEX[lang].crumb],
+    [pageOf('about')[lang].url, pageOf('about')[lang].crumb], [pageOf('contact')[lang].url, pageOf('contact')[lang].crumb],
+]]));
 
 const crumbsLd = list => ({
     '@type': 'BreadcrumbList',
@@ -692,9 +701,12 @@ for (const pr of pairs) {
         write(pr.url[lang].slice(1) + 'index.html', contentPage({
             lang, title: t.pairTitle(A, B), desc, canonical: pr.url[lang], alt: { es: pr.url.es, en: pr.url.en }, body,
             jsonld: { '@context': 'https://schema.org', '@graph': [crumbsLd(crumbs)] },
+            // Solo las comparativas elegidas a mano se ofrecen a Google; las automáticas siguen
+            // existiendo (se enlazan desde el juego y las fichas) pero no se indexan.
+            noindex: !pr.curated,
         }));
     }
-    pages.push({ es: pr.url.es, en: pr.url.en });
+    if (pr.curated) pages.push({ es: pr.url.es, en: pr.url.en });
 }
 
 // Índice de comparativas
@@ -707,20 +719,24 @@ for (const lang of ['es', 'en']) {
         return list.length ? `            <h2>${esc(label)}</h2>
             <ul class="pairs">${list.map(pr => `<li><a href="${pr.url[lang]}">${pairLabel(pr, lang)}</a></li>`).join('')}</ul>` : '';
     }).join('\n');
+    const top = sorted.filter(pr => pr.curated);
     const body = `${crumbsHtml(crumbs)}
         <article>
             <h1>${esc(t.pairHubH1)}</h1>
             <p>${esc(t.pairHubIntro)}</p>
+            <h2>${lang === 'es' ? 'Las más buscadas' : 'Most popular'}</h2>
+            <ul class="pairs">${top.map(pr => `<li><a href="${pr.url[lang]}">${pairLabel(pr, lang)}</a></li>`).join('')}</ul>
 ${cta(lang)}
-${groups}
+            <h2>${lang === 'es' ? 'Todas las comparativas' : 'All comparisons'}</h2>
+${groups.replace(/<h2>/g, '<h3>').replace(/<\/h2>/g, '</h3>')}
             <p class="more"><a href="${t.hub}">${esc(t.fullTable)} →</a></p>
         </article>`;
     write(t.pairHub.slice(1) + 'index.html', contentPage({
         lang, title: t.pairHubTitle, desc: t.pairHubDesc, canonical: t.pairHub, alt: { es: L.es.pairHub, en: L.en.pairHub }, body,
         jsonld: {
             '@context': 'https://schema.org', '@graph': [crumbsLd(crumbs), {
-                '@type': 'ItemList', name: t.pairHubH1, numberOfItems: pairs.length,
-                itemListElement: sorted.map((pr, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + pr.url[lang], name: `${pr.a[lang][0]} vs ${pr.b[lang][0]}` })),
+                '@type': 'ItemList', name: t.pairHubH1, numberOfItems: top.length,
+                itemListElement: top.map((pr, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + pr.url[lang], name: `${pr.a[lang][0]} vs ${pr.b[lang][0]}` })),
             }],
         },
     }));
@@ -932,8 +948,9 @@ function seoBlock(lang, hidden) {
                 <p>Consulta el peso de los casi 500 animales y objetos del juego en la <a href="${L.es.hub}">tabla de pesos</a>. Algunos de los más buscados:</p>
                 <ul class="links">${pop}</ul>
                 <p>¿Y entre dos cosas? Descubre <a href="${L.es.pairHub}">qué pesa más</a>: un león o un tigre, un elefante o un coche, un oso polar o un piano de cola…</p>
+                <p>¿Primera vez? Lee <a href="/es/como-se-juega/">cómo se juega</a> y nuestras <a href="/es/guias/">guías</a>, como <a href="/es/guias/como-calcular-el-peso-a-ojo/">cómo calcular el peso de algo a ojo</a>.</p>
                 <p>¿Te cuesta imaginar un peso? Mira <a href="${REF.es.hub}">cosas que pesan 1 kilo, 100 gramos o 1 tonelada</a>, el ranking de <a href="${REF.es.animalsUrl}">los animales más pesados del mundo</a> y la tabla de <a href="${REF.es.kgUrl}">kilos a libras</a>.</p>${HAS_LEGAL ? `
-                <p class="legal"><a href="${LEGAL_URL.privacy.es}">Privacidad y cookies</a> · <a href="${LEGAL_URL.notice.es}">Aviso legal</a></p>` : ''}
+                <p class="legal"><a href="/es/sobre-el-juego/">Sobre el juego</a> · <a href="/es/contacto/">Contacto</a> · <a href="${LEGAL_URL.privacy.es}">Privacidad y cookies</a> · <a href="${LEGAL_URL.notice.es}">Aviso legal</a></p>` : ''}
             </section>`;
     const en = `
             <section class="seo" data-seo="en" lang="en"${hidden ? ' hidden' : ''}>
@@ -950,8 +967,9 @@ function seoBlock(lang, hidden) {
                 <p>Look up the weight of all of the nearly 500 animals and objects in the game in the <a href="${L.en.hub}">weight chart</a>. Some of the most searched:</p>
                 <ul class="links">${pop}</ul>
                 <p>What about two things at once? Find out <a href="${L.en.pairHub}">which is heavier</a>: a lion or a tiger, an elephant or a car, a polar bear or a grand piano…</p>
+                <p>New here? Read <a href="/en/how-to-play/">how to play</a> and our <a href="/en/guides/">guides</a>, such as <a href="/en/guides/how-to-estimate-weight/">how to estimate weight by eye</a>.</p>
                 <p>Hard to picture a weight? See <a href="${REF.en.hub}">things that weigh 1 pound, 1 kilogram or 1 ton</a>, the <a href="${REF.en.animalsUrl}">heaviest animals in the world</a> and a <a href="${REF.en.kgUrl}">kg to lbs chart</a>.</p>${HAS_LEGAL ? `
-                <p class="legal"><a href="${LEGAL_URL.privacy.en}">Privacy and cookies</a> · <a href="${LEGAL_URL.notice.en}">Legal notice</a></p>` : ''}
+                <p class="legal"><a href="/en/about/">About</a> · <a href="/en/contact/">Contact</a> · <a href="${LEGAL_URL.privacy.en}">Privacy and cookies</a> · <a href="${LEGAL_URL.notice.en}">Legal notice</a></p>` : ''}
             </section>`;
     return lang === 'es' ? es : en;
 }
@@ -1022,6 +1040,51 @@ write('404.html', `<!DOCTYPE html>
 
 </html>
 `);
+
+// ---------- Páginas escritas a mano (tools/guides.mjs) ----------
+const guides = PAGES.filter(x => x.kind === 'guide');
+for (const pg of PAGES) {
+    const alt = { es: pg.es.url, en: pg.en.url };
+    for (const lang of ['es', 'en']) {
+        const d = pg[lang], t = L[lang];
+        const crumbs = pg.kind === 'guide'
+            ? [[t.home, t.game], [GUIDE_INDEX[lang].crumb, GUIDE_INDEX[lang].url], [d.crumb, d.url]]
+            : [[t.home, t.game], [d.crumb, d.url]];
+        const more = pg.kind === 'guide' ? `
+            <h2>${lang === 'es' ? 'Más guías' : 'More guides'}</h2>
+            <ul class="pairs">${guides.filter(x => x !== pg).map(x => `<li><a href="${x[lang].url}">${x.emoji} ${esc(x[lang].h1)}</a></li>`).join('')}</ul>` : '';
+        const ld = pg.kind === 'guide'
+            ? [crumbsLd(crumbs), { '@type': 'Article', headline: d.h1, description: d.desc, inLanguage: lang, url: SITE + d.url, author: { '@type': 'Organization', name: 'Guess the Mass', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Guess the Mass', url: SITE + '/' } }]
+            : [crumbsLd(crumbs)];
+        write(d.url.slice(1) + 'index.html', contentPage({
+            lang, title: d.title, desc: d.desc, canonical: d.url, alt,
+            jsonld: { '@context': 'https://schema.org', '@graph': ld },
+            body: `${crumbsHtml(crumbs)}
+        <article class="guide">
+            <h1>${esc(d.h1)}</h1>${typeof d.body === 'function' ? d.body(OWNER) : d.body}
+${pg.key === 'contact' ? '' : cta(lang)}${more}
+        </article>`,
+        }));
+    }
+    pages.push(alt);
+}
+for (const lang of ['es', 'en']) {
+    const G = GUIDE_INDEX[lang], t = L[lang];
+    const crumbs = [[t.home, t.game], [G.crumb, G.url]];
+    write(G.url.slice(1) + 'index.html', contentPage({
+        lang, title: G.title, desc: G.desc, canonical: G.url, alt: { es: GUIDE_INDEX.es.url, en: GUIDE_INDEX.en.url },
+        jsonld: { '@context': 'https://schema.org', '@graph': [crumbsLd(crumbs)] },
+        body: `${crumbsHtml(crumbs)}
+        <article class="guide">
+            <h1>${esc(G.h1)}</h1>
+            <p>${esc(G.intro)}</p>
+            <ul class="guide-list">${guides.map(x => `<li><a href="${x[lang].url}"><span class="ge" aria-hidden="true">${x.emoji}</span><span><strong>${esc(x[lang].h1)}</strong><small>${esc(x[lang].desc)}</small></span></a></li>`).join('')}</ul>
+            <p><a href="${pageOf('howto')[lang].url}">${esc(pageOf('howto')[lang].h1)} →</a></p>
+${cta(lang)}
+        </article>`,
+    }));
+}
+pages.push({ es: GUIDE_INDEX.es.url, en: GUIDE_INDEX.en.url });
 
 // ---------- sitemap.xml y robots.txt ----------
 const urlEntry = (loc, p) => `  <url>
