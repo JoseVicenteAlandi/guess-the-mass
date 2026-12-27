@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS gtm_rooms (
   seed INT UNSIGNED NOT NULL,
   gen SMALLINT UNSIGNED NOT NULL DEFAULT 1,
   state ENUM('lobby','playing','done') NOT NULL DEFAULT 'lobby',
+  timer TINYINT UNSIGNED NOT NULL DEFAULT 0,
   ip_hash CHAR(64) NOT NULL,
   created_at DATETIME NOT NULL,
   started_at DATETIME NULL,

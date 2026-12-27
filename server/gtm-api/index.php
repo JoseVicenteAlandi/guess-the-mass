@@ -20,6 +20,7 @@
  *   POST ?action=room_join   (JSON: room, nick, avatar, country, code) → token
  *   GET  ?action=room_state&room=ABCD&token=…
  *   POST ?action=room_start  (JSON: room, token)        — solo el anfitrión
+ *   POST ?action=room_timer  (JSON: room, token, seconds) — tiempo por ronda (0 = sin límite), solo el anfitrión
  *   POST ?action=room_progress (JSON: room, token, round, score)
  *   POST ?action=room_finish (JSON: room, token, answers, code)
  *   POST ?action=room_again  (JSON: room, token, mode)  — revancha, solo el anfitrión
@@ -142,6 +143,7 @@ function score_answers(string $mode, $answers, array $items): array
             $i = $a['i'] ?? null;
             $g = $a['g'] ?? null;
             if (!is_int($i) || $i < 0 || $i >= $n || isset($used[$i])) fail('Objeto no válido');
+            if (!empty($a['x'])) { $used[$i] = true; $pts = 0; goto counted; }   // se acabó el tiempo sin responder
             if (!is_numeric($g) || !is_finite((float) $g) || $g < 0.001 || $g > 5e8) fail('Peso no válido');
             $used[$i] = true;
             $pts = classic_points((float) $g, (float) $items[$i]);
@@ -153,10 +155,12 @@ function score_answers(string $mode, $answers, array $items): array
                 if (!is_int($i) || $i < 0 || $i >= $n || isset($used[$i])) fail('Objeto no válido');
                 $used[$i] = true;
             }
+            if (!empty($a['x'])) { $pts = 0; goto counted; }   // se acabó el tiempo sin responder
             if (!is_numeric($t) || $t < -1 || $t > 1 || (float) $t == 0.0) fail('Respuesta no válida');
             if ((float) $items[$ia] === (float) $items[$ib]) fail('Pareja no válida');
             $pts = duel_points((float) $items[$ia], (float) $items[$ib], (float) $t);
         }
+        counted:
         $total += $pts;
         $combo = $pts >= GREAT ? $combo + 1 : 0;
         $xp += (int) round($pts / 10) + ($combo >= 2 ? $combo * 10 : 0);
@@ -557,7 +561,8 @@ if ($action === 'room_state') {
     ], $st->fetchAll());
     $startsIn = $room['started_at'] ? max(0, strtotime($room['started_at']) - time()) : null;
     reply(['ok' => true, 'room' => $room['code'], 'mode' => $room['mode'], 'state' => $room['state'], 'gen' => (int) $room['gen'],
-        'seed' => $room['state'] === 'lobby' ? null : (int) $room['seed'], 'starts_in' => $startsIn, 'players' => $players]);
+        'seed' => $room['state'] === 'lobby' ? null : (int) $room['seed'], 'starts_in' => $startsIn, 'players' => $players,
+        'limit' => (int) ($room['timer'] ?? 0)]);
 }
 
 if ($action === 'room_start') {
@@ -570,6 +575,22 @@ if ($action === 'room_start') {
     $pdo->prepare('DELETE FROM gtm_room_players WHERE room_id = ? AND is_host = 0 AND last_seen < ?')->execute([$room['id'], date('Y-m-d H:i:s', time() - ROOM_GONE)]);
     // 3 segundos de cuenta atrás para que a todos les dé tiempo a enterarse
     $pdo->prepare("UPDATE gtm_rooms SET state = 'playing', started_at = ?, updated_at = ? WHERE id = ?")->execute([date('Y-m-d H:i:s', time() + 3), now(), $room['id']]);
+    reply(['ok' => true]);
+}
+
+if ($action === 'room_timer') {
+    $in = body();
+    $room = room_by_code($in['room'] ?? '', $config);
+    $me = room_member($room, $in['token'] ?? '', $config);
+    if (!$me['is_host']) fail('Solo quien ha creado la sala puede cambiar el tiempo', 403);
+    if ($room['state'] !== 'lobby') fail('La partida ya ha empezado', 409, 'started');
+    $s = (int) ($in['seconds'] ?? 0);
+    if (!in_array($s, [0, 10, 15, 20, 30], true)) fail('Tiempo no válido');
+    try {
+        db($config)->prepare('UPDATE gtm_rooms SET timer = ?, updated_at = ? WHERE id = ?')->execute([$s, now(), $room['id']]);
+    } catch (PDOException $e) {
+        fail('Falta actualizar la base de datos (server/actualizar-v3.sql)', 500, 'db_update');
+    }
     reply(['ok' => true]);
 }
 

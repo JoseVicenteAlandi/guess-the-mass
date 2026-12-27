@@ -311,6 +311,12 @@
         /* ---------- Cabecera de partida ---------- */
         .hud { display: flex; align-items: center; gap: 12px; min-height: 44px; }
         .hud-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+        .hud-tag.timer { font-size: 13px; padding: 4px 10px; background: rgba(124, 198, 254, .2); border-color: rgba(124, 198, 254, .6); color: #EAF6FF; font-variant-numeric: tabular-nums; }
+        .hud-tag.timer.urgent { background: rgba(255, 77, 109, .3); border-color: #FF4D6D; color: #fff; animation: tpulse .5s ease-in-out infinite alternate; }
+        @keyframes tpulse { to { transform: scale(1.08); } }
+        @media (prefers-reduced-motion: reduce) { .hud-tag.timer.urgent { animation: none; } }
+        .rm-timer { display: flex; flex-direction: column; gap: 6px; }
+        .rm-timer .seg button { min-width: 0; }
         .hud-tag { align-self: flex-start; font-size: 11px; font-weight: 800; line-height: 1; letter-spacing: .02em; color: #FFF0F7; background: rgba(255, 79, 163, .28); border: 1px solid rgba(255, 79, 163, .6); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
         .manual-err { flex-basis: 100%; text-align: center; font-size: 12px; font-weight: 700; color: var(--amber); }
         .cta:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.4); }
@@ -2074,6 +2080,11 @@
                     roomPlayers: n => `Jugadores: ${n} de 8`,
                     roomHost: 'anfitrión',
                     roomStart: 'Empezar partida',
+                    roomTimerL: 'Tiempo para responder cada ronda',
+                    roomTimerOff: 'Sin límite',
+                    roomTimerIs: s => s ? `Tiempo por ronda: <b>${s} s</b>` : 'Tiempo por ronda: <b>sin límite</b>',
+                    timeUp: '⏰ ¡Se acabó el tiempo!',
+                    noAnswer: 'Sin respuesta',
                     roomNeed2: 'Esperando a que entre alguien más…',
                     roomWaitHost: 'Esperando a que el anfitrión empiece…',
                     roomLeave: 'Salir de la sala',
@@ -2303,6 +2314,11 @@
                     roomPlayers: n => `Players: ${n} of 8`,
                     roomHost: 'host',
                     roomStart: 'Start game',
+                    roomTimerL: 'Time to answer each round',
+                    roomTimerOff: 'No limit',
+                    roomTimerIs: s => s ? `Time per round: <b>${s} s</b>` : 'Time per round: <b>no limit</b>',
+                    timeUp: "⏰ Time's up!",
+                    noAnswer: 'No answer',
                     roomNeed2: 'Waiting for someone else to join…',
                     roomWaitHost: 'Waiting for the host to start…',
                     roomLeave: 'Leave room',
@@ -2478,6 +2494,7 @@
                 document.body.dataset.screen = nameS;
                 window.scrollTo(0, 0);
                 if (window.gtmHook && nameS !== 'game' && nameS !== 'duel') window.gtmHook('stop');
+                if (nameS !== 'game' && nameS !== 'duel' && typeof stopRoundTimer === 'function') stopRoundTimer();
                 if (nameS === 'home') { if (room) roomClose(true); renderHome(); }
             }
 
@@ -2824,7 +2841,7 @@
                 s.querySelector('[data-score]').textContent = fmtNum(score);
                 s.querySelector('[data-round]').textContent = t.roundOf(Math.min(round + 1, ROUNDS), ROUNDS);
                 const tag = s.querySelector('[data-hud-tag]');
-                tag.classList.toggle('hidden', variant !== 'daily');
+                if (!roundTimer) tag.classList.toggle('hidden', variant !== 'daily');
                 if (variant === 'daily') tag.textContent = t.dailyTag(new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', { day: 'numeric', month: 'short' }).replace('.', ''));
 
                 const curve = load(K.curve[mode], null);
@@ -2918,6 +2935,8 @@
                 $('result-area').classList.add('hidden');
                 renderHud();
                 setGuess(units === 'imperial' ? LB : 1000);
+                guessTouched = false;
+                startRoundTimer();
             }
 
             // --- Regla deslizante ---
@@ -2957,6 +2976,7 @@
             function setGuess(g, from) {
                 if (from !== 'ruler') rulerLog = null;
                 if (from !== 'manual' && manualBad) setManualBad(false);
+                guessTouched = true;
                 guessG = clampG(g);
                 $('guess-display').textContent = fmtWeight(guessG);
                 positionRuler();
@@ -3049,7 +3069,7 @@
                 if (deck[round]) { const u = bestUnit(guessG); sel.value = String(u.f); $('manual-num').value = sig(guessG / u.f); }
             }
 
-            var manualBad = false;
+            var manualBad = false, guessTouched = false;
             function setManualBad(bad) {
                 manualBad = bad;
                 $('manual-err').classList.toggle('hidden', !bad);
@@ -3094,11 +3114,15 @@
 
             const accuracyOf = (g, real) => Math.max(0, 1 - Math.abs(Math.log10(g / real))) * 100;
 
-            function submitGuess() {
-                if (lastResult || !deck[round] || manualBad) return;
+            function submitGuess(opts = {}) {
+                if (lastResult || !deck[round] || (manualBad && !opts.timeout)) return;
+                stopRoundTimer();
                 const it = deck[round];
-                const pts = scoreFor(guessG, it.g);
+                // Si se acaba el tiempo sin haber tocado nada, la ronda cuenta como sin respuesta (0 puntos)
+                const none = !!opts.timeout && (!guessTouched || manualBad);
+                const pts = none ? 0 : scoreFor(guessG, it.g);
                 lastResult = { it, guess: guessG, pts };
+                if (none) lastResult.x = true;
                 registerRound(lastResult);
                 $('guess-area').classList.add('hidden');
                 $('result-area').classList.remove('hidden');
@@ -3111,7 +3135,7 @@
             function renderResult(animate) {
                 const { it, guess, pts } = lastResult;
                 const v = $('verdict');
-                v.textContent = verdictFor(pts, guess, it.g);
+                v.textContent = lastResult.x ? t.timeUp : verdictFor(pts, guess, it.g);
                 v.style.color = pts >= GREAT ? 'var(--text)' : pts >= 500 ? 'var(--amber)' : 'var(--red)';
                 const gain = $('gain');
                 gainClass(gain, pts);
@@ -3120,14 +3144,14 @@
                     countUp(gain, pts, '+');
                 } else gain.textContent = '+' + fmtNum(pts);
                 renderBadges($('gain-badges'), lastResult);
-                $('cmp-guess').textContent = fmtWeight(guess);
+                $('cmp-guess').textContent = lastResult.x ? '—' : fmtWeight(guess);
                 $('cmp-real').textContent = fmtWeight(it.g);
-                const acc = accuracyOf(guess, it.g);
+                const acc = lastResult.x ? 0 : accuracyOf(guess, it.g);
                 $('acc-text').textContent = Math.round(acc) + ' %';
                 const dot = $('acc-dot');
                 if (animate) { dot.style.left = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => dot.style.left = acc + '%')); }
                 else dot.style.left = acc + '%';
-                $('ratio').textContent = ratioText(guess, it.g);
+                $('ratio').textContent = lastResult.x ? t.noAnswer : ratioText(guess, it.g);
                 $('fact').textContent = fact(it);
             }
 
@@ -3228,6 +3252,7 @@
                 $('duel-title').classList.remove('hidden');
                 renderHud();
                 renderDuel();
+                startRoundTimer();
             }
 
             function renderDuel() {
@@ -3371,11 +3396,13 @@
                 return p.b.g > p.a.g ? tt : -tt;
             }
 
-            function submitDuel() {
-                if (duelResult || !duelT) return;
+            function submitDuel(opts = {}) {
+                if (duelResult || (!duelT && !opts.timeout)) return;
+                stopRoundTimer();
                 const p = pairs[round];
-                const pts = duelScore(p, duelT);
+                const pts = duelT ? duelScore(p, duelT) : 0;
                 duelResult = { pair: p, t: duelT, pts };
+                if (!duelT) duelResult.x = true;
                 registerRound(duelResult);
                 const svg = $('duel-svg');
                 svg.classList.add('locked', 'revealing');
@@ -3396,7 +3423,8 @@
                 const v = t.duelVerdicts;
                 const real = Math.log10(realRatio(p)), mine = tToDec(tt);
                 let txt, c;
-                if (pts === 0) { txt = v.wrong; c = 'var(--red)'; }
+                if (duelResult.x) { txt = t.timeUp; c = 'var(--red)'; }
+                else if (pts === 0) { txt = v.wrong; c = 'var(--red)'; }
                 else if (pts === 1000) { txt = v.perfect; c = 'var(--text)'; }
                 else if (pts >= GREAT) { txt = v.great; c = 'var(--text)'; }
                 else { txt = mine < real ? v.more : v.less; c = 'var(--amber)'; }
@@ -3411,8 +3439,8 @@
                 } else gain.textContent = '+' + fmtNum(pts);
                 renderBadges($('duel-badges'), duelResult);
                 const heavy = p.a.g > p.b.g ? p.a : p.b, light = heavy === p.a ? p.b : p.a;
-                $('duel-ratio').innerHTML = t.duelReal(escapeHtml(name(heavy)), escapeHtml(name(light)), fmtRatio(realRatio(p))) + ' ' +
-                    escapeHtml(t.duelYou(name(tt < 0 ? p.a : p.b), fmtRatio(tToRatio(tt))));
+                $('duel-ratio').innerHTML = t.duelReal(escapeHtml(name(heavy)), escapeHtml(name(light)), fmtRatio(realRatio(p))) +
+                    (duelResult.x ? '' : ' ' + escapeHtml(t.duelYou(name(tt < 0 ? p.a : p.b), fmtRatio(tToRatio(tt)))));
             }
 
             function nextDuel() {
@@ -3459,7 +3487,7 @@
                 let acc = 0;
                 history.forEach(h => {
                     if (mode === 'duel') acc += h.pts === 0 ? 0 : Math.max(0, 1 - Math.abs(tToDec(h.t) - Math.log10(realRatio(h.pair)))) * 100;
-                    else acc += accuracyOf(h.guess, h.it.g);
+                    else acc += h.x ? 0 : accuracyOf(h.guess, h.it.g);
                 });
 
                 endInfo = {
@@ -3539,11 +3567,11 @@
                         li.querySelector('.e').textContent = a.e + b.e;
                         li.querySelector('.e').classList.add('pair');
                         li.querySelector('.n').textContent = `${name(a)} ${t.vs} ${name(b)}`;
-                        li.querySelector('.d').textContent = t.duelHistory(name(pick), fmtRatio(tToRatio(h.t)), name(heavy), fmtRatio(realRatio(h.pair)));
+                        li.querySelector('.d').textContent = h.x ? `${t.noAnswer} · ${t.duelHistory('', '', name(heavy), fmtRatio(realRatio(h.pair))).split(' · ').pop()}` : t.duelHistory(name(pick), fmtRatio(tToRatio(h.t)), name(heavy), fmtRatio(realRatio(h.pair)));
                     } else {
                         li.querySelector('.e').textContent = h.it.e;
                         li.querySelector('.n').textContent = name(h.it);
-                        li.querySelector('.d').textContent = t.historyLine(fmtWeight(h.guess), fmtWeight(h.it.g));
+                        li.querySelector('.d').textContent = h.x ? `${t.noAnswer} · ${t.historyLine('', fmtWeight(h.it.g)).split(' · ').pop()}` : t.historyLine(fmtWeight(h.guess), fmtWeight(h.it.g));
                     }
                     const p = li.querySelector('.p');
                     p.textContent = fmtNum(h.pts);
@@ -4038,6 +4066,43 @@
             const roomBody = extra => { const p = getProfile(); return { room: room && room.code, token: room && room.token, nick: getNick(), avatar: p.avatar, country: p.country, code: getCode(), ...extra }; };
             const roomLink = code => `${baseUrl()}?sala=${code}` + (lang === 'en' ? '&lang=en' : '');
 
+            // ---------- Tiempo por ronda en las salas (lo elige el anfitrión) ----------
+            const ROOM_LIMITS = [0, 20, 15, 10];
+            let roundTimer = null;   // { end, id }
+            const roundLimit = () => variant === 'room' && room ? (room.limit || 0) : 0;
+            function stopRoundTimer() {
+                if (roundTimer) clearInterval(roundTimer.id);
+                roundTimer = null;
+                $$('[data-hud-tag]').forEach(tg => tg.classList.remove('timer', 'urgent'));
+            }
+            function startRoundTimer() {
+                stopRoundTimer();
+                const lim = roundLimit();
+                if (!lim) return;
+                const s = scr(), tag = s.querySelector('[data-hud-tag]');
+                const rt = { end: Date.now() + lim * 1000, last: null };
+                const tick = () => {
+                    if (roundTimer !== rt) return;
+                    const left = Math.max(0, Math.ceil((rt.end - Date.now()) / 1000));
+                    if (left !== rt.last) {
+                        rt.last = left;
+                        tag.textContent = '⏱ ' + left + ' s';
+                        tag.classList.remove('hidden');
+                        tag.classList.add('timer');
+                        tag.classList.toggle('urgent', left <= 5);
+                        if (left <= 3 && left > 0) sfx.tick();
+                    }
+                    if (Date.now() >= rt.end) {
+                        stopRoundTimer();
+                        tag.classList.add('hidden');
+                        if (mode === 'duel') submitDuel({ timeout: true }); else submitGuess({ timeout: true });
+                    }
+                };
+                rt.id = setInterval(tick, 200);
+                roundTimer = rt;
+                tick();
+            }
+
             function openRooms(prefill) {
                 const dlg = $('room-dialog');
                 if (room) { renderLobby(); openDialog(dlg); return; }
@@ -4107,7 +4172,7 @@
             }
 
             function enterRoom(code, token) {
-                room = { code, token, mode: 'classic', state: 'lobby', gen: 0, seed: null, players: [], host: false, startGen: 0, built: false };
+                room = { code, token, mode: 'classic', state: 'lobby', gen: 0, seed: null, players: [], host: false, startGen: 0, built: false, limit: 0 };
                 renderLobby();
                 roomPoll();
             }
@@ -4120,7 +4185,7 @@
                     .then(d => {
                         if (room !== r) return;
                         const prevGen = r.gen, prevState = r.state;
-                        Object.assign(r, { mode: d.mode, state: d.state, gen: d.gen, seed: d.seed, players: d.players, startsIn: d.starts_in });
+                        Object.assign(r, { mode: d.mode, state: d.state, gen: d.gen, seed: d.seed, players: d.players, startsIn: d.starts_in, limit: Number(d.limit) || 0 });
                         r.host = d.players.some(p => p.me && p.host);
                         onRoomState(prevState, prevGen);
                     })
@@ -4159,6 +4224,9 @@
                         <div class="rm-box rm-center"><div class="pf-help" id="rl-share"></div><div class="room-code" id="rl-code"></div>
                             <button type="button" class="ghost-btn" id="rl-link"></button></div>
                         <div class="rank-lines" id="rl-mode"></div>
+                        <div class="rm-timer" id="rl-timer-box"><label class="pf-help" id="rl-timer-l"></label>
+                            <div class="seg" role="group" id="rl-timer">${ROOM_LIMITS.map(s => `<button type="button" data-rl-t="${s}"></button>`).join('')}</div></div>
+                        <div class="rank-lines" id="rl-timer-is"></div>
                         <div class="pf-help" id="rl-count"></div>
                         <ul class="room-list" id="rl-list"></ul>
                         <div class="pf-help rm-center" id="rl-wait"></div>
@@ -4184,7 +4252,24 @@
                     });
                     $('rl-leave').textContent = t.roomLeave;
                     $('rl-leave').addEventListener('click', () => dlg.close());
+                    $('rl-timer-l').textContent = t.roomTimerL;
+                    $$('[data-rl-t]').forEach(b => {
+                        const s = Number(b.dataset.rlT);
+                        b.textContent = s ? s + ' s' : t.roomTimerOff;
+                        b.addEventListener('click', () => {
+                            if (!room || !room.host || room.limit === s) return;
+                            sfx.tap();
+                            const old = room.limit;
+                            room.limit = s; renderLobby();
+                            api('room_timer', '', { ...roomBody(), seconds: s }).then(roomPoll)
+                                .catch(er => { if (room) { room.limit = old; renderLobby(); } toast(roomErr(er)); });
+                        });
+                    });
                 }
+                $('rl-timer-box').classList.toggle('hidden', !r.host);
+                $('rl-timer-is').classList.toggle('hidden', r.host);
+                $('rl-timer-is').innerHTML = t.roomTimerIs(r.limit || 0);
+                $$('[data-rl-t]').forEach(b => { const on = Number(b.dataset.rlT) === (r.limit || 0); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
                 $('rl-mode').innerHTML = t.roomMode(escapeHtml(modeName(r.mode)));
                 $('rl-count').textContent = t.roomPlayers(r.players.length);
                 const list = $('rl-list');
@@ -4208,7 +4293,7 @@
                 r.built = false;
                 dlg.innerHTML = `<div class="rd-wrap rm-center"><div class="pf-help"></div><div class="room-count" id="rc-n"></div><div class="rank-lines"></div></div>`;
                 dlg.querySelector('.pf-help').textContent = t.roomStarting;
-                dlg.querySelector('.rank-lines').innerHTML = t.roomMode(escapeHtml(modeName(r.mode)));
+                dlg.querySelector('.rank-lines').innerHTML = t.roomMode(escapeHtml(modeName(r.mode))) + '<br>' + t.roomTimerIs(r.limit || 0);
                 r.starting = true;
                 openDialog(dlg);
                 const tick = () => {
@@ -4259,8 +4344,8 @@
             }
 
             const answersOf = () => history.map(h => mode === 'duel'
-                ? { a: ITEMS.indexOf(h.pair.a), b: ITEMS.indexOf(h.pair.b), t: h.t }
-                : { i: ITEMS.indexOf(h.it), g: h.guess });
+                ? (h.x ? { a: ITEMS.indexOf(h.pair.a), b: ITEMS.indexOf(h.pair.b), x: 1 } : { a: ITEMS.indexOf(h.pair.a), b: ITEMS.indexOf(h.pair.b), t: h.t })
+                : (h.x ? { i: ITEMS.indexOf(h.it), g: h.guess, x: 1 } : { i: ITEMS.indexOf(h.it), g: h.guess }));
 
             function roomRoundDone() {
                 if (variant !== 'room' || !room) return;
